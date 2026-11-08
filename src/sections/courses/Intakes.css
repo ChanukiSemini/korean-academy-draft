@@ -1,0 +1,9 @@
+.intakes__box { display: grid; gap: 1.5rem; align-items: center; border: 1.5px dashed rgba(9, 43, 87, 0.25); border-radius: var(--radius-lg); padding: clamp(2rem, 5vw, 4rem); background: linear-gradient(120deg, var(--sky), #fff 70%); }
+@media (min-width: 800px) { .intakes__box { grid-template-columns: auto 1fr; gap: 3rem; } }
+.intakes__icon { display: grid; place-items: center; width: 88px; height: 88px; border-radius: 50%; background: #fff; border: 1px solid var(--line); color: var(--royal); }
+.intakes__copy { display: grid; gap: 1rem; justify-items: start; }
+.intakes__text { color: var(--muted); max-width: 56ch; }
+.intakes__list { display: grid; gap: 0.6rem; width: 100%; }
+.intakes__list li { display: grid; padding: 0.8rem 1rem; background: #fff; border-radius: 12px; border: 1px solid var(--line); }
+@media (max-width: 640px) { .intakes__copy .btn { width: 100%; } }
+

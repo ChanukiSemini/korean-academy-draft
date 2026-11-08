@@ -1,0 +1,8 @@
+.insp { position: relative; overflow: hidden; min-height: clamp(460px, 62vw, 640px); display: grid; align-items: center; background: var(--navy-deep); isolation: isolate; }
+.insp__bg { position: absolute; inset: -10% 0; z-index: -2; }
+.insp__img { object-fit: cover; }
+.insp__overlay { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(6, 29, 60, 0.92) 0%, rgba(9, 43, 87, 0.7) 55%, rgba(9, 43, 87, 0.35) 100%); }
+.insp__inner { display: grid; gap: 1.4rem; justify-items: start; padding-block: 4rem; }
+.insp__title { color: #fff; max-width: 15ch; font-size: clamp(2.2rem, 5.5vw, 4.2rem); }
+.insp__text { color: rgba(255, 255, 255, 0.85); font-size: 1.15rem; max-width: 46ch; }
+

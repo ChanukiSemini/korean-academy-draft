@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#e3edf9"/></linearGradient></defs>
+<rect width="1200" height="900" fill="url(#w)"/>
+<rect x="780" y="90" width="300" height="360" rx="6" fill="#cfe4fb"/><path d="M930 90V450M780 270H1080" stroke="#f8fafc" stroke-width="10"/>
+<rect x="110" y="110" width="580" height="300" rx="8" fill="#092b57"/><rect x="124" y="124" width="552" height="272" rx="4" fill="#0b3a72"/>
+<text x="400" y="290" font-size="120" text-anchor="middle" fill="#ffffff" opacity=".9" font-family="Malgun Gothic,Noto Sans KR,sans-serif" font-weight="700">한국어</text>
+<text x="400" y="360" font-size="34" text-anchor="middle" fill="#9cc3f5" font-family="Arial,sans-serif" letter-spacing="8">KOREAN</text>
+<rect x="110" y="410" width="580" height="12" fill="#b08968"/>
+<g fill="#d9a77a"><rect x="90" y="620" width="260" height="22" rx="4"/><rect x="470" y="620" width="260" height="22" rx="4"/><rect x="850" y="620" width="260" height="22" rx="4"/><rect x="90" y="780" width="260" height="22" rx="4"/><rect x="470" y="780" width="260" height="22" rx="4"/><rect x="850" y="780" width="260" height="22" rx="4"/></g>
+<g fill="#9c7452"><rect x="120" y="642" width="10" height="90"/><rect x="310" y="642" width="10" height="90"/><rect x="500" y="642" width="10" height="90"/><rect x="690" y="642" width="10" height="90"/><rect x="880" y="642" width="10" height="90"/><rect x="1070" y="642" width="10" height="90"/></g>
+<g><rect x="150" y="590" width="90" height="30" rx="3" fill="#2563eb"/><rect x="530" y="596" width="80" height="24" rx="3" fill="#d92d3a"/><rect x="920" y="590" width="100" height="30" rx="3" fill="#fff"/></g>
+<rect y="860" width="1200" height="40" fill="#cfd9e6"/>
+</svg>
+

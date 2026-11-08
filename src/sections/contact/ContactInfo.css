@@ -1,0 +1,12 @@
+.ci { padding-block: clamp(2.5rem, 5vw, 4rem) 0; }
+.ci__grid { display: grid; gap: 1rem; }
+@media (min-width: 800px) { .ci__grid { grid-template-columns: repeat(3, 1fr); } }
+.ci__item { display: grid; gap: 0.3rem; align-content: start; padding: 1.8rem; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; transition: border-color 0.3s, transform 0.4s var(--ease); }
+.ci__item:hover { border-color: var(--navy); transform: translateY(-3px); }
+.ci__item svg { color: var(--royal); margin-bottom: 0.6rem; }
+.ci__label { font-family: var(--font-h); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.ci__value { font-family: var(--font-h); font-weight: 700; font-size: 1.2rem; color: var(--navy-deep); }
+.ci__email { font-size: 1.05rem; overflow-wrap: anywhere; }
+a.ci__value:hover { color: var(--royal); }
+.ci__sub { color: var(--muted); font-size: 0.92rem; }
+

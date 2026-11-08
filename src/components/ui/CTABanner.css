@@ -1,0 +1,11 @@
+.cta { position: relative; overflow: hidden; background: var(--navy); padding-block: clamp(4.5rem, 9vw, 8rem); isolation: isolate; }
+.cta::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 80% at 85% 0%, rgba(37, 99, 235, 0.35), transparent 60%); z-index: -1; }
+.cta__inner { display: grid; gap: 1.4rem; justify-items: center; text-align: center; position: relative; z-index: 1; }
+.cta__title { color: #fff; max-width: 18ch; font-size: clamp(2rem, 5vw, 3.6rem); }
+.cta__text { color: rgba(255, 255, 255, 0.78); max-width: 52ch; font-size: 1.1rem; }
+.cta__actions { display: flex; flex-wrap: wrap; gap: 0.9rem; justify-content: center; margin-top: 0.6rem; }
+.cta .cta__rings { color: #fff; width: min(620px, 90vw); left: -8%; top: 50%; translate: 0 -50%; opacity: 0.1; }
+.cta .cta__petals { right: 4%; top: 12%; opacity: 0.55; }
+.cta .cta__word { color: #fff; opacity: 0.05; font-size: clamp(8rem, 24vw, 20rem); right: 2%; bottom: -14%; }
+@media (max-width: 640px) { .cta .cta__petals { width: 90px; height: 90px; } .cta__actions { width: 100%; flex-direction: column; } .cta__actions .btn { width: 100%; } }
+

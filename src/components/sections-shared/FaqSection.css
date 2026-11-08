@@ -1,0 +1,4 @@
+.faqs__grid { display: grid; gap: 3rem; }
+.faqs__head { display: grid; gap: 1.8rem; justify-items: start; align-content: start; }
+@media (min-width: 960px) { .faqs__grid { grid-template-columns: 0.8fr 1.2fr; gap: 6rem; } .faqs__head { position: sticky; top: calc(var(--header-h) + 2rem); } }
+

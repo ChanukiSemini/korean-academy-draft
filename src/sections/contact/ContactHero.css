@@ -1,0 +1,10 @@
+.kh { position: relative; overflow: hidden; background: var(--sky); padding-block: 1.75rem clamp(3.5rem, 8vw, 6rem); isolation: isolate; }
+.kh .kh__rings { width: 600px; right: -150px; top: -120px; }
+.kh .kh__kr { right: 4%; bottom: -8%; font-size: clamp(7rem, 20vw, 15rem); }
+.kh .kh__petals { right: 18%; top: 20%; opacity: 0.8; }
+.kh__inner { display: grid; gap: 1.2rem; justify-items: start; position: relative; z-index: 1; }
+.kh__inner .eyebrow { margin-top: 2rem; }
+.kh__title { font-size: clamp(2.6rem, 7vw, 5.2rem); }
+.kh__text { color: var(--muted); font-size: 1.15rem; max-width: 50ch; }
+@media (max-width: 640px) { .kh .kh__petals { right: 4%; top: 6%; width: 90px; height: 90px; } }
+

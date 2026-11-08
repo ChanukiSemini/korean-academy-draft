@@ -1,0 +1,8 @@
+.team__grid { display: grid; gap: 2rem 1.5rem; margin-top: 3rem; }
+@media (min-width: 700px) { .team__grid { grid-template-columns: repeat(3, 1fr); } .team__card:nth-child(2) { margin-top: 2.5rem; } }
+.team__card { display: grid; gap: 0.35rem; align-content: start; }
+.team__photo { aspect-ratio: 4 / 4.6; margin-bottom: 1rem; border-radius: 200px 200px 24px 24px; overflow: hidden; border: 1px dashed rgba(9, 43, 87, 0.3); }
+.team__photo .photo { border-radius: 0; }
+.team__role { color: var(--red); font-family: var(--font-h); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.04em; }
+.team__bio { color: var(--muted); font-size: 0.95rem; margin-top: 0.4rem; }
+

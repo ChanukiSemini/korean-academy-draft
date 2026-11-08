@@ -1,26 +1,93 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* ---------- Design tokens (palette from the academy logo + Korean flag) ---------- */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-navy: #092b57;
+  --color-navy-deep: #061d3c;
+  --color-royal: #2563eb;
+  --color-red: #d92d3a;
+  --color-sky: #eaf4ff;
+  --color-offwhite: #f8fafc;
+  --color-ink: #17233b;
+  --color-muted: #64748b;
+  --font-heading: var(--font-heading);
+  --font-sans: var(--font-body);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --navy: #092b57;
+  --navy-deep: #061d3c;
+  --royal: #2563eb;
+  --red: #d92d3a;
+  --sky: #eaf4ff;
+  --offwhite: #f8fafc;
+  --white: #ffffff;
+  --ink: #17233b;
+  --muted: #64748b;
+  --line: rgba(9, 43, 87, 0.12);
+  --radius-sm: 12px;
+  --radius: 20px;
+  --radius-lg: 32px;
+  --header-h: 72px;
+  --topbar-h: 36px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-h: var(--font-heading), "Noto Sans Sinhala", system-ui, sans-serif;
+  --font-b: var(--font-body), "Noto Sans Sinhala", system-ui, sans-serif;
+  --font-kr: var(--font-korean), "Malgun Gothic", sans-serif;
 }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font-b);
+  font-size: 1rem;
+  line-height: 1.7;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-h);
+  color: var(--navy-deep);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin: 0;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.5rem, 6.2vw, 4.75rem); font-weight: 800; }
+h2 { font-size: clamp(1.9rem, 3.8vw, 3rem); font-weight: 800; }
+h3 { font-size: clamp(1.2rem, 2vw, 1.5rem); font-weight: 700; }
+p { margin: 0; text-wrap: pretty; }
+img, svg { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { margin: 0; padding: 0; list-style: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+
+:focus-visible { outline: 3px solid var(--royal); outline-offset: 3px; border-radius: 6px; }
+
+.container-x { width: min(1200px, 100% - 2.5rem); margin-inline: auto; }
+.section { padding-block: clamp(4rem, 9vw, 7.5rem); position: relative; }
+.section--tint { background: var(--offwhite); }
+.korean { font-family: var(--font-kr); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.skip-link {
+  position: fixed; left: 1rem; top: -4rem; z-index: 200; background: var(--navy); color: #fff;
+  padding: 0.7rem 1.1rem; border-radius: 10px; transition: top 0.2s;
+}
+.skip-link:focus { top: 1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }

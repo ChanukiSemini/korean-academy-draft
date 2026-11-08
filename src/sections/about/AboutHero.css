@@ -1,0 +1,12 @@
+.ahero { position: relative; overflow: hidden; background: #fff; padding-block: 1.75rem clamp(3rem, 6vw, 5rem); isolation: isolate; }
+.ahero .ahero__kr { right: -1%; top: 8%; font-size: clamp(7rem, 22vw, 17rem); }
+.ahero .ahero__weave { left: -40px; top: 120px; transform: rotate(-8deg); }
+.ahero__top { display: grid; gap: 2rem; margin-block: 2.5rem 3rem; align-items: end; }
+@media (min-width: 900px) { .ahero__top { grid-template-columns: 1.3fr 0.7fr; gap: 4rem; } }
+.ahero__title { margin-top: 1.2rem; font-size: clamp(2.6rem, 7vw, 5.4rem); }
+.ahero__lead p { color: var(--muted); font-size: 1.12rem; border-left: 3px solid var(--red); padding-left: 1.3rem; max-width: 44ch; }
+.ahero__media { position: relative; }
+.ahero__photo.photo { aspect-ratio: 16 / 7; height: auto; border-radius: 32px 140px 32px 32px; }
+.ahero .ahero__petals { right: 4%; top: -50px; }
+@media (max-width: 640px) { .ahero__photo.photo { aspect-ratio: 4 / 3; border-top-right-radius: 80px; } }
+

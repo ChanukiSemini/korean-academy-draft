@@ -1,0 +1,6 @@
+.decor { position: absolute; pointer-events: none; z-index: 0; }
+.decor--petals { width: 140px; height: 140px; }
+.decor--rings { color: var(--royal); opacity: 0.14; }
+.decor--weave { color: var(--royal); opacity: 0.25; width: 240px; }
+.korean-word { position: absolute; font-weight: 700; color: var(--navy); opacity: 0.08; pointer-events: none; user-select: none; line-height: 1; white-space: nowrap; }
+

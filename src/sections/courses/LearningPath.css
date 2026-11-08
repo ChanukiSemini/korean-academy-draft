@@ -1,0 +1,9 @@
+.lpath__steps { display: grid; gap: 1rem; margin-top: 3rem; }
+@media (min-width: 900px) { .lpath__steps { grid-template-columns: repeat(4, 1fr); align-items: end; gap: 1rem; } .lpath__step:nth-child(1) { min-height: 240px; } .lpath__step:nth-child(2) { min-height: 290px; } .lpath__step:nth-child(3) { min-height: 340px; } .lpath__step:nth-child(4) { min-height: 390px; } }
+.lpath__step { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.6rem; display: grid; gap: 0.5rem; align-content: end; }
+.lpath__step:last-child { background: var(--navy); color: rgba(255, 255, 255, 0.8); border-color: var(--navy); }
+.lpath__step:last-child h3 { color: #fff; }
+.lpath__n { font-family: var(--font-h); font-weight: 800; font-size: 3rem; line-height: 1; color: var(--red); }
+.lpath__step p { color: var(--muted); font-size: 0.95rem; }
+.lpath__step:last-child p { color: rgba(255, 255, 255, 0.75); }
+

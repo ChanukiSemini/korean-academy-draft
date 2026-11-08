@@ -1,0 +1,13 @@
+.mv__grid { display: grid; gap: 1.25rem; }
+@media (min-width: 900px) { .mv__grid { grid-template-columns: 1.2fr 1fr; gap: 1.5rem; align-items: stretch; } .mv__block--vision { margin-top: 3.5rem; } }
+.mv__block { position: relative; overflow: hidden; display: grid; gap: 1.2rem; align-content: start; padding: clamp(2rem, 4vw, 3.2rem); border-radius: var(--radius-lg); isolation: isolate; }
+.mv__block h2 { font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1.3; font-weight: 700; }
+.mv__block--mission { background: var(--navy); color: #fff; border-radius: 60px 28px 28px 28px; }
+.mv__block--mission h2, .mv__block--mission .eyebrow { color: #fff; }
+.mv__block--mission svg { color: #9cc3f5; }
+.mv__block--vision { background: #fff; border: 1px solid var(--line); border-radius: 28px 28px 60px 28px; }
+.mv__block--vision svg { color: var(--red); }
+.mv .mv__kr { right: 1.5rem; bottom: -1.5rem; font-size: 9rem; z-index: -1; }
+.mv__block--mission .mv__kr { color: #fff; opacity: 0.08; }
+.mv__note { margin-top: 1.5rem; font-size: 0.85rem; color: var(--muted); }
+
