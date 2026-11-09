@@ -41,6 +41,7 @@ export function whatsappLink(message: string = DEFAULT_WHATSAPP_MESSAGE): string
 /** Image slots. Swap these paths for real photographs (put files in /public/images). */
 export const IMG = {
   logo: "/images/logo.png",
+  heroBanner: "/images/hero-banner.jpg",
   campus: "/images/campus.svg",
   skyline: "/images/skyline.svg",
   classroom: "/images/classroom.svg",

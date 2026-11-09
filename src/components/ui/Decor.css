@@ -1,6 +1,168 @@
-.decor { position: absolute; pointer-events: none; z-index: 0; }
-.decor--petals { width: 140px; height: 140px; }
-.decor--rings { color: var(--royal); opacity: 0.14; }
-.decor--weave { color: var(--royal); opacity: 0.25; width: 240px; }
-.korean-word { position: absolute; font-weight: 700; color: var(--navy); opacity: 0.08; pointer-events: none; user-select: none; line-height: 1; white-space: nowrap; }
+.decor {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+}
 
+.decor--petals {
+  width: 165px;
+  height: 165px;
+}
+
+.decor--sakura-branch {
+  width: clamp(220px, 30vw, 420px);
+  height: auto;
+  z-index: 2;
+  filter: drop-shadow(0 8px 18px rgba(217, 45, 58, 0.1));
+}
+
+.decor--sakura-top-right {
+  top: 0;
+  right: 0;
+}
+
+.decor--sakura-top-left {
+  top: 0;
+  left: 0;
+  transform: scaleX(-1);
+}
+
+.decor--sakura-bottom-left {
+  bottom: -10px;
+  left: -10px;
+  transform: scaleX(-1) rotate(-18deg);
+  opacity: 0.85;
+}
+
+.decor--sakura-bottom-right {
+  bottom: -10px;
+  right: -10px;
+  transform: rotate(12deg);
+  opacity: 0.85;
+}
+
+.decor--rings {
+  color: var(--royal);
+  opacity: 0.14;
+}
+
+.decor--weave {
+  color: var(--royal);
+  opacity: 0.25;
+  width: 240px;
+}
+
+.korean-word {
+  position: absolute;
+  font-weight: 700;
+  color: var(--navy);
+  opacity: 0.08;
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Korean Flag SVG */
+.kr-flag {
+  display: inline-block;
+  width: 1.35em;
+  height: 0.9em;
+  vertical-align: -0.1em;
+  border-radius: 3px;
+  box-shadow: 0 2px 6px rgba(8, 28, 56, 0.15);
+}
+
+/* White Brush Stroke Badge ('Study in South Korea') */
+.brush-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.05rem 2.2rem 1.2rem;
+  transform: rotate(-11deg);
+  filter: drop-shadow(0 12px 24px rgba(9, 43, 87, 0.12));
+  user-select: none;
+}
+
+.brush-badge__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+.brush-badge__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-script), "Kaushan Script", "Segoe Script", cursive;
+  color: #092347;
+  line-height: 1.08;
+  text-align: center;
+}
+
+.brush-badge__line1 {
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  transform: translateX(-8px);
+}
+
+.brush-badge__line2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+  white-space: nowrap;
+}
+
+.brush-badge__flag {
+  width: 28px;
+  height: 19px;
+  transform: rotate(6deg);
+}
+
+/* Ambient floating sakura petals across pages */
+.sakura-ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 45;
+  overflow: hidden;
+}
+
+.sakura-ambient__petal {
+  position: absolute;
+  top: -40px;
+  opacity: 0;
+  animation-name: sakura-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes sakura-fall {
+  0% {
+    transform: translate3d(0, -5vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(var(--sway, 30px), 50vh, 0) rotate(180deg);
+    opacity: 0.65;
+  }
+  88% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(calc(var(--sway, 30px) * -0.6), 105vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sakura-ambient {
+    display: none;
+  }
+}

@@ -1,35 +1,38 @@
 @import "tailwindcss";
 
-/* ---------- Design tokens (palette from the academy logo + Korean flag) ---------- */
+/* ---------- Design tokens (Korean Spring Sky & Sakura Blossom Theme) ---------- */
 @theme inline {
   --color-navy: #092b57;
-  --color-navy-deep: #061d3c;
+  --color-navy-deep: #071936;
   --color-royal: #2563eb;
-  --color-red: #d92d3a;
-  --color-sky: #eaf4ff;
+  --color-red: #d31122;
+  --color-sky: #dceeff;
+  --color-sakura: #ffb8d0;
   --color-offwhite: #f8fafc;
-  --color-ink: #17233b;
-  --color-muted: #64748b;
+  --color-ink: #0f1f38;
+  --color-muted: #4b5c73;
   --font-heading: var(--font-heading);
   --font-sans: var(--font-body);
 }
 
 :root {
   --navy: #092b57;
-  --navy-deep: #061d3c;
+  --navy-deep: #071936;
   --royal: #2563eb;
-  --red: #d92d3a;
-  --sky: #eaf4ff;
-  --offwhite: #f8fafc;
+  --red: #d31122;
+  --sky: #dceeff;
+  --sakura: #ffb8d0;
+  --sakura-soft: #fff2f6;
+  --offwhite: #f6faff;
   --white: #ffffff;
-  --ink: #17233b;
-  --muted: #64748b;
+  --ink: #0f1f38;
+  --muted: #4b5c73;
   --line: rgba(9, 43, 87, 0.12);
-  --radius-sm: 12px;
+  --radius-sm: 10px;
   --radius: 20px;
-  --radius-lg: 32px;
-  --header-h: 72px;
-  --topbar-h: 36px;
+  --radius-lg: 28px;
+  --header-h: 78px;
+  --topbar-h: 0px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --font-h: var(--font-heading), "Noto Sans Sinhala", system-ui, sans-serif;
   --font-b: var(--font-body), "Noto Sans Sinhala", system-ui, sans-serif;
@@ -54,12 +57,12 @@ body {
 h1, h2, h3, h4 {
   font-family: var(--font-h);
   color: var(--navy-deep);
-  line-height: 1.12;
-  letter-spacing: -0.02em;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
   margin: 0;
   text-wrap: balance;
 }
-h1 { font-size: clamp(2.5rem, 6.2vw, 4.75rem); font-weight: 800; }
+h1 { font-size: clamp(2.5rem, 5.6vw, 4.5rem); font-weight: 800; }
 h2 { font-size: clamp(1.9rem, 3.8vw, 3rem); font-weight: 800; }
 h3 { font-size: clamp(1.2rem, 2vw, 1.5rem); font-weight: 700; }
 p { margin: 0; text-wrap: pretty; }
@@ -71,10 +74,29 @@ button { cursor: pointer; }
 
 :focus-visible { outline: 3px solid var(--royal); outline-offset: 3px; border-radius: 6px; }
 
-.container-x { width: min(1200px, 100% - 2.5rem); margin-inline: auto; }
-.section { padding-block: clamp(4rem, 9vw, 7.5rem); position: relative; }
-.section--tint { background: var(--offwhite); }
+.container-x { width: min(1240px, 100% - 2.5rem); margin-inline: auto; }
+.section { padding-block: clamp(4rem, 8.5vw, 7rem); position: relative; overflow: clip; }
+.section--tint {
+  background: linear-gradient(135deg, #edf6ff 0%, #ffffff 52%, #fff1f5 100%);
+}
 .korean { font-family: var(--font-kr); }
+
+/* Reusable red keyword with hand-brushed underline matching the hero 'Korea' accent */
+.hero-accent {
+  position: relative;
+  display: inline-block;
+  color: var(--red);
+}
+.hero-accent::after {
+  content: "";
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: -0.1em;
+  height: 0.16em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 18' preserveAspectRatio='none'%3E%3Cpath d='M3 13 C75 3 185 3 297 11' fill='none' stroke='%23d31122' stroke-width='5.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+  pointer-events: none;
+}
 
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;

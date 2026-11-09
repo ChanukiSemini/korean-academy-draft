@@ -1,6 +1,7 @@
 import { BookOpen, Laptop, Compass, HeartHandshake } from "lucide-react";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
+import { SakuraBranch, Petals } from "@/components/ui/Decor";
 import "./WhyChoose.css";
 
 const ITEMS = [
@@ -13,9 +14,18 @@ const ITEMS = [
 export default function WhyChoose() {
   return (
     <section className="section section--tint why" aria-labelledby="why-title">
+      <SakuraBranch variant="bottom-left" />
+      <Petals className="why__petals" />
       <div className="container-x why__grid">
         <div className="why__head">
-          <SectionHeading eyebrow="Why Choose AS Korean?" title={<span id="why-title">More Than Language Learning. A Journey Toward Opportunity.</span>} />
+          <SectionHeading
+            eyebrow="Why Choose AS Korean?"
+            title={
+              <span id="why-title">
+                More Than Language Learning. A Journey Toward <span className="hero-accent">Opportunity.</span>
+              </span>
+            }
+          />
         </div>
         <ul className="why__list">
           {ITEMS.map((it, i) => (
@@ -31,4 +41,3 @@ export default function WhyChoose() {
     </section>
   );
 }
-
