@@ -153,12 +153,12 @@ export type GalleryItem = {
 };
 
 export const GALLERY: GalleryItem[] = [
-  { src: IMG.classroom, alt: "Placeholder for an academy classroom photograph", caption: "Academy classroom (replace with real photo)", category: "Academy Life", tall: true, placeholder: true },
-  { src: IMG.student, alt: "Placeholder for a student portrait", caption: "Student portrait (replace with real photo)", category: "Student Experiences", placeholder: true },
-  { src: IMG.skyline, alt: "Placeholder for a Korea journey photograph", caption: "Korea journey (replace with real photo)", category: "Korea Journeys", placeholder: true },
-  { src: IMG.blossom, alt: "Placeholder for a celebration photograph", caption: "Celebration (replace with real photo)", category: "Celebrations", tall: true, placeholder: true },
-  { src: IMG.campus, alt: "Placeholder for an academy event photograph", caption: "Academy event (replace with real photo)", category: "Academy Life", placeholder: true },
-  { src: IMG.person, alt: "Placeholder for a student group photograph", caption: "Student group (replace with real photo)", category: "Student Experiences", tall: true, placeholder: true },
+  { src: IMG.classroom, alt: "Korean language classroom session with Hangul on the board", caption: "Interactive Korean Classroom Learning", category: "Academy Life", tall: true },
+  { src: IMG.student, alt: "Student preparing for Korean higher education", caption: "Preparing for University Life in Korea", category: "Student Experiences" },
+  { src: IMG.skyline, alt: "Seoul skyline and Namsan Tower at twilight", caption: "Discovering Study Destinations in South Korea", category: "Korea Journeys" },
+  { src: IMG.blossom, alt: "Korean university walkway in spring cherry blossom season", caption: "Spring Cherry Blossom Campus Walkway", category: "Celebrations", tall: true },
+  { src: IMG.campus, alt: "Korean university campus blending traditional and modern architecture", caption: "Traditional & Modern Korean Campus Life", category: "Academy Life" },
+  { src: IMG.person, alt: "Students practicing Korean conversation together in a study group", caption: "Collaborative Korean Study Sessions", category: "Student Experiences", tall: true },
 ];
 
 export type Testimonial = { quote: string; name: string; detail?: string };

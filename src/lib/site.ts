@@ -42,11 +42,11 @@ export function whatsappLink(message: string = DEFAULT_WHATSAPP_MESSAGE): string
 export const IMG = {
   logo: "/images/logo.png",
   heroBanner: "/images/hero-banner.jpg",
-  campus: "/images/campus.svg",
-  skyline: "/images/skyline.svg",
-  classroom: "/images/classroom.svg",
-  blossom: "/images/blossom.svg",
-  student: "/images/student.svg",
-  person: "/images/person.svg",
+  campus: "/images/campus.jpg",
+  skyline: "/images/skyline.jpg",
+  classroom: "/images/classroom.jpg",
+  blossom: "/images/blossom.jpg",
+  student: "/images/student.jpg",
+  person: "/images/person.jpg",
 } as const;
 
