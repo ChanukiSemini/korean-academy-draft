@@ -1,52 +1,13 @@
 @import "tailwindcss";
 
-/* ---------- Design tokens (Korean Spring Sky & Sakura Blossom Theme) ---------- */
-@theme inline {
-  --color-navy: #092b57;
-  --color-navy-deep: #071936;
-  --color-royal: #2563eb;
-  --color-red: #d31122;
-  --color-sky: #dceeff;
-  --color-sakura: #ffb8d0;
-  --color-offwhite: #f8fafc;
-  --color-ink: #0f1f38;
-  --color-muted: #4b5c73;
-  --font-heading: var(--font-heading);
-  --font-sans: var(--font-body);
-}
-
-:root {
-  --navy: #092b57;
-  --navy-deep: #071936;
-  --royal: #2563eb;
-  --red: #d31122;
-  --sky: #dceeff;
-  --sakura: #ffb8d0;
-  --sakura-soft: #fff2f6;
-  --offwhite: #f6faff;
-  --white: #ffffff;
-  --ink: #0f1f38;
-  --muted: #4b5c73;
-  --line: rgba(9, 43, 87, 0.12);
-  --radius-sm: 10px;
-  --radius: 20px;
-  --radius-lg: 28px;
-  --header-h: 78px;
-  --topbar-h: 0px;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --font-h: var(--font-heading), "Noto Sans Sinhala", system-ui, sans-serif;
-  --font-b: var(--font-body), "Noto Sans Sinhala", system-ui, sans-serif;
-  --font-kr: var(--font-korean), "Malgun Gothic", sans-serif;
-}
-
 *, *::before, *::after { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); }
 
 body {
   margin: 0;
-  background: var(--white);
-  color: var(--ink);
+  background: #ffffff;
+  color: #0f1f38;
   font-family: var(--font-b);
   font-size: 1rem;
   line-height: 1.7;
@@ -56,7 +17,7 @@ body {
 
 h1, h2, h3, h4 {
   font-family: var(--font-h);
-  color: var(--navy-deep);
+  color: #071936;
   line-height: 1.1;
   letter-spacing: -0.025em;
   margin: 0;
@@ -72,7 +33,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 
-:focus-visible { outline: 3px solid var(--royal); outline-offset: 3px; border-radius: 6px; }
+:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; border-radius: 6px; }
 
 .container-x { width: min(1240px, 100% - 2.5rem); margin-inline: auto; }
 .section { padding-block: clamp(4rem, 8.5vw, 7rem); position: relative; overflow: clip; }
@@ -85,7 +46,7 @@ button { cursor: pointer; }
 .hero-accent {
   position: relative;
   display: inline-block;
-  color: var(--red);
+  color: #d31122;
 }
 .hero-accent::after {
   content: "";
@@ -104,7 +65,7 @@ button { cursor: pointer; }
 }
 
 .skip-link {
-  position: fixed; left: 1rem; top: -4rem; z-index: 200; background: var(--navy); color: #fff;
+  position: fixed; left: 1rem; top: -4rem; z-index: 200; background: #092b57; color: #fff;
   padding: 0.7rem 1.1rem; border-radius: 10px; transition: top 0.2s;
 }
 .skip-link:focus { top: 1rem; }

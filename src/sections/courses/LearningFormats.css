@@ -1,15 +1,15 @@
 .formats__grid { display: grid; gap: 1.25rem; margin-top: 3rem; }
 @media (min-width: 860px) { .formats__grid { grid-template-columns: 1fr 1fr; gap: 1.5rem; } }
-.formats__panel { display: grid; gap: 1rem; align-content: start; justify-items: start; padding: clamp(2rem, 4vw, 3rem); border-radius: var(--radius-lg); }
+.formats__panel { display: grid; gap: 1rem; align-content: start; justify-items: start; padding: clamp(2rem, 4vw, 3rem); border-radius: 28px; }
 .formats__panel p { max-width: 44ch; }
 .formats__panel ul { display: grid; gap: 0.5rem; margin-block: 0.4rem 0.8rem; }
 .formats__panel li { display: flex; gap: 0.6rem; align-items: center; }
-.formats__panel--online { background: var(--navy); color: rgba(255, 255, 255, 0.85); }
+.formats__panel--online { background: #092b57; color: rgba(255, 255, 255, 0.85); }
 .formats__panel--online h3 { color: #fff; font-size: 1.8rem; }
 .formats__panel--online svg:first-child { color: #9cc3f5; }
 .formats__panel--online li svg { color: #ff8b95; }
-.formats__panel--person { background: var(--sky); color: var(--ink); }
+.formats__panel--person { background: #dceeff; color: #0f1f38; }
 .formats__panel--person h3 { font-size: 1.8rem; }
-.formats__panel--person svg:first-child { color: var(--royal); }
-.formats__panel--person li svg { color: var(--red); }
+.formats__panel--person svg:first-child { color: #2563eb; }
+.formats__panel--person li svg { color: #d31122; }
 

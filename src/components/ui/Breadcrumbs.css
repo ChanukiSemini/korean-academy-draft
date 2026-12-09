@@ -1,7 +1,7 @@
-.crumbs ol { display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; color: var(--muted); }
+.crumbs ol { display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; color: #4b5c73; }
 .crumbs a { transition: color 0.2s; }
-.crumbs a:hover { color: var(--royal); }
-.crumbs li[aria-current] { color: var(--navy); font-weight: 600; }
+.crumbs a:hover { color: #2563eb; }
+.crumbs li[aria-current] { color: #092b57; font-weight: 600; }
 .crumbs--light ol { color: rgba(255, 255, 255, 0.7); }
 .crumbs--light li[aria-current] { color: #fff; }
 .crumbs--light a:hover { color: #fff; }

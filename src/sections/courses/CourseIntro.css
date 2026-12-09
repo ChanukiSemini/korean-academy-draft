@@ -1,9 +1,9 @@
-.cintro__pts { display: grid; gap: 0; margin-top: 3rem; border-block: 1px solid var(--line); }
-@media (min-width: 800px) { .cintro__pts { grid-template-columns: repeat(3, 1fr); } .cintro__pt + .cintro__pt { border-left: 1px solid var(--line); } }
+.cintro__pts { display: grid; gap: 0; margin-top: 3rem; border-block: 1px solid rgba(9, 43, 87, 0.12); }
+@media (min-width: 800px) { .cintro__pts { grid-template-columns: repeat(3, 1fr); } .cintro__pt + .cintro__pt { border-left: 1px solid rgba(9, 43, 87, 0.12); } }
 .cintro__pt { display: flex; gap: 1rem; align-items: flex-start; padding: 1.6rem 1.5rem; }
-.cintro__pt + .cintro__pt { border-top: 1px solid var(--line); }
+.cintro__pt + .cintro__pt { border-top: 1px solid rgba(9, 43, 87, 0.12); }
 @media (min-width: 800px) { .cintro__pt + .cintro__pt { border-top: 0; } }
-.cintro__pt svg { color: var(--royal); flex: none; margin-top: 0.2rem; }
-.cintro__pt strong { display: block; font-family: var(--font-h); color: var(--navy-deep); }
-.cintro__pt span { color: var(--muted); font-size: 0.95rem; }
+.cintro__pt svg { color: #2563eb; flex: none; margin-top: 0.2rem; }
+.cintro__pt strong { display: block; font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif; color: #071936; }
+.cintro__pt span { color: #4b5c73; font-size: 0.95rem; }
 

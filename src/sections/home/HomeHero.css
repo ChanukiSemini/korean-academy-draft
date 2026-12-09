@@ -87,7 +87,7 @@
 .hhero__accent {
   position: relative;
   display: inline-block;
-  color: var(--red);
+  color: #d31122;
 }
 
 .hhero__accent svg {

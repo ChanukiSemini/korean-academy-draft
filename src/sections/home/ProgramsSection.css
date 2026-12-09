@@ -2,5 +2,5 @@
 .programs__grid { display: grid; gap: 1.5rem; }
 @media (min-width: 700px) and (max-width: 899px) { .programs__grid { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 900px) { .programs__grid { grid-template-columns: repeat(3, 1fr); gap: 1.75rem; padding-bottom: 3.5rem; align-items: start; } }
-.programs__note { margin-top: 1.5rem; font-size: 0.85rem; color: var(--muted); }
+.programs__note { margin-top: 1.5rem; font-size: 0.85rem; color: #4b5c73; }
 

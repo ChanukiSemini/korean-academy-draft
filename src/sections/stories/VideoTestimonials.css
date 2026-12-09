@@ -1,10 +1,10 @@
 .vt__grid { display: grid; gap: 1rem; margin-top: 3rem; }
 @media (min-width: 700px) { .vt__grid { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; } }
-.vt__card { position: relative; display: grid; align-content: end; gap: 0.2rem; aspect-ratio: 16 / 11; padding: 1.3rem; border-radius: var(--radius); background: linear-gradient(160deg, var(--navy), var(--navy-deep)); color: #fff; overflow: hidden; transition: transform 0.5s var(--ease); }
+.vt__card { position: relative; display: grid; align-content: end; gap: 0.2rem; aspect-ratio: 16 / 11; padding: 1.3rem; border-radius: 20px; background: linear-gradient(160deg, #092b57, #071936); color: #fff; overflow: hidden; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
 a.vt__card:hover { transform: translateY(-4px); }
-.vt__card.is-placeholder { background: var(--offwhite); color: var(--navy); border: 1.5px dashed rgba(9, 43, 87, 0.3); }
-.vt__card p { font-family: var(--font-h); font-weight: 700; }
+.vt__card.is-placeholder { background: #f6faff; color: #092b57; border: 1.5px dashed rgba(9, 43, 87, 0.3); }
+.vt__card p { font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif; font-weight: 700; }
 .vt__card small { opacity: 0.7; }
-.vt__play { position: absolute; top: 50%; left: 50%; translate: -50% -70%; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--red); color: #fff; }
-.is-placeholder .vt__play { background: rgba(9, 43, 87, 0.12); color: var(--navy); }
+.vt__play { position: absolute; top: 50%; left: 50%; translate: -50% -70%; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: #d31122; color: #fff; }
+.is-placeholder .vt__play { background: rgba(9, 43, 87, 0.12); color: #092b57; }
 

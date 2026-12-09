@@ -1,12 +1,12 @@
 .intro__grid { display: grid; gap: 3.5rem; align-items: center; }
 @media (min-width: 960px) { .intro__grid { grid-template-columns: 1fr 1fr; gap: 6rem; } }
 .intro__copy { display: grid; gap: 1.4rem; justify-items: start; }
-.intro__p { color: var(--muted); font-size: 1.08rem; max-width: 54ch; }
+.intro__p { color: #4b5c73; font-size: 1.08rem; max-width: 54ch; }
 .intro__media { position: relative; aspect-ratio: 4 / 4.4; max-width: 560px; width: 100%; margin-inline: auto; }
 .intro__photo.photo { border-radius: 220px 28px 28px 28px; }
-.intro__frame { position: absolute; inset: 1.4rem -1.2rem -1.4rem 1.2rem; border: 2px solid var(--royal); border-radius: 220px 28px 28px 28px; opacity: 0.25; }
-.intro__badge { position: absolute; left: -1rem; bottom: 2rem; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 0.9rem 1.2rem; display: grid; font-size: 0.95rem; color: var(--navy); box-shadow: 0 16px 30px -22px rgba(9, 43, 87, 0.6); }
-.intro__badge span { color: var(--muted); font-size: 0.8rem; }
+.intro__frame { position: absolute; inset: 1.4rem -1.2rem -1.4rem 1.2rem; border: 2px solid #2563eb; border-radius: 220px 28px 28px 28px; opacity: 0.25; }
+.intro__badge { position: absolute; left: -1rem; bottom: 2rem; background: #fff; border: 1px solid rgba(9, 43, 87, 0.12); border-radius: 18px; padding: 0.9rem 1.2rem; display: grid; font-size: 0.95rem; color: #092b57; box-shadow: 0 16px 30px -22px rgba(9, 43, 87, 0.6); }
+.intro__badge span { color: #4b5c73; font-size: 0.8rem; }
 .intro .intro__sakura { opacity: 0.45; width: clamp(180px, 22vw, 300px); }
 .intro .intro__petals { right: -1.5rem; top: -1.5rem; z-index: 3; }
 @media (max-width: 640px) { .intro__badge { left: 0.5rem; } .intro__frame { inset: 1rem -0.5rem -1rem 0.5rem; } }

@@ -1,12 +1,12 @@
 .eyebrow {
   display: inline-flex; align-items: center; gap: 0.7rem;
-  font-family: var(--font-h); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--navy);
+  font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #092b57;
 }
-.eyebrow::before { content: ""; width: 34px; height: 2.5px; background: var(--red); border-radius: 2px; flex: none; }
+.eyebrow::before { content: ""; width: 34px; height: 2.5px; background: #d31122; border-radius: 2px; flex: none; }
 
 .sh { max-width: 760px; display: grid; gap: 1.1rem; }
 .sh--center { text-align: center; margin-inline: auto; justify-items: center; }
-.sh__text { color: var(--muted); font-size: 1.1rem; max-width: 60ch; }
+.sh__text { color: #4b5c73; font-size: 1.1rem; max-width: 60ch; }
 .sh--light .eyebrow { color: #dceeff; }
 .sh--light .sh__title { color: #fff; }
 .sh--light .sh__text { color: rgba(255, 255, 255, 0.82); }

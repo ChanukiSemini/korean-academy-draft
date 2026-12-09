@@ -1,12 +1,12 @@
-.course-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; transition: transform 0.5s var(--ease), border-color 0.3s; }
+.course-card { display: flex; flex-direction: column; background: #fff; border: 1px solid rgba(9, 43, 87, 0.12); border-radius: 28px; overflow: hidden; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s; }
 .course-card:hover { transform: translateY(-6px); border-color: rgba(9, 43, 87, 0.3); }
 .course-card__media { position: relative; aspect-ratio: 4 / 4.4; padding: 0.6rem 0.6rem 0; }
-.course-card__media .photo { border-radius: calc(var(--radius-lg) - 8px) calc(var(--radius-lg) - 8px) 12px 12px; }
-.course-card__num { position: absolute; left: 1.4rem; bottom: -0.2rem; font-family: var(--font-h); font-weight: 800; font-size: 4.5rem; line-height: 1; color: #fff; text-shadow: 0 2px 20px rgba(6, 29, 60, 0.35); }
+.course-card__media .photo { border-radius: 20px 20px 12px 12px; }
+.course-card__num { position: absolute; left: 1.4rem; bottom: -0.2rem; font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif; font-weight: 800; font-size: 4.5rem; line-height: 1; color: #fff; text-shadow: 0 2px 20px rgba(6, 29, 60, 0.35); }
 .course-card__modes { position: absolute; top: 1.4rem; right: 1.4rem; display: flex; gap: 0.4rem; }
-.course-card__modes li { background: rgba(255, 255, 255, 0.92); color: var(--navy); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; padding: 0.3rem 0.7rem; border-radius: 999px; }
+.course-card__modes li { background: rgba(255, 255, 255, 0.92); color: #092b57; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; padding: 0.3rem 0.7rem; border-radius: 999px; }
 .course-card__body { display: grid; gap: 0.8rem; padding: 1.4rem 1.5rem 1.7rem; justify-items: start; flex: 1; align-content: start; }
-.course-card__body p { color: var(--muted); font-size: 0.97rem; }
+.course-card__body p { color: #4b5c73; font-size: 0.97rem; }
 .course-card__body .btn { margin-top: 0.4rem; }
-@media (min-width: 900px) { .course-card { margin-top: var(--offset, 0); } }
+@media (min-width: 900px) { .course-card { margin-top: 0; } }
 

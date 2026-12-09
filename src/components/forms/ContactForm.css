@@ -2,14 +2,14 @@
 .cf__row { display: grid; gap: 1.2rem; }
 @media (min-width: 640px) { .cf__row { grid-template-columns: 1fr 1fr; } }
 .cf__field { display: grid; gap: 0.45rem; min-width: 0; }
-.cf__field > label, .cf__field legend { font-family: var(--font-h); font-weight: 600; font-size: 0.9rem; color: var(--navy-deep); padding: 0; }
-.cf__field > label span { color: var(--red); }
-.cf__field small { color: var(--muted); font-weight: 500; }
+.cf__field > label, .cf__field legend { font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif; font-weight: 600; font-size: 0.9rem; color: #071936; padding: 0; }
+.cf__field > label span { color: #d31122; }
+.cf__field small { color: #4b5c73; font-weight: 500; }
 .cf__input { width: 100%; min-height: 52px; padding: 0.8rem 1rem; border: 1.5px solid rgba(9, 43, 87, 0.18); border-radius: 14px; background: #fff; font-size: 1rem; transition: border-color 0.2s, box-shadow 0.2s; }
 textarea.cf__input { resize: vertical; min-height: 120px; }
 .cf__input:hover { border-color: rgba(9, 43, 87, 0.4); }
-.cf__input:focus { outline: none; border-color: var(--royal); box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15); }
-.cf__input.has-error { border-color: var(--red); }
+.cf__input:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15); }
+.cf__input.has-error { border-color: #d31122; }
 .cf__err { color: #b4232f; font-size: 0.85rem; }
 .cf__fieldset { border: 0; padding: 0; margin: 0; }
 .cf__radios { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.4rem; }
@@ -22,10 +22,10 @@ textarea.cf__input { resize: vertical; min-height: 120px; }
   border-radius: 999px;
   border: 1.5px solid rgba(9, 43, 87, 0.18);
   cursor: pointer;
-  font-family: var(--font-b);
+  font-family: "Inter", "Noto Sans Sinhala", system-ui, sans-serif;
   font-size: 0.92rem;
   font-weight: 500;
-  color: var(--ink);
+  color: #0f1f38;
   background: #fff;
   transition: all 0.2s;
   user-select: none;
@@ -35,9 +35,9 @@ textarea.cf__input { resize: vertical; min-height: 120px; }
   background: rgba(9, 43, 87, 0.03);
 }
 .cf__radios .cf__radio.is-on {
-  background: var(--navy);
+  background: #092b57;
   color: #fff;
-  border-color: var(--navy);
+  border-color: #092b57;
   font-weight: 600;
 }
 .cf__radios .cf__radio input {
@@ -48,11 +48,11 @@ textarea.cf__input { resize: vertical; min-height: 120px; }
   pointer-events: none;
 }
 .cf__radios .cf__radio:has(input:focus-visible) {
-  outline: 3px solid var(--royal);
+  outline: 3px solid #2563eb;
   outline-offset: 2px;
 }
 .cf__submit { width: 100%; margin-top: 0.4rem; }
-.cf__hint { font-size: 0.82rem; color: var(--muted); }
-.cf__ok { padding: 0.9rem 1rem; border-radius: 12px; background: var(--sky); color: var(--navy); font-size: 0.92rem; }
+.cf__hint { font-size: 0.82rem; color: #4b5c73; }
+.cf__ok { padding: 0.9rem 1rem; border-radius: 12px; background: #dceeff; color: #092b57; font-size: 0.92rem; }
 .cf__ok a { text-decoration: underline; font-weight: 600; }
 

@@ -25,7 +25,7 @@
   margin-bottom: 0.25rem;
 }
 .cta__title {
-  color: var(--navy-deep);
+  color: #071936;
   max-width: 20ch;
   font-size: clamp(2rem, 4.6vw, 3.4rem);
 }
@@ -44,12 +44,12 @@
 /* Style ghost-light buttons inside the light sakura CTA banner to match the hero secondary button */
 .cta__actions .btn--ghost-light {
   background: rgba(255, 255, 255, 0.92);
-  color: var(--navy-deep);
-  border-color: var(--navy-deep);
+  color: #071936;
+  border-color: #071936;
   box-shadow: 0 6px 18px -10px rgba(7, 25, 54, 0.18);
 }
 .cta__actions .btn--ghost-light:hover {
-  background: var(--navy-deep);
+  background: #071936;
   color: #fff;
 }
 .cta .cta__petals {
@@ -58,7 +58,7 @@
   opacity: 0.75;
 }
 .cta .cta__word {
-  color: var(--navy);
+  color: #092b57;
   opacity: 0.05;
   font-size: clamp(8rem, 22vw, 18rem);
   right: 3%;

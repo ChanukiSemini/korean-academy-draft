@@ -42,12 +42,12 @@
 }
 
 .decor--rings {
-  color: var(--royal);
+  color: #2563eb;
   opacity: 0.14;
 }
 
 .decor--weave {
-  color: var(--royal);
+  color: #2563eb;
   opacity: 0.25;
   width: 240px;
 }
@@ -55,7 +55,7 @@
 .korean-word {
   position: absolute;
   font-weight: 700;
-  color: var(--navy);
+  color: #092b57;
   opacity: 0.08;
   pointer-events: none;
   user-select: none;
@@ -97,7 +97,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  font-family: var(--font-script), "Kaushan Script", "Segoe Script", cursive;
+  font-family: "Kaushan Script", "Segoe Script", cursive;
   color: #092347;
   line-height: 1.08;
   text-align: center;
@@ -149,14 +149,14 @@
     opacity: 0.72;
   }
   50% {
-    transform: translate3d(var(--sway, 30px), 50vh, 0) rotate(180deg);
+    transform: translate3d(30px, 50vh, 0) rotate(180deg);
     opacity: 0.65;
   }
   88% {
     opacity: 0.55;
   }
   100% {
-    transform: translate3d(calc(var(--sway, 30px) * -0.6), 105vh, 0) rotate(360deg);
+    transform: translate3d(-18px, 105vh, 0) rotate(360deg);
     opacity: 0;
   }
 }

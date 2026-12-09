@@ -1,8 +1,8 @@
 .enq__grid { display: grid; gap: 3rem; align-items: start; }
-@media (min-width: 960px) { .enq__grid { grid-template-columns: 0.8fr 1.2fr; gap: 5rem; } .enq__intro { position: sticky; top: calc(var(--header-h) + 2rem); } }
+@media (min-width: 960px) { .enq__grid { grid-template-columns: 0.8fr 1.2fr; gap: 5rem; } .enq__intro { position: sticky; top: calc(78px + 2rem); } }
 .enq__intro { display: grid; gap: 2rem; }
 .enq__steps { display: grid; gap: 0.9rem; }
-.enq__steps li { display: flex; align-items: center; gap: 0.9rem; color: var(--ink); }
-.enq__steps span { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--sky); color: var(--navy); font-family: var(--font-h); font-weight: 800; font-size: 0.85rem; }
-.enq__card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(1.5rem, 4vw, 2.75rem); box-shadow: 0 30px 60px -48px rgba(9, 43, 87, 0.5); }
+.enq__steps li { display: flex; align-items: center; gap: 0.9rem; color: #0f1f38; }
+.enq__steps span { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: #dceeff; color: #092b57; font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif; font-weight: 800; font-size: 0.85rem; }
+.enq__card { background: #fff; border: 1px solid rgba(9, 43, 87, 0.12); border-radius: 28px; padding: clamp(1.5rem, 4vw, 2.75rem); box-shadow: 0 30px 60px -48px rgba(9, 43, 87, 0.5); }
 

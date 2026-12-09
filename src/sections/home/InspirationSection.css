@@ -36,7 +36,7 @@
   padding-block: 4rem;
 }
 .insp__title {
-  color: var(--navy-deep);
+  color: #071936;
   max-width: 17ch;
   font-size: clamp(2.2rem, 5vw, 3.8rem);
 }
@@ -46,7 +46,7 @@
   max-width: 48ch;
 }
 .insp__text strong {
-  color: var(--navy-deep);
+  color: #071936;
   font-weight: 600;
 }
 .insp__actions {

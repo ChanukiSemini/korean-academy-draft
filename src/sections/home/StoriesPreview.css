@@ -3,7 +3,7 @@
 .sp__main { grid-column: 1 / -1; position: relative; aspect-ratio: 16 / 10; }
 .sp__small { position: relative; aspect-ratio: 4 / 5; }
 .sp__cap { position: absolute; left: 1rem; bottom: 1rem; right: 1rem; color: #fff; font-size: 0.85rem; font-weight: 600; text-shadow: 0 1px 12px rgba(6, 29, 60, 0.7); pointer-events: none; }
-.sp__main::after, .sp__small::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); background: linear-gradient(to top, rgba(6, 29, 60, 0.6), transparent 45%); pointer-events: none; }
+.sp__main::after, .sp__small::after { content: ""; position: absolute; inset: 0; border-radius: 20px; background: linear-gradient(to top, rgba(6, 29, 60, 0.6), transparent 45%); pointer-events: none; }
 .sp__cap { z-index: 2; }
 @media (min-width: 900px) {
   .sp__grid { grid-template-columns: 1.7fr 1fr; grid-template-rows: 1fr 1fr; gap: 1.25rem; height: 620px; }
@@ -11,5 +11,5 @@
   .sp__small { aspect-ratio: auto; }
   .sp__b { margin-left: 2.5rem; }
 }
-.sp__note { margin-top: 1.25rem; font-size: 0.85rem; color: var(--muted); }
+.sp__note { margin-top: 1.25rem; font-size: 0.85rem; color: #4b5c73; }
 
