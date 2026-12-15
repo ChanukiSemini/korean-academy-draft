@@ -4,9 +4,21 @@
   z-index: 100;
   background: #ffffff;
   border-bottom: 1px solid rgba(9, 43, 87, 0.07);
-  transition: border-color 0.3s, box-shadow 0.3s;
+  transition: background 0.3s, border-color 0.3s, box-shadow 0.3s, backdrop-filter 0.3s;
 }
-.header.is-scrolled {
+.header.is-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(215, 236, 255, 0.26);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(9, 43, 87, 0.12);
+}
+.header.is-scrolled,
+.header.is-overlay.is-scrolled {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
   border-color: rgba(9, 43, 87, 0.12);
   box-shadow: 0 8px 26px -16px rgba(9, 43, 87, 0.25);
 }
@@ -17,49 +29,15 @@
   justify-content: space-between;
   gap: 1.5rem;
 }
-.header__nav ul {
-  display: none;
-  align-items: center;
-  gap: 0.8rem;
-}
-.header__link {
-  position: relative;
-  display: block;
-  padding: 0.55rem 0.65rem;
-  font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif;
-  font-weight: 600;
-  font-size: 0.94rem;
-  color: #17233b;
-  transition: color 0.25s;
-}
-.header__link::after {
-  content: "";
-  position: absolute;
-  left: 0.65rem;
-  right: 0.65rem;
-  bottom: 0.1rem;
-  height: 2.5px;
-  border-radius: 2px;
-  background: #d31122;
-  transform: scaleX(0);
-  transform-origin: center;
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.header__link:hover {
-  color: #071936;
-}
-.header__link:hover::after,
-.header__link.is-active::after {
-  transform: scaleX(1);
-}
-.header__link.is-active {
-  color: #071936;
-  font-weight: 700;
-}
 .header__actions {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 1.25rem;
+}
+.header__cta {
+  display: none;
+  border-radius: 999px;
+  padding: 0.5rem 1.4rem;
 }
 .header__burger {
   display: grid;
@@ -67,28 +45,17 @@
   width: 44px;
   height: 44px;
   border-radius: 10px;
-  border: 1px solid rgba(9, 43, 87, 0.12);
-  background: #fff;
+  border: 0;
+  background: transparent;
   color: #071936;
+  transition: background 0.25s, color 0.25s;
 }
-.header__cta {
-  display: none;
+.header__burger:hover {
+  background: rgba(9, 43, 87, 0.06);
+  color: #d31122;
 }
 @media (min-width: 640px) {
   .header__cta {
     display: inline-flex;
-  }
-}
-@media (min-width: 960px) {
-  .header__nav ul {
-    display: flex;
-  }
-  .header__burger {
-    display: none;
-  }
-}
-@media (max-width: 959px) {
-  .header__nav {
-    display: none;
   }
 }

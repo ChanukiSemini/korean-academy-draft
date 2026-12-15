@@ -1,15 +1,15 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { X, MessageCircle, Phone } from "lucide-react";
-import Button from "@/components/ui/Button";
-import { NAV_LINKS, SITE, whatsappLink } from "@/lib/site";
+import { X, MessageCircle, Phone, Mail, MapPin } from "lucide-react";
+import { IMG, NAV_LINKS, SITE, whatsappLink } from "@/lib/site";
 import "./MobileNav.css";
 
 type Props = { open: boolean; onClose: () => void; isActive: (href: string) => boolean };
 
-/** Right-hand slide-in drawer with scroll lock, Escape-to-close and focus handling. */
+/** Full-screen split editorial menu overlay with scroll lock, Escape-to-close, and focus handling. */
 export default function MobileNav({ open, onClose, isActive }: Props) {
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -23,31 +23,64 @@ export default function MobileNav({ open, onClose, isActive }: Props) {
   }, [open, onClose]);
 
   return (
-    <div className={`mnav ${open ? "is-open" : ""}`} aria-hidden={!open} inert={!open}>
-      <div className="mnav__scrim" onClick={onClose} />
-      <aside id="mobile-nav" className="mnav__panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div id="mobile-nav" className={`mnav ${open ? "is-open" : ""}`} role="dialog" aria-modal="true" aria-label="Menu" aria-hidden={!open} inert={!open}>
+      <div className="mnav__media" aria-hidden="true">
+        <Image src={IMG.campus} alt="" fill sizes="45vw" className="mnav__img" />
+        <div className="mnav__fade" />
+      </div>
+
+      <div className="mnav__content">
         <div className="mnav__top">
-          <span className="mnav__title">Menu</span>
-          <button ref={closeRef} className="mnav__close" onClick={onClose} aria-label="Close menu"><X size={22} /></button>
+          <button ref={closeRef} className="mnav__close" onClick={onClose} aria-label="Close menu">
+            <X size={34} strokeWidth={1.25} />
+          </button>
         </div>
-        <nav aria-label="Mobile">
+
+        <nav className="mnav__nav" aria-label="Site navigation">
           <ul className="mnav__list">
             {NAV_LINKS.map((l, i) => (
-              <li key={l.href} style={{ transitionDelay: open ? `${120 + i * 50}ms` : "0ms" }}>
-                <Link href={l.href} onClick={onClose} className={isActive(l.href) ? "is-active" : ""} aria-current={isActive(l.href) ? "page" : undefined}>
-                  <span className="mnav__n">0{i + 1}</span>{l.label}
+              <li key={l.href} style={{ transitionDelay: open ? `${90 + i * 45}ms` : "0ms" }}>
+                <Link
+                  href={l.href}
+                  onClick={onClose}
+                  className={isActive(l.href) ? "is-active" : ""}
+                  aria-current={isActive(l.href) ? "page" : undefined}
+                >
+                  {l.label}
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
+
         <div className="mnav__foot">
-          <Button href="/contact" onClick={onClose} className="mnav__btn">Enquire Now</Button>
-          <Button href={whatsappLink()} variant="secondary" arrow={false} icon={<MessageCircle size={18} />} className="mnav__btn">Chat on WhatsApp</Button>
-          <a href={SITE.phoneHref} className="mnav__phone"><Phone size={16} /> {SITE.phone}</a>
+          <div className="mnav__icons">
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" className="mnav__icon">
+              <MessageCircle size={18} />
+            </a>
+            <a href={SITE.phoneHref} aria-label="Call us" className="mnav__icon">
+              <Phone size={18} />
+            </a>
+            <a href={`mailto:${SITE.email}`} aria-label="Email us" className="mnav__icon">
+              <Mail size={18} />
+            </a>
+            <Link href="/contact" onClick={onClose} aria-label="Location and contact" className="mnav__icon">
+              <MapPin size={18} />
+            </Link>
+          </div>
+
+          <div className="mnav__contact">
+            <a href={`mailto:${SITE.email}`} className="mnav__contact-link">
+              <Mail size={15} aria-hidden="true" />
+              <span>{SITE.email}</span>
+            </a>
+            <a href={SITE.phoneHref} className="mnav__contact-link">
+              <Phone size={15} aria-hidden="true" />
+              <span>{SITE.phone}</span>
+            </a>
+          </div>
         </div>
-      </aside>
+      </div>
     </div>
   );
 }
-

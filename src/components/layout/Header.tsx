@@ -1,13 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu } from "lucide-react";
 import Logo from "./Logo";
 import MobileNav from "./MobileNav";
 import Button from "@/components/ui/Button";
-import { NAV_LINKS } from "@/lib/site";
 import "./Header.css";
 
 export default function Header() {
@@ -25,30 +22,28 @@ export default function Header() {
   // close drawer on navigation
   useEffect(() => { setOpen(false); }, [pathname]);
 
+  const isHome = pathname === "/";
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
-    <header className={`header ${scrolled ? "is-scrolled" : ""}`}>
-      <div className="container-x header__inner">
-        <Logo priority />
-        <nav className="header__nav" aria-label="Main">
-          <ul>
-            {NAV_LINKS.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} className={`header__link ${isActive(l.href) ? "is-active" : ""}`} aria-current={isActive(l.href) ? "page" : undefined}>{l.label}</Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div className="header__actions">
-          <Button href="/contact" size="sm" className="header__cta">Enquire Now</Button>
-          <button className="header__burger" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open} aria-controls="mobile-nav">
-            <Menu size={24} />
-          </button>
+    <>
+      <header className={`header ${isHome ? "is-overlay" : ""} ${scrolled ? "is-scrolled" : ""}`}>
+        <div className="container-x header__inner">
+          <Logo priority />
+          <div className="header__actions">
+            <Button href="/contact" variant="secondary" size="sm" arrow={false} className="header__cta">Contact Us</Button>
+            <button className="header__burger" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open} aria-controls="mobile-nav">
+              <svg width="28" height="20" viewBox="0 0 28 20" fill="none" aria-hidden="true">
+                <line x1="1" y1="2" x2="27" y2="2" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+                <line x1="1" y1="10" x2="27" y2="10" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+                <line x1="1" y1="18" x2="27" y2="18" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+              </svg>
+            </button>
+          </div>
         </div>
-      </div>
+      </header>
       <MobileNav open={open} onClose={() => setOpen(false)} isActive={isActive} />
-    </header>
+    </>
   );
 }
 
