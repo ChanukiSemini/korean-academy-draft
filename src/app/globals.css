@@ -35,7 +35,7 @@ button { cursor: pointer; }
 
 :focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; border-radius: 6px; }
 
-.container-x { width: min(1240px, 100% - 2.5rem); margin-inline: auto; }
+.container-x { width: min(1540px, 100% - clamp(1.5rem, 4vw, 3.5rem)); margin-inline: auto; }
 .section { padding-block: clamp(4rem, 8.5vw, 7rem); position: relative; overflow: clip; }
 .section--tint {
   background: linear-gradient(135deg, #edf6ff 0%, #ffffff 52%, #fff1f5 100%);
