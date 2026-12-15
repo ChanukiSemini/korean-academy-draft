@@ -1,11 +1,12 @@
 .hhero {
   position: relative;
   overflow: hidden;
-  min-height: clamp(540px, 48vw, 680px);
+  height: calc(100svh - 78px);
+  min-height: 540px;
   display: flex;
   align-items: center;
   background: linear-gradient(120deg, #d7ecff 0%, #eef7ff 45%, #fde8ef 100%);
-  padding-block: clamp(3rem, 5.5vw, 5.2rem);
+  padding-block: clamp(1.5rem, 3vh, 3rem);
   isolation: isolate;
 }
 
@@ -135,6 +136,10 @@
 }
 
 @media (max-width: 959px) {
+  .hhero {
+    height: auto;
+    min-height: calc(100svh - 78px);
+  }
   .hhero__bg-img {
     object-position: 72% center;
   }
