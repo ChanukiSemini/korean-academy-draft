@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import Logo from "./Logo";
@@ -9,7 +10,12 @@ export default function Footer() {
   const socials = SITE.social.filter((s) => s.href);
   return (
     <footer className="footer">
-      <span className="footer__word korean" aria-hidden="true">KOREA</span>
+      <Image src="/images/Footer/footer-bg.png" alt="" fill sizes="100vw" className="footer__bg" />
+
+      <div className="container-x footer__hero">
+        <h2 className="footer__tagline">Your Gateway to Higher Education in South Korea.</h2>
+      </div>
+
       <div className="container-x footer__grid">
         <div className="footer__brand">
           <Logo variant="dark" />
@@ -24,12 +30,12 @@ export default function Footer() {
         </div>
 
         <nav aria-label="Quick links" className="footer__col">
-          <h2 className="footer__h">Quick Links</h2>
+          <h3 className="footer__h">Quick Links</h3>
           <ul>{NAV_LINKS.map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul>
         </nav>
 
         <nav aria-label="Courses" className="footer__col">
-          <h2 className="footer__h">Courses</h2>
+          <h3 className="footer__h">Courses</h3>
           <ul>
             {COURSES.map((c) => <li key={c.slug}><Link href="/courses">{c.title}</Link></li>)}
             <li><Link href="/courses">View All Courses</Link></li>
@@ -37,7 +43,7 @@ export default function Footer() {
         </nav>
 
         <div className="footer__col">
-          <h2 className="footer__h">Contact</h2>
+          <h3 className="footer__h">Contact</h3>
           <ul className="footer__contact">
             <li><Phone size={16} aria-hidden="true" /><a href={SITE.phoneHref}>{SITE.phone}</a></li>
             <li><Mail size={16} aria-hidden="true" /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
@@ -46,11 +52,6 @@ export default function Footer() {
           </ul>
         </div>
       </div>
-      <div className="container-x footer__bottom">
-        <p>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
-        <p>Dambulla · Kekirawa · Kurunegala · Galewela</p>
-      </div>
     </footer>
   );
 }
-
