@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Calm Serif";
+  src: url("/fonts/calm_serif/Calm%20Serif%20(DemoVersion).otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 .footer {
   position: relative;
   overflow: hidden;
@@ -26,9 +34,10 @@
   padding-bottom: clamp(7rem, 16vw, 14rem);
 }
 .footer__tagline {
-  max-width: 14ch;
+  max-width: 16ch;
+  font-family: "Calm Serif", Georgia, "Times New Roman", serif;
   font-size: clamp(2.2rem, 5.4vw, 4.6rem);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.08;
   letter-spacing: -0.02em;
   text-transform: uppercase;
