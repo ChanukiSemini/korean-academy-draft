@@ -3,8 +3,16 @@ import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import Logo from "./Logo";
 import { NAV_LINKS, SITE, whatsappLink } from "@/lib/site";
-import { COURSES } from "@/lib/content";
 import "./Footer.css";
+
+const SERVICES = [
+  { label: "University Consultation", href: "/contact" },
+  { label: "Korean Language Classes", href: "/courses" },
+  { label: "TOPIK Preparation", href: "/courses" },
+  { label: "Student Visa Guidance", href: "/contact" },
+  { label: "Interview Preparation", href: "/contact" },
+  { label: "Financial Documentation Guidance", href: "/contact" },
+] as const;
 
 export default function Footer() {
   const socials = SITE.social.filter((s) => s.href);
@@ -34,11 +42,10 @@ export default function Footer() {
           <ul>{NAV_LINKS.map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul>
         </nav>
 
-        <nav aria-label="Courses" className="footer__col">
-          <h3 className="footer__h">Courses</h3>
+        <nav aria-label="Our services" className="footer__col">
+          <h3 className="footer__h">Our Services</h3>
           <ul>
-            {COURSES.map((c) => <li key={c.slug}><Link href="/courses">{c.title}</Link></li>)}
-            <li><Link href="/courses">View All Courses</Link></li>
+            {SERVICES.map((s) => <li key={s.label}><Link href={s.href}>{s.label}</Link></li>)}
           </ul>
         </nav>
 
