@@ -21,12 +21,6 @@ export default function ContactMain() {
         </header>
 
         <div className="cpage__grid">
-          <div className="cpage__form-card">
-            <h2 className="cpage__card-h">Send Us a Message</h2>
-            <span className="cpage__card-bar" aria-hidden="true" />
-            <ContactForm />
-          </div>
-
           <div className="cpage__right">
             <div className="cpage__info-card">
               <h2 className="cpage__card-h">Contact Information</h2>
@@ -86,6 +80,12 @@ export default function ContactMain() {
                 </div>
               </div>
             </div>
+          </div>
+
+          <div className="cpage__form-card">
+            <h2 className="cpage__card-h">Send Us a Message</h2>
+            <span className="cpage__card-bar" aria-hidden="true" />
+            <ContactForm />
           </div>
         </div>
       </div>

@@ -60,7 +60,7 @@
 
 @media (min-width: 920px) {
   .cpage__grid {
-    grid-template-columns: 0.92fr 1.08fr;
+    grid-template-columns: 1.08fr 0.92fr;
     gap: 2rem;
   }
 }
