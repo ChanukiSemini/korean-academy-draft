@@ -1,11 +1,3 @@
-@font-face {
-  font-family: "Calm Serif";
-  src: url("/fonts/calm_serif/Calm%20Serif%20(DemoVersion).otf") format("opentype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
 .footer {
   position: relative;
   overflow: hidden;

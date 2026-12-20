@@ -39,7 +39,7 @@ export default function MobileNav({ open, onClose, isActive }: Props) {
         <nav className="mnav__nav" aria-label="Site navigation">
           <ul className="mnav__list">
             {NAV_LINKS.map((l, i) => (
-              <li key={l.href} style={{ transitionDelay: open ? `${90 + i * 45}ms` : "0ms" }}>
+              <li key={l.href} style={{ transitionDelay: open ? `${250 + i * 70}ms` : "0ms" }}>
                 <Link
                   href={l.href}
                   onClick={onClose}
