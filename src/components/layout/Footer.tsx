@@ -19,7 +19,7 @@ export default function Footer() {
       <div className="container-x footer__grid">
         <div className="footer__brand">
           <Logo variant="dark" />
-          <p>Korean language education and guidance for ambitious students in Dambulla and nearby areas of Sri Lanka, online and in person.</p>
+          <p>Empowering Sri Lankan students to pursue higher education in South Korea through quality Korean language education, TOPIK preparation, university consultation, and professional student guidance.</p>
           <div className="footer__social">
             {socials.length ? (
               socials.map((s) => <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>)
