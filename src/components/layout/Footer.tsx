@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import Logo from "./Logo";
 import { NAV_LINKS, SITE, whatsappLink } from "@/lib/site";
 import "./Footer.css";
@@ -55,6 +55,14 @@ export default function Footer() {
             <li><Phone size={16} aria-hidden="true" /><a href={SITE.phoneHref}>{SITE.phone}</a></li>
             <li><Mail size={16} aria-hidden="true" /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
             <li><MapPin size={16} aria-hidden="true" /><span>{SITE.mainLocation}<br /><small>Also serving {SITE.serviceAreas.join(", ")}</small></span></li>
+            <li>
+              <Clock size={16} aria-hidden="true" />
+              <span>
+                Tue – Sat: 8 AM – 2 PM<br />
+                Sun: 8 AM – 12 PM<br />
+                Monday: Closed
+              </span>
+            </li>
             <li><a className="footer__wa" href={whatsappLink()} target="_blank" rel="noopener noreferrer">Chat on WhatsApp →</a></li>
           </ul>
         </div>
