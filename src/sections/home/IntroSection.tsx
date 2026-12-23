@@ -16,22 +16,19 @@ export default function IntroSection() {
             eyebrow="Who We Are"
             title={
               <span id="intro-title">
-                Helping Ambitious Students Take Their <span className="hero-accent">Next Step.</span>
+                Helping Ambitious Students
+                <br />
+                Take Their <span className="intro__accent">Next Step.</span>
               </span>
             }
           />
           <Reveal delay={0.2}>
             <p className="intro__p">
-              AS Korean Higher Educational Academy, based in Dambulla, Sri Lanka, offers Korean language classes online and in person, along with educational consultation for students curious about studying in South Korea.
+              A Korean language education and higher education guidance institute for Sri Lankan students, providing the right knowledge, preparation, and support to study and build a future in South Korea.
             </p>
           </Reveal>
-          <Reveal delay={0.28}>
-            <p className="intro__p">
-              We support students after their A/L examinations and beyond with clear, honest information and friendly guidance, one step at a time.
-            </p>
-          </Reveal>
-          <Reveal delay={0.36}>
-            <Button href="/about">Discover Our Academy</Button>
+          <Reveal delay={0.3}>
+            <Button href="/about" variant="secondary" className="intro__btn">Learn More About Us</Button>
           </Reveal>
         </div>
         <Reveal className="intro__media" x={30} y={0}>
