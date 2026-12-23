@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { motion } from "motion/react";
 import Reveal from "@/components/ui/Reveal";
 import { Petals } from "@/components/ui/Decor";
 import "./WhatWeDo.css";
@@ -219,13 +222,24 @@ export default function WhatWeDo() {
           {SERVICES.map((item, idx) => {
             const Icon = item.icon;
             return (
-              <Reveal key={item.title} delay={idx * 0.06} y={20} className="wwd__card">
+              <motion.div
+                key={item.title}
+                className="wwd__card"
+                initial={{ opacity: 0, y: 48, scale: 0.92 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.85,
+                  ease: [0.22, 1, 0.36, 1],
+                  delay: idx * 0.14,
+                }}
+              >
                 <div className="wwd__icon" aria-hidden="true">
                   <Icon />
                 </div>
                 <h3 className="wwd__card-title">{item.title}</h3>
                 {item.sub && <span className="wwd__card-sub">{item.sub}</span>}
-              </Reveal>
+              </motion.div>
             );
           })}
         </div>
