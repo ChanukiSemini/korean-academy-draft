@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Button from "@/components/ui/Button";
@@ -59,9 +59,10 @@ export default function IntroSection() {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: copy,
-          start: "top 82%",
-          end: "bottom 42%",
-          scrub: 0.6,
+          start: "top 92%",
+          end: "top 32%",
+          scrub: 0.5,
+          invalidateOnRefresh: true,
         },
       });
 
@@ -70,7 +71,15 @@ export default function IntroSection() {
         .to(bodyChars, { color: "#4b5c73", stagger: 0.012, ease: "none" }, ">-0.08");
     }, section);
 
-    return () => ctx.revert();
+    const raf = requestAnimationFrame(() => ScrollTrigger.refresh());
+    const onLoad = () => ScrollTrigger.refresh();
+    window.addEventListener("load", onLoad);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("load", onLoad);
+      ctx.revert();
+    };
   }, []);
 
   return (
@@ -82,8 +91,6 @@ export default function IntroSection() {
 
       <div className="container-x intro__wrap">
         <div ref={copyRef} className="intro__copy">
-          <p className="eyebrow intro__eyebrow">About AS Korean</p>
-
           <h2 id="intro-title" className="intro__title">
             <span className="sr-only">
               {HEADING_LINE_1} {HEADING_LINE_2}
@@ -108,11 +115,19 @@ export default function IntroSection() {
               arrow={false}
               className="intro__btn"
             >
-              <span>Discover our story</span>
-              <ArrowUpRight size={17} className="intro__btn-icon" aria-hidden="true" />
+              <span>Discover Our Story</span>
+              <ArrowRight size={17} className="intro__btn-icon" aria-hidden="true" />
             </Button>
           </Reveal>
         </div>
+      </div>
+
+      <div className="intro__kicker" aria-label="Who We Are">
+        <span className="intro__watermark">
+          <span>WHO</span>
+          <span>WE</span>
+          <span>ARE</span>
+        </span>
       </div>
     </section>
   );
