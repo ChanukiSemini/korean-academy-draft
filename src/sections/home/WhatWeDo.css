@@ -54,7 +54,12 @@
 
   .wwd__grid {
     justify-self: start;
-    margin-left: clamp(1.25rem, 2.5vw, 2.5rem);
+    margin-left: clamp(4rem, 6.5vw, 6.5rem);
+    margin-top: clamp(3.5rem, 5.8vw, 5.5rem);
+  }
+
+  .wwd__subtitle {
+    white-space: nowrap;
   }
 }
 
