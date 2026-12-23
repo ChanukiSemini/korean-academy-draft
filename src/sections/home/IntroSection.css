@@ -4,7 +4,7 @@
   overflow-x: clip;
   overflow-y: visible;
   padding-top: clamp(4.5rem, 8vw, 7rem);
-  padding-bottom: clamp(5rem, 9vw, 7.5rem);
+  padding-bottom: clamp(2.5rem, 4.5vw, 4rem);
   background: linear-gradient(180deg, #ffffff 0%, #eef6ff 35%, #f5f9ff 72%, #ffffff 100%);
   isolation: isolate;
 }
@@ -41,7 +41,7 @@
 .intro__watermark {
   display: grid;
   font-family: var(--font-h);
-  font-size: clamp(3.4rem, 6vw, 6.2rem);
+  font-size: clamp(3.6rem, 6.4vw, 6.4rem);
   font-weight: 800;
   letter-spacing: 0.02em;
   line-height: 0.9;
@@ -58,7 +58,7 @@
   }
 
   .intro__watermark {
-    font-size: clamp(2.6rem, 4.6vw, 3.8rem);
+    font-size: clamp(2.8rem, 4.8vw, 4rem);
   }
 }
 
