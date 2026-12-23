@@ -5,10 +5,19 @@ import { Mail, Pencil, Phone, Send, User } from "lucide-react";
 import { SITE, whatsappLink } from "@/lib/site";
 import "./ContactForm.css";
 
-type Values = { name: string; phone: string; email: string; message: string };
-type Errors = Partial<Record<keyof Values, string>>;
+const SERVICES = [
+  "University Consultation",
+  "Korean Language Classes",
+  "TOPIK Preparation",
+  "Student Visa Guidance",
+  "Interview Preparation",
+  "Financial Documentation Guidance",
+] as const;
 
-const EMPTY: Values = { name: "", phone: "", email: "", message: "" };
+type Values = { name: string; phone: string; email: string; message: string; services: string[] };
+type Errors = Partial<Record<"name" | "phone" | "email" | "message", string>>;
+
+const EMPTY: Values = { name: "", phone: "", email: "", message: "", services: [] };
 
 function validate(v: Values): Errors {
   const e: Errors = {};
@@ -30,10 +39,19 @@ export default function ContactForm() {
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState(false);
 
-  const set = (k: keyof Values) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const set = (k: "name" | "phone" | "email" | "message") => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setValues((p) => ({ ...p, [k]: e.target.value }));
     if (errors[k]) setErrors((p) => ({ ...p, [k]: undefined }));
   };
+
+  function toggleService(service: string) {
+    setValues((p) => ({
+      ...p,
+      services: p.services.includes(service)
+        ? p.services.filter((s) => s !== service)
+        : [...p.services, service],
+    }));
+  }
 
   function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -51,6 +69,7 @@ export default function ContactForm() {
       `Name: ${values.name.trim()}`,
       `Phone: ${values.phone.trim()}`,
       ...(values.email.trim() ? [`Email: ${values.email.trim()}`] : []),
+      ...(values.services.length ? [`Services: ${values.services.join(", ")}`] : []),
       `Message: ${values.message.trim()}`,
     ];
     window.open(whatsappLink(lines.join("\n")), "_blank", "noopener,noreferrer");
@@ -59,43 +78,45 @@ export default function ContactForm() {
 
   return (
     <form className="cf" onSubmit={onSubmit} noValidate>
-      <div className="cf__field">
-        <label htmlFor="cf-name">Full Name <span aria-hidden="true">*</span></label>
-        <div className={`cf__wrap ${errors.name ? "has-error" : ""}`}>
-          <User size={18} className="cf__icon" aria-hidden="true" />
-          <input
-            id="cf-name"
-            type="text"
-            autoComplete="name"
-            placeholder="Enter your full name"
-            value={values.name}
-            onChange={set("name")}
-            aria-invalid={errors.name ? true : undefined}
-            aria-describedby={errors.name ? "cf-name-err" : undefined}
-            required
-          />
+      <div className="cf__row">
+        <div className="cf__field">
+          <label htmlFor="cf-name">Full Name <span aria-hidden="true">*</span></label>
+          <div className={`cf__wrap ${errors.name ? "has-error" : ""}`}>
+            <User size={18} className="cf__icon" aria-hidden="true" />
+            <input
+              id="cf-name"
+              type="text"
+              autoComplete="name"
+              placeholder="Enter your full name"
+              value={values.name}
+              onChange={set("name")}
+              aria-invalid={errors.name ? true : undefined}
+              aria-describedby={errors.name ? "cf-name-err" : undefined}
+              required
+            />
+          </div>
+          {errors.name && <p id="cf-name-err" className="cf__err" role="alert">{errors.name}</p>}
         </div>
-        {errors.name && <p id="cf-name-err" className="cf__err" role="alert">{errors.name}</p>}
-      </div>
 
-      <div className="cf__field">
-        <label htmlFor="cf-phone">Phone Number <span aria-hidden="true">*</span></label>
-        <div className={`cf__wrap ${errors.phone ? "has-error" : ""}`}>
-          <Phone size={18} className="cf__icon" aria-hidden="true" />
-          <input
-            id="cf-phone"
-            type="tel"
-            autoComplete="tel"
-            inputMode="tel"
-            placeholder="Enter your phone number"
-            value={values.phone}
-            onChange={set("phone")}
-            aria-invalid={errors.phone ? true : undefined}
-            aria-describedby={errors.phone ? "cf-phone-err" : undefined}
-            required
-          />
+        <div className="cf__field">
+          <label htmlFor="cf-phone">Phone Number <span aria-hidden="true">*</span></label>
+          <div className={`cf__wrap ${errors.phone ? "has-error" : ""}`}>
+            <Phone size={18} className="cf__icon" aria-hidden="true" />
+            <input
+              id="cf-phone"
+              type="tel"
+              autoComplete="tel"
+              inputMode="tel"
+              placeholder="Enter your phone number"
+              value={values.phone}
+              onChange={set("phone")}
+              aria-invalid={errors.phone ? true : undefined}
+              aria-describedby={errors.phone ? "cf-phone-err" : undefined}
+              required
+            />
+          </div>
+          {errors.phone && <p id="cf-phone-err" className="cf__err" role="alert">{errors.phone}</p>}
         </div>
-        {errors.phone && <p id="cf-phone-err" className="cf__err" role="alert">{errors.phone}</p>}
       </div>
 
       <div className="cf__field">
@@ -122,7 +143,7 @@ export default function ContactForm() {
           <Pencil size={18} className="cf__icon cf__icon--top" aria-hidden="true" />
           <textarea
             id="cf-message"
-            rows={5}
+            rows={4}
             placeholder="Type your message here..."
             value={values.message}
             onChange={set("message")}
@@ -133,6 +154,22 @@ export default function ContactForm() {
         </div>
         {errors.message && <p id="cf-message-err" className="cf__err" role="alert">{errors.message}</p>}
       </div>
+
+      <fieldset className="cf__fieldset">
+        <legend>Services</legend>
+        <div className="cf__checks">
+          {SERVICES.map((s) => (
+            <label key={s} className="cf__check">
+              <input
+                type="checkbox"
+                checked={values.services.includes(s)}
+                onChange={() => toggleService(s)}
+              />
+              <span>{s}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
 
       <button type="submit" className="cf__submit">
         <Send size={18} aria-hidden="true" />
