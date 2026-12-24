@@ -48,12 +48,23 @@
 
 @media (min-width: 961px) {
   .wwd__wrap {
-    grid-template-columns: minmax(300px, 370px) minmax(0, 1fr);
+    grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
     align-items: start;
   }
 
   .wwd__grid {
     justify-self: start;
+    margin-left: clamp(1.5rem, 3.5vw, 4.5rem);
+    margin-top: clamp(2.5rem, 5vw, 5.5rem);
+  }
+}
+
+@media (min-width: 1240px) {
+  .wwd__wrap {
+    grid-template-columns: minmax(300px, 370px) minmax(0, 1fr);
+  }
+
+  .wwd__grid {
     margin-left: clamp(4rem, 6.5vw, 6.5rem);
     margin-top: clamp(3.5rem, 5.8vw, 5.5rem);
   }

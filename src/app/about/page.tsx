@@ -11,7 +11,7 @@ import { buildMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = buildMetadata({
   title: "About Our Korean Academy in Dambulla",
-  description: "Meet AS Korean Higher Educational Academy in Dambulla, Sri Lanka: our story, mission, learning approach and the team helping students learn Korean.",
+  description: "Meet ASK Academy in Dambulla, Sri Lanka: our story, mission, learning approach and the team helping students learn Korean.",
   path: "/about",
 });
 

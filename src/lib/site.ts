@@ -3,8 +3,8 @@
  * Strings are kept in plain objects so a Sinhala translation layer can be added later.
  */
 export const SITE = {
-  name: "AS Korean Higher Educational Academy",
-  shortName: "AS Korean",
+  name: "ASK Academy",
+  shortName: "ASK Academy",
   url: "https://askorean.lk", // TODO: replace with the live domain
   tagline: "Your Journey to Korea Starts Here",
   phone: "+94 76 841 9183",
@@ -31,7 +31,7 @@ export const NAV_LINKS = [
 ] as const;
 
 export const DEFAULT_WHATSAPP_MESSAGE =
-  "Hello AS Korean Higher Educational Academy, I would like to know more about your Korean language classes.";
+  "Hello ASK Academy, I would like to know more about your Korean language classes.";
 
 /** Build a wa.me deep link with a pre-filled message. */
 export function whatsappLink(message: string = DEFAULT_WHATSAPP_MESSAGE): string {

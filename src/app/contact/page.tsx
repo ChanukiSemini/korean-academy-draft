@@ -3,7 +3,7 @@ import ContactMain from "@/sections/contact/ContactMain";
 import { buildMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Contact Us | AS Korean Higher Educational Academy",
+  title: "Contact Us | ASK Academy",
   description: "Get in touch with our team for course information, university consultation, visa guidance, or any other enquiries. Branches in Kurunegala and Dambulla.",
   path: "/contact",
 });

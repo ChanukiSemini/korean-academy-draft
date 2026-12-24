@@ -118,7 +118,13 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: min(480px, 90vw);
+  width: min(400px, 86vw);
+}
+
+@media (min-width: 900px) {
+  .partner__plaque-wrap {
+    width: clamp(300px, 36vw, 480px);
+  }
 }
 
 .partner__plaque-glow {

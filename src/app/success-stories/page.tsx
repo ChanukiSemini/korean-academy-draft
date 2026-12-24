@@ -10,7 +10,7 @@ import { buildMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = buildMetadata({
   title: "Student Success Stories",
-  description: "Discover the experiences and achievements of students connected with AS Korean Higher Educational Academy in Dambulla, Sri Lanka.",
+  description: "Discover the experiences and achievements of students connected with ASK Academy in Dambulla, Sri Lanka.",
   path: "/success-stories",
 });
 

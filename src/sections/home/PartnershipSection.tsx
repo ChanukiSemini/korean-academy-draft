@@ -54,7 +54,7 @@ export default function PartnershipSection() {
 
           <Reveal delay={0.22} y={16}>
             <p className="partner__text">
-              AS Korean Higher Educational Academy has been appointed as the Sri Lanka–Korea Office of Jeonbuk Science University, effective from 15 September 2026, to support the recruitment of talented Sri Lankan students.
+              ASK Academy has been appointed as the Sri Lanka–Korea Office of Jeonbuk Science University, effective from 15 September 2026, to support the recruitment of talented Sri Lankan students.
             </p>
           </Reveal>
         </div>

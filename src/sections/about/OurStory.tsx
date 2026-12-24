@@ -14,7 +14,7 @@ export default function OurStory() {
         </Reveal>
         <div className="story__copy">
           <SectionHeading eyebrow="Our Story" title={<span id="story-title">A Local Academy with a Global Outlook.</span>} />
-          <Reveal delay={0.15}><p>AS Korean Higher Educational Academy is a Korean language and educational guidance academy based in Dambulla, Sri Lanka, welcoming students from Kekirawa, Kurunegala, Galewela and beyond.</p></Reveal>
+          <Reveal delay={0.15}><p>ASK Academy is a Korean language and educational guidance academy based in Dambulla, Sri Lanka, welcoming students from Kekirawa, Kurunegala, Galewela and beyond.</p></Reveal>
           <Reveal delay={0.2}><p>Our focus is Korean language education: helping students build real, practical skills while they explore the educational opportunities that Korea may offer.</p></Reveal>
           <Reveal delay={0.25}><p>We are committed to honest guidance. We explain the options, share what we know, and support each student&rsquo;s decisions without making promises about outcomes.</p></Reveal>
           <Reveal delay={0.3}><p className="story__draft">Founding story: the academy&rsquo;s founding date, founder&rsquo;s message and milestones will be added here once confirmed.</p></Reveal>

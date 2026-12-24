@@ -27,7 +27,7 @@ export default function StoriesHero() {
         <Reveal delay={0.2}>
           <p className="shero__text">
             Discover the experiences and achievements of students learning Korean and preparing for{" "}
-            <strong>South Korea with AS Korean Higher Educational Academy.</strong>
+            <strong>South Korea with ASK Academy.</strong>
           </p>
         </Reveal>
         <Reveal delay={0.3}>

@@ -28,7 +28,7 @@ export default function ContactHero() {
           <Reveal delay={0.2}>
             <p className="kh__text">
               Have questions about Korean language classes or educational opportunities in{" "}
-              <strong>South Korea with AS Korean Higher Educational Academy?</strong> Our friendly team in Dambulla is ready to help you get started.
+              <strong>South Korea with ASK Academy?</strong> Our friendly team in Dambulla is ready to help you get started.
             </p>
           </Reveal>
           <Reveal delay={0.3}>

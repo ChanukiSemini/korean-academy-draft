@@ -80,7 +80,7 @@
   white-space: nowrap;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .sp__title {
     white-space: normal;
   }
@@ -98,10 +98,20 @@
 .sp__cap { z-index: 2; }
 
 @media (min-width: 900px) {
-  .sp__grid { grid-template-columns: 1.7fr 1fr; grid-template-rows: 1fr 1fr; gap: 1.25rem; height: 620px; }
+  .sp__grid { grid-template-columns: 1.7fr 1fr; grid-template-rows: 1fr 1fr; gap: 1.25rem; height: clamp(460px, 48vw, 620px); }
   .sp__main { grid-column: 1; grid-row: 1 / span 2; aspect-ratio: auto; }
   .sp__small { aspect-ratio: auto; }
-  .sp__b { margin-left: 2.5rem; }
+  .sp__b { margin-left: clamp(1rem, 2.5vw, 2.5rem); }
+}
+
+@media (max-width: 520px) {
+  .sp__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sp__small {
+    aspect-ratio: 4 / 3;
+  }
 }
 
 @media (max-width: 960px) {
