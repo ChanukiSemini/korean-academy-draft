@@ -1,92 +1,105 @@
 .chero {
   position: relative;
   overflow: hidden;
-  min-height: clamp(480px, 46vw, 620px);
+  height: calc(100svh - 78px);
+  min-height: 540px;
   display: flex;
   align-items: center;
-  background: linear-gradient(120deg, #d7ecff 0%, #eef7ff 45%, #fde8ef 100%);
-  padding-block: 1.75rem clamp(3.5rem, 6vw, 5.2rem);
+  background: #e6f2ff;
   isolation: isolate;
 }
-.chero__bg {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-}
+
 .chero__img {
   object-fit: cover;
   object-position: center right;
+  z-index: 0;
 }
-.chero__overlay {
+
+.chero__veil {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 1;
+  pointer-events: none;
   background: linear-gradient(
     90deg,
-    rgba(232, 245, 255, 0.88) 0%,
-    rgba(242, 249, 255, 0.72) 50%,
-    rgba(255, 255, 255, 0.15) 78%
+    rgba(235, 245, 255, 0.35) 0%,
+    rgba(235, 245, 255, 0.12) 48%,
+    rgba(235, 245, 255, 0) 70%
   );
 }
-.chero__petals {
-  left: 48%;
-  bottom: 8%;
-  opacity: 0.65;
-}
-.chero__grid {
-  position: relative;
+
+.chero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 150px;
   z-index: 2;
-  display: grid;
-  gap: 2.5rem;
-  align-items: center;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.65) 58%,
+    #ffffff 100%
+  );
 }
-@media (min-width: 960px) {
-  .chero__grid {
-    grid-template-columns: 1.15fr 0.85fr;
-  }
-}
+
 .chero__inner {
+  position: relative;
+  z-index: 3;
+  padding-block: clamp(2rem, 4vh, 4rem) clamp(4.5rem, 8vh, 7rem);
+}
+
+.chero__copy {
   display: grid;
-  gap: 1.35rem;
+  gap: 1.1rem;
   justify-items: start;
+  max-width: 620px;
 }
+
 .chero__eyebrow {
-  margin-top: 0.8rem;
-}
-.chero__title {
   color: #071936;
-  font-size: clamp(2.5rem, 5.3vw, 4.3rem);
-  line-height: 1.08;
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
 }
+
+.chero__title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.06em;
+  color: #071936;
+  font-size: clamp(2.5rem, 5.2vw, 4.35rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.chero__accent {
+  color: #d31122;
+}
+
 .chero__text {
   color: #3e4c63;
-  font-size: 1.12rem;
-  max-width: 52ch;
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  line-height: 1.6;
+  max-width: 44ch;
+  margin-top: 0.25rem;
 }
-.chero__text strong {
-  color: #071936;
-  font-weight: 600;
-}
-.chero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.95rem;
-  margin-top: 0.4rem;
-}
-.chero__side {
-  display: flex;
-  align-items: flex-start;
-  justify-content: flex-start;
-  min-height: 240px;
-}
-@media (max-width: 640px) {
-  .chero__actions {
-    width: 100%;
+
+@media (max-width: 899px) {
+  .chero {
+    height: auto;
+    min-height: calc(100svh - 78px);
   }
-  .chero__actions .btn {
-    width: 100%;
+  .chero__img {
+    object-position: 75% center;
   }
-  .chero__side {
-    min-height: 150px;
+  .chero__veil {
+    background: linear-gradient(
+      180deg,
+      rgba(238, 247, 255, 0.88) 0%,
+      rgba(238, 247, 255, 0.72) 60%,
+      rgba(238, 247, 255, 0.3) 100%
+    );
   }
 }
