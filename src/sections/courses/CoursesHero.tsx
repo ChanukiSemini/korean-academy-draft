@@ -18,20 +18,12 @@ export default function CoursesHero() {
       <div className="chero__veil" aria-hidden="true" />
       <div className="container-x chero__inner">
         <div className="chero__copy">
-          <motion.p
-            className="eyebrow chero__eyebrow"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            Courses
-          </motion.p>
           <motion.h1
             id="courses-title"
             className="chero__title"
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.1 }}
+            transition={{ duration: 0.65, delay: 0.08 }}
           >
             <span>Explore Our</span>
             <span className="chero__accent">Academic Programs</span>

@@ -53,14 +53,7 @@
   display: grid;
   gap: 1.1rem;
   justify-items: start;
-  max-width: 620px;
-}
-
-.chero__eyebrow {
-  color: #071936;
-  font-weight: 800;
-  font-size: 0.85rem;
-  letter-spacing: 0.1em;
+  max-width: 820px;
 }
 
 .chero__title {
@@ -68,7 +61,7 @@
   flex-direction: column;
   gap: 0.06em;
   color: #071936;
-  font-size: clamp(2.5rem, 5.2vw, 4.35rem);
+  font-size: clamp(2.5rem, 5vw, 4.35rem);
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.025em;
@@ -76,6 +69,12 @@
 
 .chero__accent {
   color: #d31122;
+}
+
+@media (min-width: 700px) {
+  .chero__accent {
+    white-space: nowrap;
+  }
 }
 
 .chero__text {
