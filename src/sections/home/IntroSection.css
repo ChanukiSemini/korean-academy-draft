@@ -1,13 +1,179 @@
-.intro__grid { display: grid; gap: 3.5rem; align-items: center; }
-@media (min-width: 960px) { .intro__grid { grid-template-columns: 1fr 1fr; gap: 6rem; } }
-.intro__copy { display: grid; gap: 1.4rem; justify-items: start; }
-.intro__p { color: #4b5c73; font-size: 1.08rem; max-width: 54ch; }
-.intro__media { position: relative; aspect-ratio: 4 / 4.4; max-width: 560px; width: 100%; margin-inline: auto; }
-.intro__photo.photo { border-radius: 220px 28px 28px 28px; }
-.intro__frame { position: absolute; inset: 1.4rem -1.2rem -1.4rem 1.2rem; border: 2px solid #2563eb; border-radius: 220px 28px 28px 28px; opacity: 0.25; }
-.intro__badge { position: absolute; left: -1rem; bottom: 2rem; background: #fff; border: 1px solid rgba(9, 43, 87, 0.12); border-radius: 18px; padding: 0.9rem 1.2rem; display: grid; font-size: 0.95rem; color: #092b57; box-shadow: 0 16px 30px -22px rgba(9, 43, 87, 0.6); }
-.intro__badge span { color: #4b5c73; font-size: 0.8rem; }
-.intro .intro__sakura { opacity: 0.45; width: clamp(180px, 22vw, 300px); }
-.intro .intro__petals { right: -1.5rem; top: -1.5rem; z-index: 3; }
-@media (max-width: 640px) { .intro__badge { left: 0.5rem; } .intro__frame { inset: 1rem -0.5rem -1rem 0.5rem; } }
+.intro {
+  position: relative;
+  z-index: 4;
+  overflow-x: clip;
+  overflow-y: visible;
+  padding-top: clamp(4.5rem, 8vw, 7rem);
+  padding-bottom: clamp(2.5rem, 4.5vw, 4rem);
+  background: linear-gradient(180deg, #ffffff 0%, #eef6ff 35%, #f5f9ff 72%, #ffffff 100%);
+  isolation: isolate;
+}
 
+.intro__wrap {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+}
+
+.intro__copy {
+  display: grid;
+  gap: 1.45rem;
+  justify-items: center;
+  text-align: center;
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+@media (min-width: 961px) {
+  .intro__copy {
+    margin-top: clamp(3.5rem, 6vw, 5.5rem);
+  }
+}
+
+.intro__kicker {
+  position: absolute;
+  right: clamp(0.75rem, 2vw, 1.75rem);
+  top: clamp(1.5rem, 3vw, 2.75rem);
+  display: grid;
+  justify-items: end;
+  text-align: right;
+  user-select: none;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.intro__watermark {
+  display: grid;
+  font-family: var(--font-h);
+  font-size: clamp(3.6rem, 6.4vw, 6.4rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 0.9;
+  opacity: 0.36;
+  color: #2563eb;
+}
+
+@media (max-width: 1199px) and (min-width: 961px) {
+  .intro__copy {
+    max-width: 620px;
+  }
+
+  .intro__watermark {
+    font-size: clamp(2.8rem, 4.8vw, 4rem);
+  }
+}
+
+@media (max-width: 960px) {
+  .intro {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .intro__kicker {
+    position: static;
+    transform: none;
+    order: -1;
+    justify-items: center;
+    text-align: center;
+    margin-bottom: 1rem;
+    padding-inline: 1rem;
+  }
+
+  .intro__watermark {
+    display: flex;
+    gap: 0.28em;
+    font-size: clamp(2.1rem, 7.5vw, 3.2rem);
+  }
+}
+
+.intro__btn:hover .intro__btn-icon {
+  transform: translateX(4px);
+}
+
+.intro__title {
+  font-size: clamp(2.5rem, 5.2vw, 4.1rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+.intro__line {
+  display: block;
+}
+
+.intro__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.intro__char {
+  display: inline;
+  color: rgba(148, 163, 184, 0.42);
+  will-change: color;
+}
+
+.intro__p {
+  font-size: clamp(1.12rem, 1.75vw, 1.38rem);
+  line-height: 1.68;
+  max-width: 52ch;
+}
+
+.intro__btn {
+  border-radius: 999px;
+  padding: 0.85rem 2rem;
+  font-size: 1rem;
+  margin-top: 0.45rem;
+  border-width: 1.5px;
+  border-color: var(--navy-deep);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(6px);
+}
+
+.intro__btn>span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.intro__btn-icon {
+  transition: transform 0.3s var(--ease);
+}
+
+.intro .intro__sakura {
+  opacity: 0.65;
+  width: clamp(190px, 24vw, 340px);
+  z-index: 1;
+}
+
+.intro .intro__sakura--tl {
+  top: 2.5rem;
+  left: -1rem;
+}
+
+.intro .intro__sakura--br {
+  bottom: -2.5rem;
+  right: -1rem;
+  width: clamp(160px, 19vw, 250px);
+}
+
+.intro .intro__petals--left {
+  left: 8%;
+  top: 26%;
+  opacity: 0.55;
+  z-index: 1;
+}
+
+.intro .intro__petals--right {
+  right: 26%;
+  top: 18%;
+  opacity: 0.5;
+  z-index: 1;
+}
+
+@media (max-width: 640px) {
+  .intro .intro__sakura {
+    opacity: 0.4;
+    width: 170px;
+  }
+}

@@ -8,7 +8,7 @@
 }
 .faq__btn:hover { color: #2563eb; }
 .faq__icon { flex: none; color: #d31122; transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
-.is-open .faq__icon { transform: rotate(135deg); }
+.is-open .faq__icon { transform: rotate(180deg); }
 .faq__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
 .is-open .faq__panel { grid-template-rows: 1fr; }
 .faq__panel-inner { overflow: hidden; }

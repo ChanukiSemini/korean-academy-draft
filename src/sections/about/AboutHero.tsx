@@ -53,7 +53,7 @@ export default function AboutHero() {
             <Reveal delay={0.12} className="ahero__lead">
               <p>
                 A welcoming learning environment that empowers students to learn Korean and explore their educational ambitions in{" "}
-                <strong>South Korea with AS Korean Higher Educational Academy</strong> from our home in Dambulla.
+                <strong>South Korea with ASK Academy</strong> from our home in Dambulla.
               </p>
             </Reveal>
 

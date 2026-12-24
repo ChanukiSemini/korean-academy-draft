@@ -33,7 +33,7 @@ export default function InspirationSection() {
         <Reveal delay={0.1}>
           <p className="insp__text">
             Explore the possibilities of language, education, and new experiences in{" "}
-            <strong>South Korea with AS Korean Higher Educational Academy.</strong>
+            <strong>South Korea with ASK Academy.</strong>
           </p>
         </Reveal>
         <Reveal delay={0.2}>

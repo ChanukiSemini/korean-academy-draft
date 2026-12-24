@@ -1,48 +1,133 @@
-import Photo from "@/components/ui/Photo";
+"use client";
+
+import { useEffect, useRef } from "react";
+import { ArrowRight } from "lucide-react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Button from "@/components/ui/Button";
-import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
 import { SakuraBranch, Petals } from "@/components/ui/Decor";
-import { IMG } from "@/lib/site";
 import "./IntroSection.css";
 
-export default function IntroSection() {
+gsap.registerPlugin(ScrollTrigger);
+
+const HEADING_LINE_1 = "Bridging Dreams and";
+const HEADING_LINE_2 = "Opportunities.";
+const DESCRIPTION =
+  "Korean language education and professional higher education guidance for Sri Lankan students, helping them prepare, plan, and build a successful future in South Korea.";
+
+function SplitText({ text, charClass }: { text: string; charClass: string }) {
+  const words = text.split(" ");
   return (
-    <section id="who-we-are" className="section intro" aria-labelledby="intro-title">
-      <SakuraBranch variant="top-right" className="intro__sakura" />
-      <div className="container-x intro__grid">
-        <div className="intro__copy">
-          <SectionHeading
-            eyebrow="Who We Are"
-            title={
-              <span id="intro-title">
-                Helping Ambitious Students Take Their <span className="hero-accent">Next Step.</span>
-              </span>
-            }
-          />
-          <Reveal delay={0.2}>
-            <p className="intro__p">
-              AS Korean Higher Educational Academy, based in Dambulla, Sri Lanka, offers Korean language classes online and in person, along with educational consultation for students curious about studying in South Korea.
-            </p>
-          </Reveal>
-          <Reveal delay={0.28}>
-            <p className="intro__p">
-              We support students after their A/L examinations and beyond with clear, honest information and friendly guidance, one step at a time.
-            </p>
-          </Reveal>
-          <Reveal delay={0.36}>
-            <Button href="/about">Discover Our Academy</Button>
+    <>
+      {words.map((word, wIdx) => (
+        <span key={wIdx} className="intro__word" aria-hidden="true">
+          {Array.from(word).map((ch, cIdx) => (
+            <span key={cIdx} className={`intro__char ${charClass}`}>
+              {ch}
+            </span>
+          ))}
+          {wIdx < words.length - 1 ? "\u00A0" : ""}
+        </span>
+      ))}
+    </>
+  );
+}
+
+export default function IntroSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const copyRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const copy = copyRef.current;
+    if (!section || !copy) return;
+
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const navyChars = copy.querySelectorAll<HTMLElement>(".intro__char--navy");
+    const redChars = copy.querySelectorAll<HTMLElement>(".intro__char--red");
+    const bodyChars = copy.querySelectorAll<HTMLElement>(".intro__char--body");
+
+    if (prefersReduced) {
+      gsap.set(navyChars, { color: "#071936" });
+      gsap.set(redChars, { color: "#d31122" });
+      gsap.set(bodyChars, { color: "#4b5c73" });
+      return;
+    }
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: copy,
+          start: "top 92%",
+          end: "top 32%",
+          scrub: 0.5,
+          invalidateOnRefresh: true,
+        },
+      });
+
+      tl.to(navyChars, { color: "#071936", stagger: 0.03, ease: "none" }, 0)
+        .to(redChars, { color: "#d31122", stagger: 0.03, ease: "none" }, ">-0.12")
+        .to(bodyChars, { color: "#4b5c73", stagger: 0.012, ease: "none" }, ">-0.08");
+    }, section);
+
+    const raf = requestAnimationFrame(() => ScrollTrigger.refresh());
+    const onLoad = () => ScrollTrigger.refresh();
+    window.addEventListener("load", onLoad);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("load", onLoad);
+      ctx.revert();
+    };
+  }, []);
+
+  return (
+    <section ref={sectionRef} id="who-we-are" className="section intro" aria-labelledby="intro-title">
+      <SakuraBranch variant="top-left" className="intro__sakura intro__sakura--tl" />
+      <SakuraBranch variant="bottom-right" className="intro__sakura intro__sakura--br" />
+      <Petals className="intro__petals intro__petals--left" />
+      <Petals className="intro__petals intro__petals--right" />
+
+      <div className="container-x intro__wrap">
+        <div ref={copyRef} className="intro__copy">
+          <h2 id="intro-title" className="intro__title">
+            <span className="sr-only">
+              {HEADING_LINE_1} {HEADING_LINE_2}
+            </span>
+            <span className="intro__line">
+              <SplitText text={HEADING_LINE_1} charClass="intro__char--navy" />
+            </span>
+            <span className="intro__line">
+              <SplitText text={HEADING_LINE_2} charClass="intro__char--red" />
+            </span>
+          </h2>
+
+          <p className="intro__p">
+            <span className="sr-only">{DESCRIPTION}</span>
+            <SplitText text={DESCRIPTION} charClass="intro__char--body" />
+          </p>
+
+          <Reveal delay={0.15} y={16}>
+            <Button
+              href="/about"
+              variant="secondary"
+              arrow={false}
+              className="intro__btn"
+            >
+              <span>Discover Our Story</span>
+              <ArrowRight size={17} className="intro__btn-icon" aria-hidden="true" />
+            </Button>
           </Reveal>
         </div>
-        <Reveal className="intro__media" x={30} y={0}>
-          <div className="intro__frame" aria-hidden="true" />
-          <Photo src={IMG.classroom} alt="Illustrative Korean language classroom at the academy" sizes="(max-width: 960px) 90vw, 560px" className="intro__photo" />
-          <Petals className="intro__petals" />
-          <div className="intro__badge">
-            <strong>Online</strong> &amp; <strong>In-Person</strong>
-            <span>Korean classes</span>
-          </div>
-        </Reveal>
+      </div>
+
+      <div className="intro__kicker" aria-label="Who We Are">
+        <span className="intro__watermark">
+          <span>WHO</span>
+          <span>WE</span>
+          <span>ARE</span>
+        </span>
       </div>
     </section>
   );

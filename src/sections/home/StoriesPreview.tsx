@@ -1,6 +1,6 @@
+import Image from "next/image";
 import Photo from "@/components/ui/Photo";
 import Button from "@/components/ui/Button";
-import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
 import { GALLERY } from "@/lib/content";
 import "./StoriesPreview.css";
@@ -8,11 +8,31 @@ import "./StoriesPreview.css";
 export default function StoriesPreview() {
   const [main, a, b] = [GALLERY[0], GALLERY[1], GALLERY[2]];
   return (
-    <section className="section section--tint sp" aria-labelledby="sp-title">
-      <div className="container-x">
+    <section className="section sp" aria-labelledby="sp-title">
+      <div className="sp__bg" aria-hidden="true">
+        <Image
+          src="/images/blossom.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="sp__bg-img"
+        />
+        <div className="sp__bg-blend" />
+      </div>
+
+      <div className="container-x sp__wrap">
         <div className="sp__head">
-          <SectionHeading eyebrow="Student Success Stories" title={<span id="sp-title">Real Students. Real Journeys.</span>} />
-          <Reveal><Button href="/success-stories">Explore Success Stories</Button></Reveal>
+          <div className="sp__kicker" aria-hidden="true">
+            <span className="sp__watermark">
+              <span>SUCCESS</span>
+              <span>STORIES</span>
+            </span>
+          </div>
+          <Reveal y={18}>
+            <h2 id="sp-title" className="sp__title">
+              Real Students. <span className="sp__accent">Real Journeys.</span>
+            </h2>
+          </Reveal>
         </div>
         <div className="sp__grid">
           <Reveal className="sp__main photo-hover">
@@ -28,7 +48,9 @@ export default function StoriesPreview() {
             <p className="sp__cap">{b.caption}</p>
           </Reveal>
         </div>
-        <p className="sp__note">Demonstration images. Genuine student photographs and verified quotes from the academy will replace these.</p>
+        <div className="sp__cta">
+          <Reveal delay={0.1}><Button href="/success-stories">Explore Success Stories</Button></Reveal>
+        </div>
       </div>
     </section>
   );

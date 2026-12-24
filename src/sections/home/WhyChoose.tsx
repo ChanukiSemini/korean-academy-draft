@@ -19,7 +19,7 @@ export default function WhyChoose() {
       <div className="container-x why__grid">
         <div className="why__head">
           <SectionHeading
-            eyebrow="Why Choose AS Korean?"
+            eyebrow="Why Choose ASK Academy?"
             title={
               <span id="why-title">
                 More Than Language Learning. A Journey Toward <span className="hero-accent">Opportunity.</span>

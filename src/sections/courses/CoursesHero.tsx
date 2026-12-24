@@ -28,7 +28,7 @@ export default function CoursesHero() {
           <Reveal delay={0.2}>
             <p className="chero__text">
               Discover Korean language learning opportunities designed to help you build confidence and move toward your goals in{" "}
-              <strong>South Korea with AS Korean Higher Educational Academy.</strong>
+              <strong>South Korea with ASK Academy.</strong>
             </p>
           </Reveal>
           <Reveal delay={0.35}>
