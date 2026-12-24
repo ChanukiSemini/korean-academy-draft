@@ -58,24 +58,9 @@ export default function ProgramsSection() {
         </span>
       </div>
 
+      <SakuraBranch variant="top-left" className="programs__sakura-tl" />
       <SakuraBranch variant="bottom-left" className="programs__sakura" />
       <Petals className="programs__petals" />
-      <svg
-        className="programs__waves"
-        viewBox="0 0 1440 220"
-        fill="none"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <path
-          d="M0 130 C240 60, 480 185, 760 120 C1020 60, 1240 155, 1440 95 L1440 220 L0 220 Z"
-          fill="rgba(220, 238, 255, 0.45)"
-        />
-        <path
-          d="M0 165 C300 110, 620 205, 960 145 C1180 105, 1320 165, 1440 135 L1440 220 L0 220 Z"
-          fill="rgba(255, 242, 246, 0.5)"
-        />
-      </svg>
 
       <div className="container-x programs__wrap">
         <div className="programs__head">
