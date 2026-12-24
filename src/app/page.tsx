@@ -26,7 +26,14 @@ export default function HomePage() {
       <IntakesBanner />
       <PartnershipSection />
       <StoriesPreview />
-      <FaqSection items={HOME_FAQS} title="Questions About Learning Korean?" />
+      <FaqSection
+        items={HOME_FAQS}
+        title={
+          <>
+            Questions About Learning <span className="faqs__accent">Korean?</span>
+          </>
+        }
+      />
     </>
   );
 }
