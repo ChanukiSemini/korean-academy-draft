@@ -24,6 +24,7 @@ function WhatsAppIcon() {
 export default function ContactMain() {
   return (
     <section className="cpage" aria-labelledby="contact-title">
+      <div className="cpage__grid-bg" aria-hidden="true" />
       <div className="container-x cpage__wrap">
         <header className="cpage__head">
           <h1 id="contact-title" className="cpage__title">Contact our team</h1>

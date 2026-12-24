@@ -1,29 +1,87 @@
-import { Signal, Monitor, Users } from "lucide-react";
-import SectionHeading from "@/components/ui/SectionHeading";
+import Link from "next/link";
+import { ArrowRight, BookCopy, GraduationCap, Laptop } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 import "./CourseIntro.css";
 
-const PTS = [
-  { icon: Signal, title: "Three levels", text: "Beginner, Intermediate and Advanced categories." },
-  { icon: Monitor, title: "Online", text: "Learn from home with our online classes." },
-  { icon: Users, title: "In person", text: "Join classroom sessions at our Dambulla academy." },
-];
+const LEVELS = [
+  {
+    id: "beginner",
+    badge: "Beginner",
+    title: "Beginner Korean",
+    level: "(Level 1–2)",
+    text: "Build a strong foundation in Korean with essential vocabulary, grammar, and everyday expressions.",
+    icon: BookCopy,
+    tone: "rose",
+  },
+  {
+    id: "intermediate",
+    badge: "Intermediate",
+    title: "Intermediate Korean",
+    level: "(Level 3–4)",
+    text: "Improve your communication skills and gain confidence in academic and real-life situations.",
+    icon: Laptop,
+    tone: "blue",
+  },
+  {
+    id: "advanced",
+    badge: "Advanced",
+    title: "Advanced Korean",
+    level: "(Level 5–6)",
+    text: "Achieve fluency and develop the language skills needed for university studies and professional environments.",
+    icon: GraduationCap,
+    tone: "mint",
+  },
+] as const;
 
 export default function CourseIntro() {
   return (
-    <section className="section cintro" aria-labelledby="cintro-title">
-      <div className="container-x">
-        <SectionHeading align="center" eyebrow="Choose Your Level" title={<span id="cintro-title">Find the Right Starting Point.</span>} text="Whether you're hearing Hangul for the first time or ready to speak with more confidence, we'll help you find a place to begin. Course categories are proposed and will be confirmed by the academy." />
-        <ul className="cintro__pts">
-          {PTS.map((p, i) => (
-            <Reveal as="li" key={p.title} delay={i * 0.1} className="cintro__pt">
-              <p.icon size={26} strokeWidth={1.5} aria-hidden="true" />
-              <div><strong>{p.title}</strong><span>{p.text}</span></div>
-            </Reveal>
-          ))}
-        </ul>
+    <section className="cintro" aria-labelledby="cintro-title">
+      <div className="cintro__watermark" aria-hidden="true">
+        <span>OUR</span>
+        <span>PROGRAMS</span>
+      </div>
+
+      <div className="container-x cintro__inner">
+        <header className="cintro__head">
+          <Reveal>
+            <h2 id="cintro-title" className="cintro__title">
+              <span>Learn Korean at</span>
+              <span className="cintro__accent">Your Own Pace.</span>
+            </h2>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <p className="cintro__sub">
+              From beginner to advanced, choose the program that matches your level and achieve your goals in Korea.
+            </p>
+          </Reveal>
+        </header>
+
+        <div className="cintro__grid">
+          {LEVELS.map((item, i) => {
+            const Icon = item.icon;
+            return (
+              <Reveal key={item.id} delay={i * 0.08} className={`cintro__card cintro__card--${item.tone}`}>
+                <div className="cintro__card-top">
+                  <span className="cintro__badge">{item.badge}</span>
+                  <Icon className="cintro__icon" size={34} strokeWidth={1.6} aria-hidden="true" />
+                </div>
+                <h3 className="cintro__card-title">
+                  <span>{item.title}</span>
+                  <span className="cintro__level">{item.level}</span>
+                </h3>
+                <p className="cintro__card-text">{item.text}</p>
+              </Reveal>
+            );
+          })}
+        </div>
+
+        <Reveal delay={0.22} className="cintro__cta-wrap">
+          <Link href="#categories" className="cintro__cta">
+            <span>View Curriculum Details</span>
+            <ArrowRight size={18} aria-hidden="true" />
+          </Link>
+        </Reveal>
       </div>
     </section>
   );
 }
-

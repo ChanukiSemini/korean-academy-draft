@@ -1,9 +1,235 @@
-.cintro__pts { display: grid; gap: 0; margin-top: 3rem; border-block: 1px solid rgba(9, 43, 87, 0.12); }
-@media (min-width: 800px) { .cintro__pts { grid-template-columns: repeat(3, 1fr); } .cintro__pt + .cintro__pt { border-left: 1px solid rgba(9, 43, 87, 0.12); } }
-.cintro__pt { display: flex; gap: 1rem; align-items: flex-start; padding: 1.6rem 1.5rem; }
-.cintro__pt + .cintro__pt { border-top: 1px solid rgba(9, 43, 87, 0.12); }
-@media (min-width: 800px) { .cintro__pt + .cintro__pt { border-top: 0; } }
-.cintro__pt svg { color: #2563eb; flex: none; margin-top: 0.2rem; }
-.cintro__pt strong { display: block; font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif; color: #071936; }
-.cintro__pt span { color: #4b5c73; font-size: 0.95rem; }
+.cintro {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f9ff 38%, #eaf3ff 100%);
+  padding-block: clamp(2.5rem, 5vw, 4rem) clamp(4.5rem, 8vw, 6.5rem);
+  isolation: isolate;
+}
 
+.cintro__watermark {
+  position: absolute;
+  top: clamp(1rem, 3vw, 2.5rem);
+  right: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.4rem, 5vw, 4.4rem);
+  line-height: 0.96;
+  letter-spacing: 0.02em;
+  color: rgba(140, 179, 240, 0.32);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+@media (min-width: 800px) {
+  .cintro__pts {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+.cintro__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.cintro__head {
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  margin-bottom: clamp(2.25rem, 4.5vw, 3.25rem);
+}
+
+.cintro__title {
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: #071936;
+}
+
+.cintro__accent {
+  color: #d31122;
+}
+
+.cintro__sub {
+  max-width: 52ch;
+  color: #4b5c73;
+  font-size: clamp(0.98rem, 1.3vw, 1.08rem);
+  line-height: 1.65;
+}
+
+.cintro__grid {
+  display: grid;
+  gap: 1.35rem;
+}
+
+@media (min-width: 860px) {
+  .cintro__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+.cintro__card {
+  display: grid;
+  gap: 0.85rem;
+  align-content: start;
+  padding: 1.65rem 1.75rem 1.85rem;
+  border-radius: 20px;
+  border: 1px solid transparent;
+  box-shadow: 0 18px 36px -26px rgba(9, 43, 87, 0.22);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cintro__card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 44px -26px rgba(9, 43, 87, 0.3);
+}
+
+.cintro__card--rose {
+  background: #fff2f4;
+  border-color: #f6d5dc;
+}
+
+.cintro__card--blue {
+  background: #f0f6ff;
+  border-color: #d5e5fb;
+}
+
+.cintro__card--mint {
+  background: #f0faf4;
+  border-color: #cdebd8;
+}
+
+.cintro__card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.cintro__badge {
+  display: inline-block;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.82rem;
+  line-height: 1.2;
+}
+
+.cintro__card--rose .cintro__badge {
+  background: #f6a4b3;
+  color: #5b0d1b;
+}
+
+.cintro__card--blue .cintro__badge {
+  background: #adc8f8;
+  color: #092b57;
+}
+
+.cintro__card--mint .cintro__badge {
+  background: #b5e4c6;
+  color: #0e4a26;
+}
+
+.cintro__card--rose .cintro__icon {
+  color: #cf3554;
+}
+
+.cintro__card--blue .cintro__icon {
+  color: #2f6ce0;
+}
+
+.cintro__card--mint .cintro__icon {
+  color: #2f9c58;
+}
+
+.cintro__card-title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  font-size: 1.32rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #071936;
+}
+
+.cintro__level {
+  color: #d31122;
+}
+
+.cintro__card-text {
+  color: #2c3a50;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.cintro__cta-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(2rem, 4vw, 2.75rem);
+}
+
+.cintro__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.85rem;
+  border-radius: 999px;
+  border: 1.5px solid #071936;
+  background: #ffffff;
+  color: #071936;
+  font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.96rem;
+  transition: background 0.25s, color 0.25s, transform 0.25s;
+}
+
+.cintro__cta:hover {
+  background: #071936;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+  .cintro__pt+.cintro__pt {
+    border-left: 1px solid rgba(9, 43, 87, 0.12);
+  }
+}
+
+.cintro__pt {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1.6rem 1.5rem;
+}
+
+.cintro__pt+.cintro__pt {
+  border-top: 1px solid rgba(9, 43, 87, 0.12);
+}
+
+@media (min-width: 800px) {
+  .cintro__pt+.cintro__pt {
+    border-top: 0;
+  }
+}
+
+.cintro__pt svg {
+  color: #2563eb;
+  flex: none;
+  margin-top: 0.2rem;
+}
+
+.cintro__pt strong {
+  display: block;
+  font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif;
+  color: #071936;
+}
+
+.cintro__pt span {
+  color: #4b5c73;
+  font-size: 0.95rem;
+}
