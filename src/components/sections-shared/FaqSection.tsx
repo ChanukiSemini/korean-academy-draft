@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import FAQAccordion from "@/components/ui/FAQAccordion";
 import Button from "@/components/ui/Button";
 import Reveal from "@/components/ui/Reveal";
+import { SakuraBranch } from "@/components/ui/Decor";
 import type { Faq } from "@/lib/content";
 import { whatsappLink } from "@/lib/site";
 import "./FaqSection.css";
@@ -12,9 +13,7 @@ type Props = { items: Faq[]; title: ReactNode; eyebrow?: string; text?: string; 
 export default function FaqSection({ items, title, eyebrow = "FAQ", text = "Can't find what you're looking for? Our team is happy to help.", tint }: Props) {
   return (
     <section className={`section faqs ${tint ? "section--tint" : ""}`} aria-labelledby="faq-title">
-      <div className="faqs__kicker" aria-hidden="true">
-        <span className="faqs__watermark">{eyebrow}</span>
-      </div>
+      <SakuraBranch variant="top-left" className="faqs__sakura-tl" />
       <div className="container-x faqs__grid">
         <div className="faqs__head">
           <Reveal y={18}>

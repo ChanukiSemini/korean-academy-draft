@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { Plus } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import type { Faq } from "@/lib/content";
 import "./FAQAccordion.css";
 
@@ -35,7 +35,7 @@ export default function FAQAccordion({ items }: { items: Faq[] }) {
                 onKeyDown={(e) => onKey(e, i)}
               >
                 <span>{item.q}</span>
-                <Plus className="faq__icon" size={22} aria-hidden="true" />
+                <ChevronDown className="faq__icon" size={22} aria-hidden="true" />
               </button>
             </h3>
             <div id={`${base}-p${i}`} role="region" aria-labelledby={`${base}-b${i}`} className="faq__panel">
