@@ -43,14 +43,6 @@
   z-index: 1;
 }
 
-.programs__sakura {
-  bottom: -2rem;
-  left: -1.5rem;
-  width: clamp(170px, 20vw, 270px);
-  opacity: 0.55;
-  z-index: 1;
-}
-
 .programs__petals {
   left: 6%;
   top: 22%;

@@ -59,7 +59,6 @@ export default function ProgramsSection() {
       </div>
 
       <SakuraBranch variant="top-left" className="programs__sakura-tl" />
-      <SakuraBranch variant="bottom-left" className="programs__sakura" />
       <Petals className="programs__petals" />
 
       <div className="container-x programs__wrap">

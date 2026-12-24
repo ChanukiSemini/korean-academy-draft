@@ -3,8 +3,8 @@ import HomeHero from "@/sections/home/HomeHero";
 import IntroSection from "@/sections/home/IntroSection";
 import WhatWeDo from "@/sections/home/WhatWeDo";
 import ProgramsSection from "@/sections/home/ProgramsSection";
-import JourneySection from "@/sections/home/JourneySection";
-import InspirationSection from "@/sections/home/InspirationSection";
+import IntakesBanner from "@/sections/home/IntakesBanner";
+import PartnershipSection from "@/sections/home/PartnershipSection";
 import StoriesPreview from "@/sections/home/StoriesPreview";
 import FaqSection from "@/components/sections-shared/FaqSection";
 import { HOME_FAQS } from "@/lib/content";
@@ -23,8 +23,8 @@ export default function HomePage() {
       <IntroSection />
       <WhatWeDo />
       <ProgramsSection />
-      <JourneySection />
-      <InspirationSection />
+      <IntakesBanner />
+      <PartnershipSection />
       <StoriesPreview />
       <FaqSection items={HOME_FAQS} title="Questions About Learning Korean?" />
     </>
