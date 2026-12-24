@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import HomeHero from "@/sections/home/HomeHero";
 import IntroSection from "@/sections/home/IntroSection";
 import WhatWeDo from "@/sections/home/WhatWeDo";
-import WhyChoose from "@/sections/home/WhyChoose";
 import ProgramsSection from "@/sections/home/ProgramsSection";
 import JourneySection from "@/sections/home/JourneySection";
 import InspirationSection from "@/sections/home/InspirationSection";
@@ -23,7 +22,6 @@ export default function HomePage() {
       <HomeHero />
       <IntroSection />
       <WhatWeDo />
-      <WhyChoose />
       <ProgramsSection />
       <JourneySection />
       <InspirationSection />
