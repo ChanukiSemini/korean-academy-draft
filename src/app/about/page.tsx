@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import AboutHero from "@/sections/about/AboutHero";
 import OurStory from "@/sections/about/OurStory";
 import MissionVision from "@/sections/about/MissionVision";
+import JourneyTimeline from "@/sections/about/JourneyTimeline";
 import SupportServices from "@/sections/about/SupportServices";
 import Partners from "@/sections/about/Partners";
 import AboutCta from "@/sections/about/AboutCta";
@@ -21,6 +22,7 @@ export default function AboutPage() {
       <div className="about-flow">
         <OurStory />
         <MissionVision />
+        <JourneyTimeline />
         <SupportServices />
         <Partners />
         <AboutCta />

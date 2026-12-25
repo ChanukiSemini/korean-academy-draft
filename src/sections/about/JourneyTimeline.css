@@ -1,0 +1,238 @@
+.jtime {
+  position: relative;
+  overflow-x: clip;
+  overflow-y: visible;
+  padding-block: clamp(4.5rem, 8vw, 7rem);
+  isolation: isolate;
+}
+
+.jtime__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+}
+
+.jtime__bg-img {
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.65;
+}
+
+.jtime__sakura-tl {
+  top: -1.5rem;
+  left: -0.75rem;
+  width: clamp(165px, 20vw, 270px);
+  opacity: 0.52;
+  z-index: 0;
+}
+
+.jtime__sakura-br {
+  bottom: -2rem;
+  right: -0.75rem;
+  width: clamp(165px, 20vw, 270px);
+  opacity: 0.52;
+  z-index: 0;
+}
+
+.jtime__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1060px;
+}
+
+.jtime__watermark {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 0.28em;
+  text-align: center;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  font-family: var(--font-h);
+  font-weight: 800;
+  font-size: clamp(2.8rem, 5.5vw, 5rem);
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  color: #2563eb;
+  opacity: 0.36;
+  pointer-events: none;
+  user-select: none;
+}
+
+.jtime__track {
+  position: relative;
+  padding-block: 1rem 2rem;
+}
+
+.jtime__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.jtime__svg-active {
+  filter: drop-shadow(0 0 6px rgba(37, 99, 235, 0.28));
+}
+
+.jtime__mobile-line {
+  display: none;
+}
+
+.jtime__list {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: clamp(0.85rem, 1.8vw, 1.35rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jtime__item {
+  display: flex;
+  width: 100%;
+}
+
+.jtime__item--left {
+  justify-content: flex-start;
+}
+
+.jtime__item--right {
+  justify-content: flex-end;
+}
+
+.jtime__card {
+  position: relative;
+  width: min(470px, 46%);
+  padding: 1.85rem 1.9rem 1.95rem;
+  border-radius: 22px;
+  background: #ffffff;
+  border: 1px solid rgba(9, 43, 87, 0.09);
+  box-shadow: 0 20px 42px -28px rgba(9, 43, 87, 0.36);
+  display: grid;
+  gap: 0.55rem;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s var(--ease);
+}
+
+.jtime__card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(37, 99, 235, 0.24);
+  box-shadow: 0 26px 50px -26px rgba(9, 43, 87, 0.44);
+}
+
+.jtime__badge {
+  position: absolute;
+  top: -18px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #071936;
+  color: #ffffff;
+  font-family: var(--font-h);
+  font-size: 0.9rem;
+  font-weight: 800;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14), 0 10px 22px -8px rgba(7, 25, 54, 0.45);
+}
+
+.jtime__item--left .jtime__badge {
+  right: -16px;
+}
+
+.jtime__item--right .jtime__badge {
+  left: -16px;
+}
+
+.jtime__date {
+  font-family: var(--font-h);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #d31122;
+}
+
+.jtime__card-title {
+  font-family: var(--font-h);
+  font-size: clamp(1.18rem, 1.7vw, 1.38rem);
+  font-weight: 800;
+  line-height: 1.25;
+  color: #071936;
+}
+
+.jtime__card-text {
+  color: #3e4c63;
+  font-size: 0.95rem;
+  line-height: 1.62;
+}
+
+@media (max-width: 860px) {
+  .jtime__watermark {
+    font-size: clamp(2.1rem, 7.5vw, 3.2rem);
+    margin-bottom: 1.75rem;
+  }
+
+  .jtime__svg {
+    display: none;
+  }
+
+  .jtime__track {
+    padding-left: 2.25rem;
+  }
+
+  .jtime__mobile-line {
+    display: block;
+    position: absolute;
+    left: 14px;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 3px;
+    border-radius: 3px;
+    background: rgba(37, 99, 235, 0.16);
+    overflow: hidden;
+  }
+
+  .jtime__mobile-fill {
+    width: 100%;
+    height: 100%;
+    transform-origin: top;
+    background: linear-gradient(180deg, #2563eb 0%, #60a5fa 45%, #f472b6 75%, #d31122 100%);
+  }
+
+  .jtime__item--left,
+  .jtime__item--right {
+    justify-content: flex-start;
+  }
+
+  .jtime__card {
+    width: 100%;
+    padding: 1.5rem 1.4rem 1.6rem;
+  }
+
+  .jtime__item--left .jtime__badge,
+  .jtime__item--right .jtime__badge {
+    left: -38px;
+    right: auto;
+    top: 1.25rem;
+    width: 36px;
+    height: 36px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 640px) {
+
+  .jtime__sakura-tl,
+  .jtime__sakura-br {
+    width: 145px;
+    opacity: 0.35;
+  }
+}
