@@ -1,0 +1,130 @@
+.scs {
+  position: relative;
+  overflow: hidden;
+  min-height: 100svh;
+  padding-top: 78px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, #e4f1ff 0%, #f3f8ff 48%, #ffffff 100%);
+  isolation: isolate;
+}
+
+.scs__watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(4rem, 13vw, 11rem);
+  line-height: 0.92;
+  letter-spacing: 0.04em;
+  color: rgba(140, 179, 240, 0.16);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  text-align: center;
+}
+
+.scs__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 1.35rem;
+  padding-block: clamp(3rem, 6vw, 5rem);
+  max-width: 760px;
+}
+
+.scs__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 1.1rem;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(9, 43, 87, 0.12);
+  color: #d31122;
+  font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 24px -16px rgba(9, 43, 87, 0.25);
+}
+
+.scs__title {
+  font-size: clamp(2.4rem, 5.2vw, 4.1rem);
+  line-height: 1.08;
+  color: #071936;
+}
+
+.scs__accent {
+  color: #d31122;
+}
+
+.scs__text {
+  max-width: 52ch;
+  color: #3e4c63;
+  font-size: clamp(1rem, 1.3vw, 1.12rem);
+  line-height: 1.65;
+}
+
+.scs__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+.scs__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 50px;
+  padding: 0.8rem 1.75rem;
+  border-radius: 999px;
+  font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: background 0.25s, color 0.25s, transform 0.25s, border-color 0.25s;
+}
+
+.scs__btn--primary {
+  background: #d31122;
+  color: #ffffff;
+  box-shadow: 0 12px 24px -12px rgba(211, 17, 34, 0.65);
+}
+
+.scs__btn--primary:hover {
+  background: #b50e1d;
+  transform: translateY(-2px);
+}
+
+.scs__btn--secondary {
+  background: #ffffff;
+  color: #071936;
+  border: 1.5px solid #071936;
+}
+
+.scs__btn--secondary:hover {
+  background: #071936;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 560px) {
+  .scs__actions {
+    width: 100%;
+    flex-direction: column;
+  }
+  .scs__btn {
+    width: 100%;
+  }
+}
