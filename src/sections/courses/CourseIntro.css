@@ -94,102 +94,89 @@
   .cintro__grid {
     grid-template-columns: repeat(3, 1fr);
     gap: 1.5rem;
+    max-width: 1260px;
+    margin-inline: auto;
   }
 }
 
 .cintro__card {
-  display: grid;
-  gap: 0.85rem;
-  align-content: start;
-  padding: 1.65rem 1.75rem 1.85rem;
-  border-radius: 20px;
-  border: 1px solid transparent;
-  box-shadow: 0 18px 36px -26px rgba(9, 43, 87, 0.22);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: clamp(375px, 32vw, 430px);
+  padding: 1.6rem 1.65rem 1.75rem;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #071936;
+  box-shadow: 0 22px 44px -26px rgba(7, 25, 54, 0.45);
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  isolation: isolate;
 }
 
 .cintro__card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 24px 44px -26px rgba(9, 43, 87, 0.3);
+  transform: translateY(-5px);
+  box-shadow: 0 28px 52px -24px rgba(7, 25, 54, 0.55);
 }
 
-.cintro__card--rose {
-  background: #fff2f4;
-  border-color: #f6d5dc;
+.cintro__card-img {
+  object-fit: cover;
+  object-position: center 48%;
+  z-index: -2;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.cintro__card--blue {
-  background: #f0f6ff;
-  border-color: #d5e5fb;
+.cintro__card:hover .cintro__card-img {
+  transform: scale(1.05);
 }
 
-.cintro__card--mint {
-  background: #f0faf4;
-  border-color: #cdebd8;
+.cintro__card-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(7, 25, 54, 0) 0%,
+    rgba(7, 25, 54, 0) 48%,
+    rgba(7, 25, 54, 0.72) 66%,
+    #071936 86%,
+    #06142b 100%
+  );
 }
 
-.cintro__card-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
+.cintro__card-content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: start;
+  gap: 0.65rem;
+  color: #ffffff;
 }
 
-.cintro__badge {
-  display: inline-block;
-  padding: 0.3rem 0.9rem;
-  border-radius: 999px;
-  font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif;
-  font-weight: 700;
-  font-size: 0.82rem;
-  line-height: 1.2;
-}
-
-.cintro__card--rose .cintro__badge {
-  background: #f6a4b3;
-  color: #5b0d1b;
-}
-
-.cintro__card--blue .cintro__badge {
-  background: #adc8f8;
-  color: #092b57;
-}
-
-.cintro__card--mint .cintro__badge {
-  background: #b5e4c6;
-  color: #0e4a26;
-}
-
-.cintro__card--rose .cintro__icon {
-  color: #cf3554;
-}
-
-.cintro__card--blue .cintro__icon {
-  color: #2f6ce0;
-}
-
-.cintro__card--mint .cintro__icon {
-  color: #2f9c58;
+.cintro__icon {
+  color: #ffffff;
+  margin-bottom: 0.15rem;
 }
 
 .cintro__card-title {
   display: flex;
   flex-direction: column;
-  gap: 0.1rem;
-  font-size: 1.32rem;
+  gap: 0.05rem;
+  font-size: clamp(1.28rem, 1.8vw, 1.48rem);
   font-weight: 800;
   line-height: 1.2;
-  color: #071936;
+  color: #ffffff;
 }
 
 .cintro__level {
-  color: #d31122;
+  color: #ffffff;
 }
 
 .cintro__card-text {
-  color: #2c3a50;
-  font-size: 0.95rem;
-  line-height: 1.6;
+  color: rgba(226, 232, 240, 0.88);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  min-height: 4.65em;
 }
 
 .cintro__cta-wrap {
