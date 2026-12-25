@@ -1,181 +1,46 @@
-.cf {
-  display: grid;
-  gap: 1.05rem;
-}
+.cf { display: grid; gap: 1.1rem; }
+.cf__row { display: grid; gap: 1.1rem; }
+@media (min-width: 520px) { .cf__row { grid-template-columns: 1fr 1fr; gap: 1rem; } }
 
-.cf__row {
-  display: grid;
-  gap: 1rem;
+.cf__field { display: grid; gap: 0.45rem; align-content: start; }
+.cf__field label, .cf__fieldset legend {
+  padding: 0; font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif; font-weight: 700; font-size: 0.92rem; line-height: 1.4; color: #071936;
 }
+.cf__field label span { color: #d31122; }
+.cf__field label .cf__opt { color: #55657c; font-weight: 500; }
 
-@media (min-width: 560px) {
-  .cf__row {
-    grid-template-columns: 1fr 1fr;
-  }
+.cf__wrap { border: 1.5px solid #cbd7e6; border-radius: 12px; background: #f8fbff; transition: border-color 0.2s, box-shadow 0.2s, background 0.2s; }
+.cf__wrap:hover { border-color: #92a9c8; }
+.cf__wrap:focus-within { border-color: #0a3c8c; background: #ffffff; box-shadow: 0 0 0 4px rgba(10, 60, 140, 0.12); }
+.cf__wrap.has-error { border-color: #d31122; background: #fff8f8; }
+.cf__wrap input, .cf__wrap textarea {
+  display: block; width: 100%; border: 0; border-radius: 11px; background: transparent; padding: 0.78rem 1rem;
+  font-family: "Inter", "Noto Sans Sinhala", system-ui, sans-serif; font-size: 1rem; line-height: 1.5; color: #0f1f38; outline: none;
 }
+.cf__wrap textarea { resize: vertical; min-height: 104px; }
+.cf__wrap input::placeholder, .cf__wrap textarea::placeholder { color: #66768d; }
+.cf__err { color: #c00f1f; font-size: 0.88rem; font-weight: 600; line-height: 1.4; }
 
-.cf__field {
-  display: grid;
-  gap: 0.45rem;
-}
+@media (max-width: 480px) { .cf__chips .cf__chip { padding-inline: 0.72rem; font-size: 0.85rem; } }
 
-.cf__field label {
-  font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif;
-  font-weight: 700;
-  font-size: 0.92rem;
-  color: #071936;
+/* Services: multi-select chips. Width stays fixed so choosing one never moves the others. */
+.cf__fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.cf__fieldset legend { margin-bottom: 0.6rem; }
+.cf__chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.cf__chip {
+  position: relative; display: inline-flex; align-items: center; min-height: 40px; padding: 0.4rem 0.95rem; border: 1.5px solid #cbd7e6; border-radius: 999px;
+  color: #1d2f4b; font-size: 0.92rem; font-weight: 600; line-height: 1.3; cursor: pointer; user-select: none; transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
-
-.cf__field label span {
-  color: #d31122;
-}
-
-.cf__wrap {
-  position: relative;
-  display: flex;
-  align-items: center;
-  border: 1px solid #d5deea;
-  border-radius: 10px;
-  background: #ffffff;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.cf__wrap--area {
-  align-items: flex-start;
-}
-
-.cf__wrap:hover {
-  border-color: #9bb1cc;
-}
-
-.cf__wrap:focus-within {
-  border-color: #092b57;
-  box-shadow: 0 0 0 3px rgba(9, 43, 87, 0.12);
-}
-
-.cf__wrap.has-error {
-  border-color: #d31122;
-}
-
-.cf__icon {
-  position: absolute;
-  left: 0.9rem;
-  color: #364760;
-  pointer-events: none;
-  flex-shrink: 0;
-}
-
-.cf__icon--top {
-  top: 0.9rem;
-}
-
-.cf__wrap input,
-.cf__wrap textarea {
-  width: 100%;
-  border: 0;
-  background: transparent;
-  padding: 0.8rem 1rem 0.8rem 2.7rem;
-  font-family: "Inter", "Noto Sans Sinhala", system-ui, sans-serif;
-  font-size: 0.96rem;
-  color: #0f1f38;
-  outline: none;
-}
-
-.cf__wrap textarea {
-  resize: vertical;
-  min-height: 100px;
-}
-
-.cf__wrap input::placeholder,
-.cf__wrap textarea::placeholder {
-  color: #8494aa;
-}
-
-.cf__err {
-  color: #d31122;
-  font-size: 0.84rem;
-}
-
-.cf__fieldset {
-  border: 0;
-  margin: 0.25rem 0 0;
-  padding: 0;
-  display: grid;
-  gap: 0.75rem;
-}
-
-.cf__fieldset legend {
-  font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif;
-  font-weight: 700;
-  font-size: 0.92rem;
-  color: #071936;
-  padding: 0;
-}
-
-.cf__checks {
-  display: grid;
-  gap: 0.7rem 1.25rem;
-}
-
-@media (min-width: 520px) {
-  .cf__checks {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-.cf__check {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-family: "Inter", "Noto Sans Sinhala", system-ui, sans-serif;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #17233b;
-  cursor: pointer;
-}
-
-.cf__check input {
-  width: 17px;
-  height: 17px;
-  accent-color: #0a3c8c;
-  border-radius: 4px;
-  cursor: pointer;
-  flex-shrink: 0;
-}
+.cf__chip:hover { border-color: #0a3c8c; }
+.cf__chip:has(input:checked) { background: #0a3c8c; border-color: #0a3c8c; color: #ffffff; }
+.cf__chip:has(input:focus-visible) { outline: 3px solid #2563eb; outline-offset: 2px; }
 
 .cf__submit {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  width: 100%;
-  min-height: 52px;
-  margin-top: 0.35rem;
-  padding: 0.85rem 1.5rem;
-  border: 0;
-  border-radius: 10px;
-  background: #0a3c8c;
-  color: #ffffff;
-  font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif;
-  font-weight: 700;
-  font-size: 1rem;
-  transition: background 0.25s, transform 0.25s;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.65rem; width: 100%; min-height: 54px; padding: 0.85rem 1.5rem; border: 0; border-radius: 12px;
+  background: #d31122; color: #ffffff; font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif; font-weight: 700; font-size: 1.02rem;
+  transition: background 0.25s;
 }
-
-.cf__submit:hover {
-  background: #072c6b;
-  transform: translateY(-1px);
-}
-
-.cf__ok {
-  padding: 0.85rem 1rem;
-  border-radius: 10px;
-  background: #eaf4ff;
-  color: #092b57;
-  font-size: 0.9rem;
-}
-
-.cf__ok a {
-  text-decoration: underline;
-  font-weight: 700;
-}
+.cf__submit:hover { background: #b00d1b; }
+.cf__note { margin-top: -0.35rem; color: #55657c; font-size: 0.88rem; line-height: 1.5; text-align: center; }
+.cf__ok { padding: 0.85rem 1rem; border-radius: 12px; background: #e8f7ee; color: #0d4a28; font-size: 0.94rem; line-height: 1.55; }
+.cf__ok a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }

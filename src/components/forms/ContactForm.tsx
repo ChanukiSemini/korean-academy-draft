@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, Pencil, Phone, Send, User } from "lucide-react";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { SITE, whatsappLink } from "@/lib/site";
 import "./ContactForm.css";
 
@@ -37,7 +37,7 @@ function validate(v: Values): Errors {
 export default function ContactForm() {
   const [values, setValues] = useState<Values>(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
-  const [sent, setSent] = useState(false);
+  const [sent, setSent] = useState("");
 
   const set = (k: "name" | "phone" | "email" | "message") => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setValues((p) => ({ ...p, [k]: e.target.value }));
@@ -57,7 +57,7 @@ export default function ContactForm() {
     e.preventDefault();
     const errs = validate(values);
     setErrors(errs);
-    setSent(false);
+    setSent("");
     const first = Object.keys(errs)[0];
     if (first) {
       document.getElementById(`cf-${first}`)?.focus();
@@ -72,22 +72,38 @@ export default function ContactForm() {
       ...(values.services.length ? [`Services: ${values.services.join(", ")}`] : []),
       `Message: ${values.message.trim()}`,
     ];
-    window.open(whatsappLink(lines.join("\n")), "_blank", "noopener,noreferrer");
-    setSent(true);
+    const link = whatsappLink(lines.join("\n"));
+    window.open(link, "_blank", "noopener,noreferrer");
+    setSent(link);
   }
 
   return (
     <form className="cf" onSubmit={onSubmit} noValidate>
+      <fieldset className="cf__fieldset">
+        <legend>What can we help you with?</legend>
+        <div className="cf__chips">
+          {SERVICES.map((s) => (
+            <label key={s} className="cf__chip">
+              <input
+                type="checkbox"
+                className="sr-only"
+                checked={values.services.includes(s)}
+                onChange={() => toggleService(s)}
+              />
+              <span>{s}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
       <div className="cf__row">
         <div className="cf__field">
-          <label htmlFor="cf-name">Full Name <span aria-hidden="true">*</span></label>
+          <label htmlFor="cf-name">Full name <span aria-hidden="true">*</span></label>
           <div className={`cf__wrap ${errors.name ? "has-error" : ""}`}>
-            <User size={18} className="cf__icon" aria-hidden="true" />
             <input
               id="cf-name"
               type="text"
               autoComplete="name"
-              placeholder="Enter your full name"
               value={values.name}
               onChange={set("name")}
               aria-invalid={errors.name ? true : undefined}
@@ -99,15 +115,14 @@ export default function ContactForm() {
         </div>
 
         <div className="cf__field">
-          <label htmlFor="cf-phone">Phone Number <span aria-hidden="true">*</span></label>
+          <label htmlFor="cf-phone">Phone number <span aria-hidden="true">*</span></label>
           <div className={`cf__wrap ${errors.phone ? "has-error" : ""}`}>
-            <Phone size={18} className="cf__icon" aria-hidden="true" />
             <input
               id="cf-phone"
               type="tel"
               autoComplete="tel"
               inputMode="tel"
-              placeholder="Enter your phone number"
+              placeholder="07X XXX XXXX"
               value={values.phone}
               onChange={set("phone")}
               aria-invalid={errors.phone ? true : undefined}
@@ -120,14 +135,13 @@ export default function ContactForm() {
       </div>
 
       <div className="cf__field">
-        <label htmlFor="cf-email">Email Address</label>
+        <label htmlFor="cf-email">Email <span className="cf__opt">(optional)</span></label>
         <div className={`cf__wrap ${errors.email ? "has-error" : ""}`}>
-          <Mail size={18} className="cf__icon" aria-hidden="true" />
           <input
             id="cf-email"
             type="email"
             autoComplete="email"
-            placeholder="Enter your email address"
+            placeholder="you@mail.com"
             value={values.email}
             onChange={set("email")}
             aria-invalid={errors.email ? true : undefined}
@@ -138,13 +152,12 @@ export default function ContactForm() {
       </div>
 
       <div className="cf__field">
-        <label htmlFor="cf-message">Your Message <span aria-hidden="true">*</span></label>
-        <div className={`cf__wrap cf__wrap--area ${errors.message ? "has-error" : ""}`}>
-          <Pencil size={18} className="cf__icon cf__icon--top" aria-hidden="true" />
+        <label htmlFor="cf-message">Your message <span aria-hidden="true">*</span></label>
+        <div className={`cf__wrap ${errors.message ? "has-error" : ""}`}>
           <textarea
             id="cf-message"
             rows={4}
-            placeholder="Type your message here..."
+            placeholder="For example: I finished my A/Ls and want to start learning Korean."
             value={values.message}
             onChange={set("message")}
             aria-invalid={errors.message ? true : undefined}
@@ -155,31 +168,16 @@ export default function ContactForm() {
         {errors.message && <p id="cf-message-err" className="cf__err" role="alert">{errors.message}</p>}
       </div>
 
-      <fieldset className="cf__fieldset">
-        <legend>Services</legend>
-        <div className="cf__checks">
-          {SERVICES.map((s) => (
-            <label key={s} className="cf__check">
-              <input
-                type="checkbox"
-                checked={values.services.includes(s)}
-                onChange={() => toggleService(s)}
-              />
-              <span>{s}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
-
       <button type="submit" className="cf__submit">
-        <Send size={18} aria-hidden="true" />
-        <span>Send Message</span>
+        <WhatsAppIcon size={20} />
+        <span>Send on WhatsApp</span>
       </button>
+      {!sent && <p className="cf__note">WhatsApp opens with your message filled in. Press send there to finish.</p>}
 
       {sent && (
         <p className="cf__ok" role="status">
-          WhatsApp should now be open with your message ready. If it didn&rsquo;t open,{" "}
-          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">tap here to chat</a>.
+          Your message is ready in WhatsApp. Press send there to finish. If WhatsApp didn&rsquo;t open,{" "}
+          <a href={sent} target="_blank" rel="noopener noreferrer">open it here</a>.
         </p>
       )}
     </form>
