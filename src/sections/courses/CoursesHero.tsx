@@ -8,8 +8,8 @@ export default function CoursesHero() {
   return (
     <section className="chero" aria-labelledby="courses-title">
       <Image
-        src="/images/courses/hero-bg.png"
-        alt="Korean university campus, cherry blossoms, graduation cap and books"
+        src="/images/courses/hero-bg.jpg"
+        alt="Students walking across a sunlit Korean university campus with cherry blossoms"
         fill
         priority
         sizes="100vw"
