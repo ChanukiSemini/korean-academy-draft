@@ -1,0 +1,27 @@
+.acta { position: relative; padding-block: clamp(1.75rem, 3.5vw, 3rem) clamp(3rem, 6vw, 5rem); }
+.acta__box {
+  position: relative; overflow: hidden; isolation: isolate; display: grid; gap: 1.6rem; align-items: center;
+  padding: clamp(2rem, 4vw, 3.4rem) clamp(1.5rem, 5vw, 4.5rem) clamp(10rem, 40vw, 13rem);
+  border-radius: 28px; background: linear-gradient(100deg, #0a1f4d 0%, #0c2558 55%, #143a7c 100%);
+  box-shadow: 0 34px 60px -36px rgba(7, 25, 54, 0.8);
+}
+.acta__copy .ah__title { color: #fff; font-size: clamp(1.65rem, 3vw, 2.6rem); }
+.acta__accent { color: #ff4a5c; }
+.acta__btn.btn { border-radius: 999px; padding-inline: 2rem; }
+
+/* Night skyline, faded into the navy panel */
+.acta__city {
+  position: absolute; z-index: -1; inset: auto -30% 0 0; height: 50%;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 28%); mask-image: linear-gradient(180deg, transparent 0%, #000 28%);
+}
+.acta__city::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16, 48, 110, 0.5), rgba(10, 31, 77, 0.3)); }
+.acta__img { object-fit: cover; object-position: 50% 30%; }
+
+@media (min-width: 900px) {
+  .acta__box { grid-template-columns: auto 1fr; gap: clamp(2rem, 4vw, 4rem); padding-block: clamp(2.6rem, 4.2vw, 3.9rem); }
+  .acta__city {
+    inset: 0 -36% 0 56%; height: auto;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 32%); mask-image: linear-gradient(90deg, transparent 0%, #000 32%);
+  }
+  .acta__img { object-position: 50% 24%; }
+}

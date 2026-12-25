@@ -1,27 +1,61 @@
-import { Target, Eye } from "lucide-react";
-import Reveal from "@/components/ui/Reveal";
-import { KoreanWord } from "@/components/ui/Decor";
+"use client";
+
+import Image from "next/image";
+import { motion } from "motion/react";
+import { Eye } from "lucide-react";
+import { TargetArrowIcon } from "./AboutIcons";
 import "./MissionVision.css";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+const CARDS = [
+  {
+    icon: TargetArrowIcon,
+    tone: "mission",
+    title: "Our Mission",
+    text: "To provide reliable guidance, professional support, and global education opportunities for Sri Lankan students in South Korea.",
+  },
+  {
+    icon: Eye,
+    tone: "vision",
+    title: "Our Vision",
+    text: "To be the most trusted and preferred pathway for Korean higher education among Sri Lankan students.",
+  },
+] as const;
 
 export default function MissionVision() {
   return (
-    <section className="section section--tint mv" aria-label="Mission and vision">
+    <section className="mv" aria-label="Mission and vision">
+      <motion.div
+        className="mv__scene"
+        aria-hidden="true"
+        initial={{ opacity: 0, x: -50 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 1.3, ease: EASE }}
+      >
+        <Image src="/images/about/namsan-hill.webp" alt="" width={620} height={680} sizes="(max-width: 899px) 200px, 24vw" />
+      </motion.div>
+
       <div className="container-x mv__grid">
-        <Reveal className="mv__block mv__block--mission">
-          <KoreanWord className="mv__kr">길</KoreanWord>
-          <Target size={34} strokeWidth={1.4} aria-hidden="true" />
-          <p className="eyebrow">Our Mission</p>
-          <h2>To make Korean language learning approachable and support students as they explore their educational ambitions.</h2>
-        </Reveal>
-        <Reveal className="mv__block mv__block--vision" delay={0.15}>
-          <KoreanWord className="mv__kr">꿈</KoreanWord>
-          <Eye size={34} strokeWidth={1.4} aria-hidden="true" />
-          <p className="eyebrow">Our Vision</p>
-          <h2>To inspire confident learners and help more students discover opportunities through Korean education.</h2>
-        </Reveal>
+        {CARDS.map((card, i) => (
+          <motion.div
+            key={card.title}
+            initial={{ opacity: 0, y: 36, scale: 0.97 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.85, delay: i * 0.14, ease: EASE }}
+          >
+            <article className={`mv__card mv__card--${card.tone}`}>
+              <h2 className="mv__title">
+                <card.icon size={36} strokeWidth={1.6} aria-hidden="true" />
+                {card.title}
+              </h2>
+              <p>{card.text}</p>
+            </article>
+          </motion.div>
+        ))}
       </div>
-      <p className="container-x mv__note">Proposed statements. The academy may refine these.</p>
     </section>
   );
 }
-
