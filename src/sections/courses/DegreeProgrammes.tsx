@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, Cog, Leaf, Palette, Users } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
+import { Petals, SakuraBranch } from "@/components/ui/Decor";
 import { IMG } from "@/lib/site";
 import "./DegreeProgrammes.css";
 
@@ -61,6 +62,8 @@ const PROGRAMMES = [
 export default function DegreeProgrammes() {
   return (
     <section className="dprog" aria-labelledby="dprog-title">
+      <SakuraBranch variant="bottom-right" className="dprog__sakura-br" />
+      <Petals className="dprog__petals" />
       <div className="dprog__watermark" aria-hidden="true">
         <span>DEGREE</span>
         <span>PROGRAMMES</span>

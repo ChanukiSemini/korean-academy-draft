@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
+import { SakuraBranch } from "@/components/ui/Decor";
 import IntakesBanner from "@/sections/home/IntakesBanner";
 import { whatsappLink } from "@/lib/site";
 import "./IntakeRegistration.css";
@@ -34,6 +35,7 @@ function WhatsAppIcon() {
 export default function IntakeRegistration() {
   return (
     <section className="ireg" aria-labelledby="ireg-title">
+      <SakuraBranch variant="bottom-right" className="ireg__sakura-br" />
       <div className="ireg__banner-wrap">
         <IntakesBanner />
       </div>

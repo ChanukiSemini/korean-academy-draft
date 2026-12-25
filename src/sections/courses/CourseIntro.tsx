@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, BookCopy, GraduationCap, Laptop } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
+import { Petals, SakuraBranch } from "@/components/ui/Decor";
 import "./CourseIntro.css";
 
 const LEVELS = [
@@ -36,6 +37,8 @@ const LEVELS = [
 export default function CourseIntro() {
   return (
     <section className="cintro" aria-labelledby="cintro-title">
+      <SakuraBranch variant="top-left" className="cintro__sakura-tl" />
+      <Petals className="cintro__petals" />
       <div className="cintro__watermark" aria-hidden="true">
         <span>OUR</span>
         <span>PROGRAMS</span>

@@ -1,9 +1,25 @@
 .ireg {
   position: relative;
-  overflow: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
   background: linear-gradient(180deg, #ffffff 0%, #f1f7ff 45%, #e8f2ff 82%, #ffffff 100%);
   padding-block: clamp(3rem, 6vw, 5rem) clamp(4.5rem, 8vw, 6.5rem);
   isolation: isolate;
+}
+
+.ireg__sakura-br {
+  bottom: -2rem;
+  right: -0.75rem;
+  width: clamp(165px, 20vw, 280px);
+  opacity: 0.58;
+  z-index: 0;
+}
+
+@media (max-width: 640px) {
+  .ireg__sakura-br {
+    width: 145px;
+    opacity: 0.36;
+  }
 }
 
 .ireg__banner-wrap {
