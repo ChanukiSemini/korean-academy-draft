@@ -1,3 +1,22 @@
+.lpath { position: relative; overflow: hidden; isolation: isolate; }
+.lpath__watermark {
+  position: absolute;
+  top: clamp(1.5rem, 4vw, 3rem);
+  right: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.2rem, 4.8vw, 4.2rem);
+  line-height: 0.96;
+  letter-spacing: 0.02em;
+  color: rgba(140, 179, 240, 0.3);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+.lpath__inner { position: relative; z-index: 1; }
 .lpath__steps { display: grid; gap: 1rem; margin-top: 3rem; }
 @media (min-width: 900px) { .lpath__steps { grid-template-columns: repeat(4, 1fr); align-items: end; gap: 1rem; } .lpath__step:nth-child(1) { min-height: 240px; } .lpath__step:nth-child(2) { min-height: 290px; } .lpath__step:nth-child(3) { min-height: 340px; } .lpath__step:nth-child(4) { min-height: 390px; } }
 .lpath__step { background: #fff; border: 1px solid rgba(9, 43, 87, 0.12); border-radius: 20px; padding: 1.6rem; display: grid; gap: 0.5rem; align-content: end; }

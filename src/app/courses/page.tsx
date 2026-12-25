@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { MessageCircle } from "lucide-react";
 import CoursesHero from "@/sections/courses/CoursesHero";
 import CourseIntro from "@/sections/courses/CourseIntro";
+import DegreeProgrammes from "@/sections/courses/DegreeProgrammes";
+import CourseDetailsRequirements from "@/sections/courses/CourseDetailsRequirements";
+import IntakeRegistration from "@/sections/courses/IntakeRegistration";
 import CourseCategories from "@/sections/courses/CourseCategories";
 import LearningFormats from "@/sections/courses/LearningFormats";
 import LearningPath from "@/sections/courses/LearningPath";
@@ -24,6 +27,9 @@ export default function CoursesPage() {
     <>
       <CoursesHero />
       <CourseIntro />
+      <DegreeProgrammes />
+      <CourseDetailsRequirements />
+      <IntakeRegistration />
       <CourseCategories />
       <LearningFormats />
       <LearningPath />

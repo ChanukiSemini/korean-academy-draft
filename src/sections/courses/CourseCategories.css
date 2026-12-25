@@ -1,4 +1,22 @@
-.ccat__item { padding-block: clamp(3.5rem, 7vw, 6rem); }
+.ccat { position: relative; overflow: hidden; isolation: isolate; }
+.ccat__watermark {
+  position: absolute;
+  top: clamp(1.5rem, 4vw, 3rem);
+  right: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.2rem, 4.8vw, 4.2rem);
+  line-height: 0.96;
+  letter-spacing: 0.02em;
+  color: rgba(140, 179, 240, 0.3);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+.ccat__item { position: relative; z-index: 1; padding-block: clamp(3.5rem, 7vw, 6rem); }
 .ccat__item.is-tint { background: #f6faff; }
 .ccat__grid { display: grid; gap: 2.5rem; align-items: center; }
 @media (min-width: 900px) { .ccat__grid { grid-template-columns: 1fr 1fr; gap: 6rem; } .ccat__item.is-flip .ccat__media { order: 2; } }

@@ -9,6 +9,10 @@ import "./CourseCategories.css";
 export default function CourseCategories() {
   return (
     <section id="categories" className="ccat" aria-label="Course categories">
+      <div className="ccat__watermark" aria-hidden="true">
+        <span>COURSE</span>
+        <span>DETAILS</span>
+      </div>
       {COURSES.map((c, i) => (
         <article key={c.slug} id={c.slug} className={`ccat__item ${i % 2 ? "is-flip" : ""} ${i === 1 ? "is-tint" : ""}`}>
           <div className="container-x ccat__grid">

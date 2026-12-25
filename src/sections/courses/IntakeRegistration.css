@@ -1,0 +1,172 @@
+.ireg {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f7ff 45%, #e8f2ff 82%, #ffffff 100%);
+  padding-block: clamp(3rem, 6vw, 5rem) clamp(4.5rem, 8vw, 6.5rem);
+  isolation: isolate;
+}
+
+.ireg__watermark {
+  position: absolute;
+  top: clamp(1rem, 3vw, 2.25rem);
+  left: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.1rem, 4.6vw, 4rem);
+  line-height: 0.96;
+  letter-spacing: 0.02em;
+  color: rgba(140, 179, 240, 0.3);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.ireg__banner-wrap {
+  position: relative;
+  z-index: 1;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.ireg__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.ireg__accent {
+  color: #d31122;
+}
+
+.ireg__head {
+  display: grid;
+  gap: 0.65rem;
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+.ireg__title {
+  font-size: clamp(1.9rem, 3.8vw, 2.85rem);
+  font-weight: 800;
+  color: #071936;
+  line-height: 1.12;
+}
+
+.ireg__sub {
+  color: #4b5c73;
+  font-size: clamp(0.96rem, 1.2vw, 1.05rem);
+  line-height: 1.6;
+}
+
+.ireg__grid {
+  display: grid;
+  gap: 1.35rem;
+}
+
+@media (min-width: 900px) {
+  .ireg__grid {
+    grid-template-columns: 1fr 1.12fr 1fr;
+    gap: 1.5rem;
+  }
+}
+
+.ireg__card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: clamp(1.5rem, 3vw, 2rem);
+  border-radius: 20px;
+  border: 1px solid rgba(9, 43, 87, 0.08);
+  box-shadow: 0 18px 36px -26px rgba(9, 43, 87, 0.22);
+}
+
+.ireg__card--blue {
+  background: linear-gradient(180deg, #edf5ff 0%, #e1efff 100%);
+}
+
+.ireg__card--white {
+  background: #ffffff;
+}
+
+.ireg__card--rose {
+  background: linear-gradient(180deg, #fff3f5 0%, #ffe8ed 100%);
+}
+
+.ireg__card-title {
+  font-size: clamp(1.25rem, 2vw, 1.48rem);
+  font-weight: 800;
+  color: #071936;
+  margin: 0;
+}
+
+.ireg__card-text {
+  color: #2c3a50;
+  font-size: 0.96rem;
+  line-height: 1.6;
+}
+
+.ireg__docs {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.ireg__docs li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-size: 0.94rem;
+  line-height: 1.48;
+  color: #17233b;
+}
+
+.ireg__docs li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d31122;
+}
+
+.ireg__amount {
+  font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif;
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  font-weight: 800;
+  color: #d31122;
+  line-height: 1.1;
+  margin-top: 0.25rem;
+}
+
+.ireg__card-note {
+  font-size: 0.92rem;
+  color: #4b5c73;
+  line-height: 1.5;
+}
+
+.ireg__cta-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(2rem, 4vw, 2.75rem);
+}
+
+.ireg__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.95rem 2.1rem;
+  border-radius: 999px;
+  background: #d31122;
+  color: #ffffff;
+  font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.98rem;
+  box-shadow: 0 14px 28px -14px rgba(211, 17, 34, 0.7);
+  transition: background 0.25s, transform 0.25s;
+}
+
+.ireg__cta:hover {
+  background: #b50e1d;
+  transform: translateY(-2px);
+}

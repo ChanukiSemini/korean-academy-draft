@@ -1,0 +1,209 @@
+.cdr {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f7ff 45%, #eaf3ff 82%, #ffffff 100%);
+  padding-block: clamp(3rem, 6vw, 5rem) clamp(4.5rem, 8vw, 6.5rem);
+  isolation: isolate;
+}
+
+.cdr__watermark {
+  position: absolute;
+  top: clamp(1.25rem, 3.5vw, 2.75rem);
+  right: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.1rem, 4.6vw, 4rem);
+  line-height: 0.96;
+  letter-spacing: 0.02em;
+  color: rgba(140, 179, 240, 0.34);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.cdr__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.cdr__head {
+  display: grid;
+  gap: 0.85rem;
+  justify-items: start;
+  margin-bottom: clamp(2.25rem, 4.5vw, 3rem);
+}
+
+.cdr__title {
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.12;
+  color: #071936;
+}
+
+.cdr__accent {
+  color: #d31122;
+}
+
+.cdr__sub {
+  max-width: 56ch;
+  color: #4b5c73;
+  font-size: clamp(0.96rem, 1.25vw, 1.06rem);
+  line-height: 1.6;
+}
+
+.cdr__grid {
+  display: grid;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+@media (min-width: 960px) {
+  .cdr__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.75rem;
+  }
+}
+
+.cdr__card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  background: #ffffff;
+  border: 1px solid rgba(9, 43, 87, 0.08);
+  border-radius: 22px;
+  padding: clamp(1.5rem, 3vw, 2.1rem);
+  box-shadow: 0 20px 42px -28px rgba(9, 43, 87, 0.2);
+}
+
+.cdr__card-title {
+  font-size: clamp(1.3rem, 2vw, 1.6rem);
+  font-weight: 800;
+  color: #071936;
+  margin: 0;
+}
+
+.cdr__table {
+  display: grid;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #e6eef8;
+}
+
+.cdr__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid #e6eef8;
+}
+
+.cdr__row:first-child {
+  border-top: 0;
+}
+
+@media (min-width: 560px) {
+  .cdr__row {
+    grid-template-columns: 175px 1fr;
+  }
+}
+
+.cdr__label {
+  background: #edf4fe;
+  padding: 0.95rem 1.1rem;
+  font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: #071936;
+  display: flex;
+  align-items: center;
+}
+
+.cdr__value {
+  background: #f8fbff;
+  padding: 0.95rem 1.15rem;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: #17233b;
+  white-space: pre-line;
+  display: flex;
+  align-items: center;
+}
+
+.cdr__row:nth-child(even) .cdr__value {
+  background: #ffffff;
+}
+
+.cdr__req-list {
+  display: grid;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #e6eef8;
+}
+
+.cdr__req-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid #e6eef8;
+}
+
+.cdr__req-row:first-child {
+  border-top: 0;
+}
+
+@media (min-width: 560px) {
+  .cdr__req-row {
+    grid-template-columns: 185px 1fr;
+  }
+}
+
+.cdr__req-label {
+  padding: 1rem 1.1rem;
+  font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.94rem;
+  line-height: 1.35;
+  color: #071936;
+  white-space: pre-line;
+  display: flex;
+  align-items: center;
+}
+
+.cdr__req-label--rose {
+  background: #fff0f3;
+}
+
+.cdr__req-label--blue {
+  background: #ebf3fe;
+}
+
+.cdr__req-label--mint {
+  background: #ecfaf1;
+}
+
+.cdr__req-points {
+  background: #ffffff;
+  padding: 0.95rem 1.15rem;
+  display: grid;
+  gap: 0.4rem;
+  align-content: center;
+}
+
+.cdr__req-points li {
+  position: relative;
+  padding-left: 1rem;
+  font-size: 0.91rem;
+  line-height: 1.48;
+  color: #17233b;
+}
+
+.cdr__req-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.52em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d31122;
+}

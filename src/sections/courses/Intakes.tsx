@@ -13,6 +13,10 @@ const INTAKES: { course: string; date: string; format: string }[] = [];
 export default function Intakes() {
   return (
     <section className="section intakes" aria-labelledby="intakes-title">
+      <div className="intakes__watermark" aria-hidden="true">
+        <span>UPCOMING</span>
+        <span>INTAKES</span>
+      </div>
       <div className="container-x intakes__box">
         <Reveal className="intakes__icon"><CalendarDays size={40} strokeWidth={1.3} aria-hidden="true" /></Reveal>
         <div className="intakes__copy">

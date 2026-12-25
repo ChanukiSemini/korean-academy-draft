@@ -1,3 +1,22 @@
+.formats { position: relative; overflow: hidden; isolation: isolate; }
+.formats__watermark {
+  position: absolute;
+  top: clamp(1.5rem, 4vw, 3rem);
+  left: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.2rem, 4.8vw, 4.2rem);
+  line-height: 0.96;
+  letter-spacing: 0.02em;
+  color: rgba(140, 179, 240, 0.3);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+.formats__inner { position: relative; z-index: 1; }
 .formats__grid { display: grid; gap: 1.25rem; margin-top: 3rem; }
 @media (min-width: 860px) { .formats__grid { grid-template-columns: 1fr 1fr; gap: 1.5rem; } }
 .formats__panel { display: grid; gap: 1rem; align-content: start; justify-items: start; padding: clamp(2rem, 4vw, 3rem); border-radius: 28px; }

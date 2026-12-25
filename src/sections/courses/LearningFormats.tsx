@@ -11,7 +11,11 @@ const INPERSON = ["Face-to-face support from teachers", "Learn alongside other s
 export default function LearningFormats() {
   return (
     <section className="section formats" aria-labelledby="formats-title">
-      <div className="container-x">
+      <div className="formats__watermark" aria-hidden="true">
+        <span>LEARNING</span>
+        <span>FORMATS</span>
+      </div>
+      <div className="container-x formats__inner">
         <SectionHeading align="center" eyebrow="Learning Formats" title={<span id="formats-title">Choose How You Learn.</span>} text="Availability of each format is confirmed by our team. Ask us what's currently running." />
         <div className="formats__grid">
           <Reveal className="formats__panel formats__panel--online">

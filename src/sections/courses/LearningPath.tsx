@@ -7,7 +7,11 @@ import "./LearningPath.css";
 export default function LearningPath() {
   return (
     <section className="section section--tint lpath" aria-labelledby="lpath-title">
-      <div className="container-x">
+      <div className="lpath__watermark" aria-hidden="true">
+        <span>LEARNING</span>
+        <span>JOURNEY</span>
+      </div>
+      <div className="container-x lpath__inner">
         <SectionHeading eyebrow="Learning Journey" title={<span id="lpath-title">Step by Step, From First Words to Fluent Conversation.</span>} />
         <ol className="lpath__steps">
           {LEARNING_LEVELS.map((s, i) => (
