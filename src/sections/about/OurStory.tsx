@@ -5,7 +5,6 @@ import Image from "next/image";
 import { motion } from "motion/react";
 import { ArrowRight, Captions, Maximize, Play } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
-import AboutHeading from "./AboutHeading";
 import { INTRO_VIDEO } from "@/lib/site";
 import "./OurStory.css";
 
@@ -83,10 +82,13 @@ export default function OurStory() {
         </motion.div>
 
         <div className="story__copy">
-          <AboutHeading id="story-title" lines={["Who We Are"]} />
+          <div className="story__kicker" aria-hidden="true">
+            <span className="story__watermark">WHO WE ARE</span>
+          </div>
+          <h2 id="story-title" className="sr-only">Who We Are</h2>
           <Reveal delay={0.15}>
             <p className="story__text">
-              AS Korean Academy was established to bridge the gap between Sri Lankan students and quality higher
+              ASK Academy was established to bridge the gap between Sri Lankan students and quality higher
               education opportunities in South Korea. We work closely with reputed Korean universities and industry
               partners to provide <span className="story__nowrap">end-to-end</span> guidance, from application to arrival and student life in Korea.
             </p>
