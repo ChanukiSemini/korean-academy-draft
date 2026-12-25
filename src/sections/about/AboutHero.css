@@ -55,13 +55,6 @@
   justify-items: start;
 }
 
-.ahero__eyebrow {
-  color: #071936;
-  font-weight: 800;
-  font-size: 0.85rem;
-  letter-spacing: 0.08em;
-}
-
 .ahero__title {
   display: flex;
   flex-direction: column;

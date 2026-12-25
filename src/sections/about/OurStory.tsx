@@ -83,7 +83,7 @@ export default function OurStory() {
         </motion.div>
 
         <div className="story__copy">
-          <AboutHeading id="story-title" eyebrow="Our Story" lines={["Who We Are"]} />
+          <AboutHeading id="story-title" lines={["Who We Are"]} />
           <Reveal delay={0.15}>
             <p className="story__text">
               AS Korean Academy was established to bridge the gap between Sri Lankan students and quality higher

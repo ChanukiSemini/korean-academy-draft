@@ -19,21 +19,12 @@ export default function AboutHero() {
 
       <div className="container-x ahero__inner">
         <div className="ahero__copy">
-          <motion.p
-            className="eyebrow ahero__eyebrow"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            About Us
-          </motion.p>
-
           <motion.h1
             id="about-title"
             className="ahero__title"
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.1 }}
+            transition={{ duration: 0.65, delay: 0.08 }}
           >
             <span>Connecting Sri Lankan Students to</span>
             <span>

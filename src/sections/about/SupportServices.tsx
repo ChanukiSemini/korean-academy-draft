@@ -57,7 +57,6 @@ export default function SupportServices() {
       <div className="container-x asup__inner">
         <AboutHeading
           id="asup-title"
-          eyebrow="What We Do"
           lines={["End-to-End Support for", <>Your <span className="ah__accent">Korean Education Journey.</span></>]}
           text="We provide complete guidance at every step, making your study abroad journey to South Korea simple and successful."
         />

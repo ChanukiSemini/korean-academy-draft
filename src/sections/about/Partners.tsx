@@ -14,7 +14,6 @@ export default function Partners() {
       <AboutHeading
         id="apart-title"
         className="apart__copy"
-        eyebrow="Our Partners"
         lines={["Working with", <>Reputed <span className="ah__accent">Korean Universities.</span></>]}
         text="We collaborate with leading universities in South Korea to offer a wide range of degree programmes and real opportunities for our students."
       />
