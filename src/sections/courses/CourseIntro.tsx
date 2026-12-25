@@ -109,6 +109,7 @@ export default function CourseIntro() {
   return (
     <section className="cintro" aria-labelledby="cintro-title">
       <SakuraBranch variant="top-left" className="cintro__sakura-tl" />
+      <SakuraBranch variant="bottom-right" className="cintro__sakura-br" />
       <Petals className="cintro__petals" />
       <div className="cintro__watermark" aria-hidden="true">
         <span>OUR</span>

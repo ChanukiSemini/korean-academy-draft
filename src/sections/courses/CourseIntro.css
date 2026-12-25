@@ -15,6 +15,14 @@
   z-index: 0;
 }
 
+.cintro__sakura-br {
+  bottom: -3.5rem;
+  right: -0.75rem;
+  width: clamp(190px, 23vw, 310px);
+  opacity: 0.65;
+  z-index: 1;
+}
+
 .cintro__petals {
   right: 14%;
   top: 26%;
@@ -23,7 +31,8 @@
 }
 
 @media (max-width: 640px) {
-  .cintro__sakura-tl {
+  .cintro__sakura-tl,
+  .cintro__sakura-br {
     width: 150px;
     opacity: 0.38;
   }

@@ -1,9 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check, Cog, Leaf, Palette, Users } from "lucide-react";
+import { ArrowRight, Check, Cog, Globe, Leaf, Palette } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 import { Petals, SakuraBranch } from "@/components/ui/Decor";
-import { IMG } from "@/lib/site";
 import "./DegreeProgrammes.css";
 
 const PROGRAMMES = [
@@ -11,7 +10,7 @@ const PROGRAMMES = [
     title: "Engineering",
     tone: "rose",
     icon: Cog,
-    image: IMG.classroom,
+    image: "/images/degree-engineering.jpg",
     imageAlt: "Engineering degree programmes in South Korea",
     items: [
       "AI Convergence Mechanical Eng.",
@@ -25,7 +24,7 @@ const PROGRAMMES = [
     title: "Natural Science",
     tone: "mint",
     icon: Leaf,
-    image: IMG.blossom,
+    image: "/images/degree-natural-science.jpg",
     imageAlt: "Natural Science degree programmes in South Korea",
     items: [
       "Culinary Arts",
@@ -36,8 +35,8 @@ const PROGRAMMES = [
   {
     title: "Humanities & Social Sciences",
     tone: "blue",
-    icon: Users,
-    image: IMG.campus,
+    icon: Globe,
+    image: "/images/degree-humanities.jpg",
     imageAlt: "Humanities and Social Sciences degree programmes in South Korea",
     items: [
       "Global Tourism",
@@ -50,7 +49,7 @@ const PROGRAMMES = [
     title: "Arts & Physical",
     tone: "purple",
     icon: Palette,
-    image: IMG.student,
+    image: "/images/degree-arts.jpg",
     imageAlt: "Arts and Physical degree programmes in South Korea",
     items: [
       "Fashion & Textile Industry",
@@ -99,8 +98,8 @@ export default function DegreeProgrammes() {
                   />
                 </div>
                 <div className="dprog__body">
+                  <Icon className={`dprog__bg-icon dprog__bg-icon--${prog.tone}`} size={112} strokeWidth={1.3} aria-hidden="true" />
                   <div className={`dprog__pill dprog__pill--${prog.tone}`}>
-                    <Icon size={20} strokeWidth={1.8} aria-hidden="true" />
                     <h3>{prog.title}</h3>
                   </div>
                   <ul className="dprog__list">
