@@ -21,19 +21,34 @@
   opacity: 0.65;
 }
 
-.jtime__sakura-tl {
-  top: -1.5rem;
-  left: -0.75rem;
-  width: clamp(165px, 20vw, 270px);
-  opacity: 0.52;
+.jtime__sticky-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
   z-index: 0;
 }
 
-.jtime__sakura-br {
-  bottom: -2rem;
-  right: -0.75rem;
+.jtime__sticky-frame {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  pointer-events: none;
+}
+
+.jtime__sakura-tl {
+  top: 4.5rem;
+  left: -0.75rem;
   width: clamp(165px, 20vw, 270px);
-  opacity: 0.52;
+  opacity: 0.55;
+  z-index: 0;
+}
+
+.jtime__sakura-mr {
+  bottom: 2rem;
+  right: -0.75rem;
+  width: clamp(175px, 21vw, 285px);
+  opacity: 0.6;
   z-index: 0;
 }
 
@@ -231,7 +246,15 @@
 @media (max-width: 640px) {
 
   .jtime__sakura-tl,
-  .jtime__sakura-br {
+  .jtime__sakura-mr {
+  top: 40%;
+  right: -0.75rem;
+  width: clamp(175px, 21vw, 285px);
+  opacity: 0.6;
+  z-index: 0;
+}
+
+.jtime__sakura-br {
     width: 145px;
     opacity: 0.35;
   }

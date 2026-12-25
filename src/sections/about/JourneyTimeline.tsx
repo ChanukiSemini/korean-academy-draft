@@ -67,8 +67,12 @@ export default function JourneyTimeline() {
           className="jtime__bg-img"
         />
       </div>
-      <SakuraBranch variant="top-left" className="jtime__sakura-tl" />
-      <SakuraBranch variant="bottom-right" className="jtime__sakura-br" />
+      <div className="jtime__sticky-decor" aria-hidden="true">
+        <div className="jtime__sticky-frame">
+          <SakuraBranch variant="top-left" className="jtime__sakura-tl" />
+          <SakuraBranch variant="bottom-right" className="jtime__sakura-mr" />
+        </div>
+      </div>
 
       <div className="container-x jtime__inner">
         <h2 id="jtime-title" className="sr-only">Our Journey</h2>
