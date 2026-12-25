@@ -64,3 +64,28 @@ export const INTRO_VIDEO = {
   poster: "/images/person.jpg",
   duration: "6:00",
 };
+
+/* ---------- Contact page ---------- */
+
+/** People to call. `timeZone` drives the live local time shown beside each number. */
+export const PHONE_CONTACTS = [
+  { country: "Sri Lanka", person: "Ms. Sanjeewani", phone: "+94 76 679 1569", href: "tel:+94766791569", timeZone: "Asia/Colombo" },
+  { country: "South Korea", person: "Mr. Asela", phone: "+82 10 4864 7352", href: "tel:+821048647352", timeZone: "Asia/Seoul" },
+] as const;
+
+/** Office hours in Sri Lanka time, 24-hour clock. `null` means closed. Index 0 is Sunday. */
+export const OFFICE_HOURS: { day: string; hours: [open: number, close: number] | null }[] = [
+  { day: "Sunday", hours: [8, 12] },
+  { day: "Monday", hours: null },
+  { day: "Tuesday", hours: [8, 14] },
+  { day: "Wednesday", hours: [8, 14] },
+  { day: "Thursday", hours: [8, 14] },
+  { day: "Friday", hours: [8, 14] },
+  { day: "Saturday", hours: [8, 14] },
+];
+
+/** Branches. Leave `address` empty until it is confirmed; the page then offers directions by WhatsApp. */
+export const BRANCHES = [
+  { name: "Kurunegala", address: "No. 450/4, LAKWEL Yaththapalawa, Puththalam Road, Kurunegala" },
+  { name: "Dambulla", address: "" },
+];
