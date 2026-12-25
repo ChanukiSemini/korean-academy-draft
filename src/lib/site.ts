@@ -15,7 +15,7 @@ export const SITE = {
   serviceAreas: ["Kekirawa", "Kurunegala", "Galewela"],
   /** Add verified social profile URLs here. Empty entries are hidden. */
   social: [
-    { label: "Facebook", href: "" },
+    { label: "Facebook", href: "https://www.facebook.com/profile.php?id=100072184163691" },
     { label: "Instagram", href: "" },
     { label: "TikTok", href: "" },
     { label: "YouTube", href: "" },
