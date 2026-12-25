@@ -3,6 +3,7 @@ import AboutHero from "@/sections/about/AboutHero";
 import OurStory from "@/sections/about/OurStory";
 import MissionVision from "@/sections/about/MissionVision";
 import JourneyTimeline from "@/sections/about/JourneyTimeline";
+import DirectorMessage from "@/sections/about/DirectorMessage";
 import SupportServices from "@/sections/about/SupportServices";
 import Partners from "@/sections/about/Partners";
 import AboutCta from "@/sections/about/AboutCta";
@@ -23,6 +24,7 @@ export default function AboutPage() {
         <OurStory />
         <MissionVision />
         <JourneyTimeline />
+        <DirectorMessage />
         <SupportServices />
         <Partners />
         <AboutCta />

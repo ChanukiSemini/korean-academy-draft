@@ -1,0 +1,181 @@
+.dmsg {
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+  isolation: isolate;
+}
+
+.dmsg__inner {
+  max-width: 1120px;
+}
+
+.dmsg__head {
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.dmsg__title {
+  font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif;
+  font-size: clamp(2.2rem, 4.8vw, 4.2rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: 0.02em;
+  color: rgba(140, 179, 240, 0.34);
+}
+
+.dmsg__kicker {
+  font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #071936;
+}
+
+.dmsg__grid {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 880px) {
+  .dmsg__grid {
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 4.25rem;
+  }
+}
+
+.dmsg__media {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  margin-inline: auto;
+  aspect-ratio: 4 / 4.35;
+}
+
+.dmsg__backdrop {
+  position: absolute;
+  inset: 0;
+  border-radius: 26px;
+  background: #fce0e8;
+  transform: rotate(-4deg);
+  z-index: 0;
+}
+
+.dmsg__placeholder {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: 24px;
+  border: 5px solid #ffffff;
+  background: #eaf2fc;
+  color: #5c7394;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  box-shadow: 0 22px 44px -26px rgba(9, 43, 87, 0.26);
+}
+
+.dmsg__placeholder span {
+  font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: #092b57;
+}
+
+.dmsg__placeholder small {
+  font-size: 0.82rem;
+  color: #6b7f9c;
+}
+
+.dmsg__copy {
+  position: relative;
+  display: grid;
+  gap: 1.05rem;
+  justify-items: start;
+}
+
+.dmsg__quote-mark {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 5.2rem;
+  line-height: 0.55;
+  color: #bdd3f4;
+  user-select: none;
+  margin-bottom: -0.35rem;
+}
+
+.dmsg__quote {
+  font-size: clamp(1.85rem, 3.4vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #071936;
+}
+
+.dmsg__accent {
+  color: #d31122;
+}
+
+.dmsg__lead {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #17233b;
+  line-height: 1.6;
+}
+
+.dmsg__body {
+  font-size: 0.97rem;
+  color: #3e4c63;
+  line-height: 1.72;
+  max-width: 56ch;
+}
+
+.dmsg__rule {
+  width: 48px;
+  height: 2px;
+  background: #9bb7e8;
+  margin-top: 0.35rem;
+}
+
+.dmsg__author {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.dmsg__author strong {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #071936;
+}
+
+.dmsg__author span {
+  font-size: 0.94rem;
+  color: #4b5c73;
+}
+
+.dmsg__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+  padding: 0.78rem 1.6rem;
+  border: 0;
+  border-radius: 999px;
+  background: #071936;
+  color: #ffffff;
+  font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: background 0.25s, transform 0.25s;
+}
+
+.dmsg__btn:hover {
+  background: #092b57;
+  transform: translateY(-2px);
+}
