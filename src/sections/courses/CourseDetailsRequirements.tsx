@@ -41,7 +41,7 @@ const ENTRY_ROWS = [
 
 export default function CourseDetailsRequirements() {
   return (
-    <section className="cdr" aria-labelledby="cdr-title">
+    <section id="course-details" className="cdr" aria-labelledby="cdr-title">
       <div className="cdr__watermark" aria-hidden="true">
         <span>ADMISSION</span>
         <span>INFORMATION</span>

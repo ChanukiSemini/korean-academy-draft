@@ -34,11 +34,6 @@ function WhatsAppIcon() {
 export default function IntakeRegistration() {
   return (
     <section className="ireg" aria-labelledby="ireg-title">
-      <div className="ireg__watermark" aria-hidden="true">
-        <span>STUDENT</span>
-        <span>REGISTRATION</span>
-      </div>
-
       <div className="ireg__banner-wrap">
         <IntakesBanner />
       </div>

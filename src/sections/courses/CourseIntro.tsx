@@ -76,7 +76,7 @@ export default function CourseIntro() {
         </div>
 
         <Reveal delay={0.22} className="cintro__cta-wrap">
-          <Link href="#categories" className="cintro__cta">
+          <Link href="#course-details" className="cintro__cta">
             <span>View Curriculum Details</span>
             <ArrowRight size={18} aria-hidden="true" />
           </Link>
