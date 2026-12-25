@@ -33,7 +33,8 @@ export default function TeamSection() {
       <Image
         src="/images/about/team-bg.jpg"
         alt=""
-        fill
+        width={1920}
+        height={860}
         sizes="100vw"
         className="team__bg"
       />

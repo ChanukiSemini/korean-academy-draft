@@ -1,22 +1,33 @@
-/* Left edge lines up with .container-x while the photo runs off the right edge of the screen. */
 .apart {
-  position: relative; display: grid; gap: 2rem; align-items: center;
-  padding-block: clamp(2rem, 4vw, 3.5rem);
-  padding-left: max((100% - 1540px) / 2, clamp(0.75rem, 2vw, 1.75rem));
-}
-.apart__copy { padding-right: clamp(0.75rem, 2vw, 1.75rem); }
-.apart__media { height: clamp(220px, 52vw, 320px); }
-@media (min-width: 900px) {
-  .apart { grid-template-columns: 1fr 1.08fr; gap: clamp(3rem, 6vw, 6rem); }
-  .apart__copy { padding-right: 0; }
-  .apart__media { height: clamp(260px, 23vw, 400px); }
+  position: relative;
+  display: grid;
+  gap: 2.25rem;
+  align-items: center;
+  width: min(1540px, 100% - clamp(1.5rem, 4vw, 3.5rem));
+  margin-inline: auto;
+  padding-block: clamp(2.5rem, 5vw, 4rem);
 }
 
-/* A skewed frame gives the slanted edge with rounded corners; the image inside is skewed back. */
-.apart__slant {
-  position: relative; height: 100%; margin-right: -90px; overflow: hidden; border-radius: 18px; transform: skewX(-14deg);
-  box-shadow: 0 30px 54px -34px rgba(9, 43, 87, 0.5);
+@media (min-width: 900px) {
+  .apart {
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: clamp(3rem, 5.5vw, 5rem);
+  }
 }
-.apart__unslant { position: absolute; inset: 0 -60px; transform: skewX(14deg); }
-.apart__img { object-fit: cover; object-position: 50% 55%; transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1); }
-.apart__media:hover .apart__img { transform: scale(1.05); }
+
+.apart__frame {
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: 0 26px 50px -30px rgba(9, 43, 87, 0.42);
+}
+
+.apart__img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.apart__frame:hover .apart__img {
+  transform: scale(1.03);
+}
