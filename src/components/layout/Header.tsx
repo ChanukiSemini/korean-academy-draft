@@ -22,12 +22,11 @@ export default function Header() {
   // close drawer on navigation
   useEffect(() => { setOpen(false); }, [pathname]);
 
-  const isHome = pathname === "/";
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
     <>
-      <header className={`header ${isHome ? "is-overlay" : ""} ${scrolled ? "is-scrolled" : ""}`}>
+      <header className={`header is-overlay ${scrolled ? "is-scrolled" : ""}`}>
         <div className="container-x header__inner">
           <Logo priority />
           <div className="header__actions">
