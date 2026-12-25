@@ -1,0 +1,5 @@
+/* One continuous wash behind every section below the hero, which fades to white. */
+.about-flow {
+  position: relative; overflow: clip; isolation: isolate;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f7ff 14%, #eaf3ff 38%, #f4f9ff 62%, #ffffff 78%, #f1f7ff 92%, #ffffff 100%);
+}

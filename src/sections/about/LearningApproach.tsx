@@ -14,7 +14,7 @@ export default function LearningApproach() {
   return (
     <section className="section approach" aria-labelledby="approach-title">
       <div className="container-x">
-        <SectionHeading eyebrow="Our Learning Approach" title={<span id="approach-title">How We Help You Learn.</span>} />
+        <SectionHeading title={<span id="approach-title">How We Help You Learn.</span>} />
         <ul className="approach__list">
           {ITEMS.map((it, i) => (
             <Reveal as="li" key={it.title} delay={i * 0.07} className="approach__row">

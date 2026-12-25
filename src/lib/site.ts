@@ -50,3 +50,17 @@ export const IMG = {
   person: "/images/person.jpg",
 } as const;
 
+
+/**
+ * Introduction video on the About page ("Who We Are").
+ * To add it, set `src` to either:
+ *   - a file placed in /public/videos, e.g. "/videos/introduction.mp4"
+ *   - a YouTube link, e.g. "https://www.youtube.com/watch?v=XXXXXXXXXXX"
+ * While `src` is empty the page shows the cover image with a "coming soon" message on click.
+ */
+export const INTRO_VIDEO = {
+  src: "",
+  /** Cover image shown before the video plays. */
+  poster: "/images/person.jpg",
+  duration: "6:00",
+};
