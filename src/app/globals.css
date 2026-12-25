@@ -8,15 +8,39 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Ascendant Serif";
+  src: url("/fonts/ascendant_serif/AscendantSerif-PersonalUse-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Ascendant Serif";
+  src: url("/fonts/ascendant_serif/AscendantSerif-PersonalUse-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Ascendant Serif";
+  src: url("/fonts/ascendant_serif/AscendantSerif-PersonalUse-Bold.otf") format("opentype");
+  font-weight: 700 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); }
+html { scroll-behavior: smooth; scroll-padding-top: 94px; }
 
 body {
   margin: 0;
   background: #ffffff;
   color: #0f1f38;
-  font-family: var(--font-b);
+  font-family: "Inter", "Noto Sans Sinhala", system-ui, sans-serif;
   font-size: 1rem;
   line-height: 1.7;
   overflow-x: clip;
@@ -24,15 +48,20 @@ body {
 }
 
 h1, h2, h3, h4 {
-  font-family: var(--font-h);
+  font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif;
   color: #071936;
   line-height: 1.1;
   letter-spacing: -0.025em;
   margin: 0;
   text-wrap: balance;
 }
-h1 { font-size: clamp(2.5rem, 5.6vw, 4.5rem); font-weight: 800; }
-h2 { font-size: clamp(1.9rem, 3.8vw, 3rem); font-weight: 800; }
+h1, h2 {
+  font-family: "Ascendant Serif", Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+h1 { font-size: clamp(2.5rem, 5.6vw, 4.5rem); }
+h2 { font-size: clamp(1.9rem, 3.8vw, 3rem); }
 h3 { font-size: clamp(1.2rem, 2vw, 1.5rem); font-weight: 700; }
 p { margin: 0; text-wrap: pretty; }
 img, svg { max-width: 100%; display: block; }
