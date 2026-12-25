@@ -1,11 +1,12 @@
 .chero {
   position: relative;
   overflow: hidden;
-  height: calc(100svh - 78px);
-  min-height: 540px;
+  height: 100svh;
+  min-height: 600px;
   display: flex;
   align-items: center;
   background: #e6f2ff;
+  padding-top: 78px;
   isolation: isolate;
 }
 
@@ -88,7 +89,8 @@
 @media (max-width: 899px) {
   .chero {
     height: auto;
-    min-height: calc(100svh - 78px);
+    min-height: 100svh;
+    padding-top: calc(78px + 1.5rem);
   }
   .chero__img {
     object-position: 75% center;

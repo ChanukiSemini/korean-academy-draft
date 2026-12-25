@@ -3,14 +3,14 @@
   align-items: center;
   gap: 0.65rem;
   background: transparent;
-  border-radius: 10px;
   padding: 2px 0;
   text-decoration: none;
 }
 
-.logo__mark {
-  width: 68px;
-  height: 44px;
+.logo__img {
+  height: 54px;
+  width: auto;
+  object-fit: contain;
   flex-shrink: 0;
 }
 
@@ -27,15 +27,18 @@
 }
 
 .logo--dark {
-  background: #fff;
+  background: rgba(255, 255, 255, 0.96);
   padding: 8px 14px;
-  border-radius: 12px;
+  border-radius: 14px;
+}
+
+.logo--dark .logo__img {
+  height: 58px;
 }
 
 @media (max-width: 640px) {
-  .logo__mark {
-    width: 56px;
-    height: 36px;
+  .logo__img {
+    height: 44px;
   }
   .logo__text {
     font-size: 0.68rem;

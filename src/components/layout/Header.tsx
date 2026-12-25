@@ -19,15 +19,18 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // close drawer on navigation
-  useEffect(() => { setOpen(false); }, [pathname]);
+  // close drawer and scroll to top on navigation
+  useEffect(() => {
+    setOpen(false);
+    document.body.style.overflow = "";
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [pathname]);
 
-  const isHome = pathname === "/";
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
     <>
-      <header className={`header ${isHome ? "is-overlay" : ""} ${scrolled ? "is-scrolled" : ""}`}>
+      <header className={`header is-overlay ${scrolled ? "is-scrolled" : ""}`}>
         <div className="container-x header__inner">
           <Logo priority />
           <div className="header__actions">

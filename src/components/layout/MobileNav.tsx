@@ -3,9 +3,20 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { X, MessageCircle, Phone, Mail, MapPin } from "lucide-react";
+import { X, Phone, Mail } from "lucide-react";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { IMG, NAV_LINKS, SITE, whatsappLink } from "@/lib/site";
 import "./MobileNav.css";
+
+const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=100072184163691";
+
+function FacebookIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z" />
+    </svg>
+  );
+}
 
 type Props = { open: boolean; onClose: () => void; isActive: (href: string) => boolean };
 
@@ -56,17 +67,17 @@ export default function MobileNav({ open, onClose, isActive }: Props) {
         <div className="mnav__foot">
           <div className="mnav__icons">
             <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" className="mnav__icon">
-              <MessageCircle size={18} />
-            </a>
-            <a href={SITE.phoneHref} aria-label="Call us" className="mnav__icon">
-              <Phone size={18} />
+              <WhatsAppIcon size={18} />
             </a>
             <a href={`mailto:${SITE.email}`} aria-label="Email us" className="mnav__icon">
               <Mail size={18} />
             </a>
-            <Link href="/contact" onClick={onClose} aria-label="Location and contact" className="mnav__icon">
-              <MapPin size={18} />
-            </Link>
+            <a href={SITE.phoneHref} aria-label="Call us" className="mnav__icon">
+              <Phone size={18} />
+            </a>
+            <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" aria-label="Visit our Facebook page" className="mnav__icon">
+              <FacebookIcon />
+            </a>
           </div>
 
           <div className="mnav__contact">
