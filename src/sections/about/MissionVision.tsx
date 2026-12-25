@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { motion } from "motion/react";
-import { Petals, SakuraBranch } from "@/components/ui/Decor";
 import "./MissionVision.css";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -16,20 +15,15 @@ const MISSION_TEXT =
 export default function MissionVision() {
   return (
     <section className="mv" aria-label="Vision and mission">
-      <SakuraBranch variant="top-left" className="mv__sakura-tl" />
-      <SakuraBranch variant="bottom-right" className="mv__sakura-br" />
-      <Petals className="mv__petals" />
-
-      <motion.div
-        className="mv__scene"
-        aria-hidden="true"
-        initial={{ opacity: 0, x: -40 }}
-        whileInView={{ opacity: 0.45, x: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 1.3, ease: EASE }}
-      >
-        <Image src="/images/about/namsan-hill.webp" alt="" width={620} height={680} sizes="(max-width: 899px) 200px, 24vw" />
-      </motion.div>
+      <div className="mv__bg" aria-hidden="true">
+        <Image
+          src="/images/about/vision-mission-bg.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="mv__bg-img"
+        />
+      </div>
 
       <div className="container-x mv__stack">
         <motion.article
