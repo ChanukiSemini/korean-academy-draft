@@ -1,21 +1,29 @@
-import { ArrowRight } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, Check, Wallet } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
+import { SakuraBranch } from "@/components/ui/Decor";
 import IntakesBanner from "@/sections/home/IntakesBanner";
 import { whatsappLink } from "@/lib/site";
 import "./IntakeRegistration.css";
 
+const STEPS = [
+  { num: "01", label: "Contact our academy" },
+  { num: "02", label: "Prepare your documents" },
+  { num: "03", label: "Complete your registration payment" },
+] as const;
+
 const DOCUMENTS = [
   "Passport copy (valid)",
-  "A/L certificate",
-  "Academic transcripts (if available)",
   "Bank statement (as per requirement)",
+  "A/L certificate",
   "Passport-size photograph",
+  "Academic transcripts (if available)",
   "Other documents as requested",
 ] as const;
 
 function WhatsAppIcon() {
   return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path
         d="M12 2.5C6.75 2.5 2.5 6.45 2.5 11.32C2.5 13.48 3.34 15.46 4.74 17.01L3.4 21.15L7.79 19.78C9.08 20.34 10.5 20.65 12 20.65C17.25 20.65 21.5 16.7 21.5 11.83C21.5 6.95 17.25 2.5 12 2.5Z"
         stroke="currentColor"
@@ -34,11 +42,17 @@ function WhatsAppIcon() {
 export default function IntakeRegistration() {
   return (
     <section className="ireg" aria-labelledby="ireg-title">
+      <SakuraBranch variant="bottom-right" className="ireg__sakura-br" />
       <div className="ireg__banner-wrap">
         <IntakesBanner />
       </div>
 
       <div className="container-x ireg__inner">
+        <SakuraBranch variant="top-left" className="ireg__sakura-tl" />
+        <div className="ireg__watermark" aria-hidden="true">
+          <span>APPLY</span>
+          <span>NOW</span>
+        </div>
 
         <header className="ireg__head">
           <Reveal>
@@ -53,42 +67,83 @@ export default function IntakeRegistration() {
           </Reveal>
         </header>
 
-        <div className="ireg__grid">
-          <Reveal className="ireg__card ireg__card--blue">
-            <h3 className="ireg__card-title">How to Apply</h3>
-            <p className="ireg__card-text">
-              Prepare the required documents and make the initial registration payment to begin your application.
-            </p>
-          </Reveal>
+        <div className="ireg__bento">
+          <div className="ireg__left">
+            <Reveal className="ireg__row-card">
+              <div className="ireg__row-copy">
+                <h3 className="ireg__card-title">How to Apply</h3>
+                <p className="ireg__card-text">
+                  Prepare the required documents and make the initial registration payment.
+                </p>
+              </div>
 
-          <Reveal delay={0.08} className="ireg__card ireg__card--white">
-            <h3 className="ireg__card-title">Required Documents</h3>
-            <ul className="ireg__docs">
-              {DOCUMENTS.map((doc) => (
-                <li key={doc}>{doc}</li>
-              ))}
-            </ul>
-          </Reveal>
+              <div className="ireg__steps" aria-label="Application steps">
+                {STEPS.map((step) => (
+                  <div key={step.num} className="ireg__step-item">
+                    <span className="ireg__step-num">{step.num}</span>
+                    <span className="ireg__step-label">{step.label}</span>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
 
-          <Reveal delay={0.16} className="ireg__card ireg__card--rose">
-            <h3 className="ireg__card-title">Initial Registration Payment</h3>
-            <p className="ireg__amount">LKR 50,000</p>
-            <p className="ireg__card-note">(Non-refundable, to begin the admission process)</p>
+            <Reveal delay={0.08} className="ireg__row-card">
+              <div className="ireg__row-copy">
+                <h3 className="ireg__card-title">Required Documents</h3>
+                <p className="ireg__card-text">
+                  Make sure to have the following documents ready.
+                </p>
+              </div>
+
+              <ul className="ireg__docs">
+                {DOCUMENTS.map((doc) => (
+                  <li key={doc}>
+                    <Check size={15} strokeWidth={2.5} aria-hidden="true" />
+                    <span>{doc}</span>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </div>
+
+          <Reveal delay={0.14} className="ireg__pay-card">
+            <div className="ireg__pay-bg" aria-hidden="true">
+              <Image
+                src="/images/campus.jpg"
+                alt=""
+                fill
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="ireg__pay-img"
+              />
+              <div className="ireg__pay-overlay" />
+            </div>
+
+            <div className="ireg__pay-content">
+              <div className="ireg__pay-head">
+                <Wallet className="ireg__pay-icon" size={30} strokeWidth={1.65} aria-hidden="true" />
+                <h3 className="ireg__pay-title">
+                  Initial Registration
+                  <br />
+                  Payment
+                </h3>
+              </div>
+
+              <p className="ireg__amount">LKR 50,000</p>
+              <p className="ireg__card-note">(Non-refundable, to begin the admission process)</p>
+
+              <a
+                href={whatsappLink("Hello, I'd like to register for the upcoming 2027 intake and get full details.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ireg__cta"
+              >
+                <WhatsAppIcon />
+                <span>Contact Us for Registration &amp; Full Details</span>
+                <ArrowRight size={17} aria-hidden="true" />
+              </a>
+            </div>
           </Reveal>
         </div>
-
-        <Reveal delay={0.22} className="ireg__cta-wrap">
-          <a
-            href={whatsappLink("Hello, I'd like to register for the upcoming 2027 intake and get full details.")}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="ireg__cta"
-          >
-            <WhatsAppIcon />
-            <span>Contact Us for Registration &amp; Full Details</span>
-            <ArrowRight size={18} aria-hidden="true" />
-          </a>
-        </Reveal>
       </div>
     </section>
   );

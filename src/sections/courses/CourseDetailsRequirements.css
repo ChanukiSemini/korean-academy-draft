@@ -1,9 +1,34 @@
 .cdr {
   position: relative;
-  overflow: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
   background: linear-gradient(180deg, #ffffff 0%, #f1f7ff 45%, #eaf3ff 82%, #ffffff 100%);
-  padding-block: clamp(3rem, 6vw, 5rem) clamp(4.5rem, 8vw, 6.5rem);
+  padding-block: clamp(10.5rem, 15.5vw, 14rem) clamp(4.5rem, 8vw, 6.5rem);
   isolation: isolate;
+}
+
+.cdr__sakura-tl {
+  top: -2.5rem;
+  left: -0.75rem;
+  width: clamp(165px, 20vw, 280px);
+  opacity: 0.58;
+  z-index: 0;
+}
+
+.cdr__sakura-br {
+  bottom: -2rem;
+  right: -0.75rem;
+  width: clamp(165px, 20vw, 270px);
+  opacity: 0.58;
+  z-index: 0;
+}
+
+@media (max-width: 640px) {
+  .cdr__sakura-tl,
+  .cdr__sakura-br {
+    width: 145px;
+    opacity: 0.36;
+  }
 }
 
 .cdr__watermark {
@@ -13,12 +38,13 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif;
+  font-family: var(--font-h);
   font-weight: 800;
-  font-size: clamp(2.1rem, 4.6vw, 4rem);
-  line-height: 0.96;
+  font-size: clamp(3.4rem, 6vw, 5.8rem);
+  line-height: 0.9;
   letter-spacing: 0.02em;
-  color: rgba(140, 179, 240, 0.34);
+  color: #2563eb;
+  opacity: 0.36;
   pointer-events: none;
   user-select: none;
   z-index: 0;

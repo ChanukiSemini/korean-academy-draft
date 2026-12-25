@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { motion, type Variants } from "motion/react";
 import { CircleCheck, FileText, GraduationCap, Plane } from "lucide-react";
 import AboutHeading from "./AboutHeading";
@@ -42,17 +41,6 @@ export default function SupportServices() {
         </defs>
         <path d="M0,26 C260,-14 520,44 790,60 C1010,72 1180,20 1440,34 L1440,260 L0,260 Z" fill="url(#asup-wave)" />
       </svg>
-
-      <motion.div
-        className="asup__branch"
-        aria-hidden="true"
-        initial={{ opacity: 0, x: 70 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 1.3, ease: EASE }}
-      >
-        <Image src="/images/about/cherry-branch.webp" alt="" width={480} height={315} sizes="(max-width: 899px) 180px, 26vw" />
-      </motion.div>
 
       <div className="container-x asup__inner">
         <AboutHeading

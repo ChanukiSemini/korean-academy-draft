@@ -1,4 +1,5 @@
 import Reveal from "@/components/ui/Reveal";
+import { SakuraBranch } from "@/components/ui/Decor";
 import "./CourseDetailsRequirements.css";
 
 const SCHEDULE_ROWS = [
@@ -42,6 +43,8 @@ const ENTRY_ROWS = [
 export default function CourseDetailsRequirements() {
   return (
     <section id="course-details" className="cdr" aria-labelledby="cdr-title">
+      <SakuraBranch variant="top-left" className="cdr__sakura-tl" />
+      <SakuraBranch variant="bottom-right" className="cdr__sakura-br" />
       <div className="cdr__watermark" aria-hidden="true">
         <span>ADMISSION</span>
         <span>INFORMATION</span>
