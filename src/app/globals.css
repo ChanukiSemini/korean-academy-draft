@@ -77,6 +77,7 @@ button { cursor: pointer; }
   background: linear-gradient(135deg, #edf6ff 0%, #ffffff 52%, #fff1f5 100%);
 }
 .korean { font-family: var(--font-kr); }
+.punct { font-family: Georgia, "Times New Roman", serif; }
 
 /* Reusable red keyword with hand-brushed underline matching the hero 'Korea' accent */
 .hero-accent {

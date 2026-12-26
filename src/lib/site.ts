@@ -59,9 +59,9 @@ export const IMG = {
  * While `src` is empty the page shows the cover image with a "coming soon" message on click.
  */
 export const INTRO_VIDEO = {
-  src: "",
+  src: "https://drive.google.com/file/d/1qjWdFR6Cm_94Q7e1tlRxfX1HdxQBM-cd/view?usp=drive_link",
   /** Cover image shown before the video plays. */
-  poster: "/images/person.jpg",
+  poster: "/images/about/intro-video-poster.jpg",
   duration: "6:00",
 };
 

@@ -38,8 +38,11 @@ export default function AboutHero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.22 }}
           >
-            AS Korean Academy is a trusted education partner, dedicated to helping Sri Lankan students achieve their
-            dreams of studying, exploring, and building a successful future in South Korea.
+            <strong>
+              AS Korean Higher Education <span className="punct">(</span>Pvt<span className="punct">)</span> Ltd
+            </strong>{" "}
+            is a registered Sri Lankan education partner dedicated to helping Sri Lankan students achieve their dreams of
+            studying, exploring, and building a successful future in South Korea.
           </motion.p>
         </div>
       </div>
