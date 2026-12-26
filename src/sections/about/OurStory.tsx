@@ -53,7 +53,8 @@ function Player({ src }: { src: string }) {
 export default function OurStory() {
   const { src, poster, duration } = INTRO_VIDEO;
   const frame = useRef<HTMLDivElement>(null);
-  const [started, setStarted] = useState(false);
+  const isDrive = Boolean(src && googleDriveId(src));
+  const [started, setStarted] = useState(isDrive);
 
   const play = () => {
     setStarted(true);
