@@ -41,7 +41,7 @@
 }
 .shero__title {
   color: #071936;
-  font-size: clamp(2.5rem, 5.6vw, 4.5rem);
+  font-size: clamp(2rem, 5.6vw, 4.5rem);
   max-width: 18ch;
 }
 .shero__text {
@@ -87,3 +87,19 @@
 .shero__f--1 { aspect-ratio: 3 / 3.6; }
 .shero__f--2 { aspect-ratio: 4 / 4.6; border-radius: 180px 180px 0 0; }
 .shero__f--3 { aspect-ratio: 3 / 3.4; }
+
+@media (max-width: 560px) {
+  .shero__strip {
+    width: calc(100% - 1.5rem);
+    gap: 0.45rem;
+  }
+
+  .shero__f {
+    border-width: 3px;
+    border-radius: 14px 14px 0 0;
+  }
+
+  .shero__f--2 {
+    border-radius: 90px 90px 0 0;
+  }
+}

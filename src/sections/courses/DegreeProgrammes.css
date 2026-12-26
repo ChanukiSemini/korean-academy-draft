@@ -22,6 +22,16 @@
   z-index: 0;
 }
 
+@media (max-width: 860px) {
+  .dprog {
+    padding-top: clamp(6rem, 11vw, 8rem);
+  }
+
+  .dprog__watermark {
+    font-size: clamp(2.1rem, 7.5vw, 3.4rem);
+  }
+}
+
 @media (max-width: 640px) {
   .dprog__sakura-br {
     width: 150px;

@@ -23,6 +23,16 @@
   z-index: 0;
 }
 
+@media (max-width: 860px) {
+  .cdr {
+    padding-top: clamp(6rem, 11vw, 8rem);
+  }
+
+  .cdr__watermark {
+    font-size: clamp(2.1rem, 7.5vw, 3.4rem);
+  }
+}
+
 @media (max-width: 640px) {
   .cdr__sakura-tl,
   .cdr__sakura-br {

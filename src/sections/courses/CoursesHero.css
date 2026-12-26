@@ -62,7 +62,7 @@
   flex-direction: column;
   gap: 0.06em;
   color: #071936;
-  font-size: clamp(2.5rem, 5vw, 4.35rem);
+  font-size: clamp(2.05rem, 5vw, 4.35rem);
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.025em;
