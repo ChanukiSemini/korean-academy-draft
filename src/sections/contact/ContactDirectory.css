@@ -14,7 +14,7 @@
 .cdir__where { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 1rem; font-size: 1rem; }
 .cdir__country { font-weight: 700; color: #071936; }
 .cdir__time { color: #3e4c63; font-variant-numeric: tabular-nums; }
-.cdir__number { font-size: clamp(1.55rem, 3.3vw, 2.7rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; color: #071936; white-space: nowrap; }
+.cdir__number { font-size: clamp(1.25rem, 4.6vw, 2.7rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; color: #071936; white-space: nowrap; }
 .cdir__person { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; color: #0a3c8c; }
 .cdir__phones li:first-child .cdir__person { color: #b50d1c; }
 .cdir__phone:hover .cdir__person { text-decoration: underline; text-underline-offset: 4px; }
@@ -47,3 +47,8 @@
 .cdir__line:hover strong { text-decoration: underline; text-underline-offset: 4px; }
 .cdir__icon { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: #e2eefe; color: #0a3c8c; }
 .cdir__icon--wa { background: #dff5e7; color: #128043; }
+
+@media (max-width: 480px) {
+  .hours { font-size: 0.9rem; }
+  .hours th, .hours td { padding: 0.45rem 0.55rem; }
+}
