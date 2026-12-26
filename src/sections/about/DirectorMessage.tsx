@@ -20,9 +20,9 @@ export default function DirectorMessage() {
       />
       <div className="dmsg__shade" aria-hidden="true" />
 
-      {/* Top white wave blend */}
+      {/* Top wave blend matching about-flow */}
       <svg className="dmsg__wave dmsg__wave--top" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 0 H1440 V26 C1120 74 820 4 460 44 C260 66 110 42 0 22 Z" fill="#ffffff" />
+        <path d="M0 0 H1440 V26 C1120 74 820 4 460 44 C260 66 110 42 0 22 Z" fill="#edf5ff" />
       </svg>
 
       <div className="dmsg__watermark" aria-hidden="true">

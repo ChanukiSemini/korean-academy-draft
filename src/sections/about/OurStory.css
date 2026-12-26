@@ -199,6 +199,11 @@
   opacity: 0.36;
 }
 
+.story__highlight {
+  color: #071936;
+  font-weight: 700;
+}
+
 .story__text {
   margin-top: 0.8rem;
   max-width: 52ch;

@@ -60,7 +60,7 @@
   margin-top: 0.8rem;
 }
 .kh__title {
-  font-size: clamp(2.5rem, 5.4vw, 4.35rem);
+  font-size: clamp(2rem, 5.4vw, 4.35rem);
   color: #071936;
   line-height: 1.08;
 }

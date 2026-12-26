@@ -1,8 +1,7 @@
 .ahero {
   position: relative;
   overflow: hidden;
-  height: 100svh;
-  min-height: 600px;
+  min-height: min(100svh, 900px);
   display: flex;
   align-items: center;
   background: #e6f2ff;
@@ -61,7 +60,7 @@
   flex-direction: column;
   gap: 0.08em;
   color: #071936;
-  font-size: clamp(2.1rem, 3.1vw, 3.3rem);
+  font-size: clamp(1.95rem, 3.1vw, 3.3rem);
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.025em;

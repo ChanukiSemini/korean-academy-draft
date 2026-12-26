@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { motion } from "motion/react";
-import { ArrowRight, Captions, Maximize, Play } from "lucide-react";
+import { Captions, Maximize, Play } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 import { INTRO_VIDEO } from "@/lib/site";
 import "./OurStory.css";
@@ -14,15 +14,31 @@ function youtubeId(url: string) {
   return url.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/)([\w-]{11})/)?.[1];
 }
 
+function googleDriveId(url: string) {
+  return url.match(/drive\.google\.com\/file\/d\/([\w-]+)/)?.[1];
+}
+
 function Player({ src }: { src: string }) {
-  const id = youtubeId(src);
-  if (id) {
+  const ytId = youtubeId(src);
+  if (ytId) {
     return (
       <iframe
         className="story__player"
-        src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
-        title="AS Korean Academy introduction video"
+        src={`https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0`}
+        title="AS Korean Higher Education (Pvt) Ltd introduction video"
         allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+        allowFullScreen
+      />
+    );
+  }
+  const driveId = googleDriveId(src);
+  if (driveId) {
+    return (
+      <iframe
+        className="story__player"
+        src={`https://drive.google.com/file/d/${driveId}/preview`}
+        title="AS Korean Higher Education (Pvt) Ltd introduction video"
+        allow="autoplay; fullscreen"
         allowFullScreen
       />
     );
@@ -37,7 +53,8 @@ function Player({ src }: { src: string }) {
 export default function OurStory() {
   const { src, poster, duration } = INTRO_VIDEO;
   const frame = useRef<HTMLDivElement>(null);
-  const [started, setStarted] = useState(false);
+  const isDrive = Boolean(src && googleDriveId(src));
+  const [started, setStarted] = useState(isDrive);
 
   const play = () => {
     setStarted(true);
@@ -88,16 +105,13 @@ export default function OurStory() {
           <h2 id="story-title" className="sr-only">Who We Are</h2>
           <Reveal delay={0.15}>
             <p className="story__text">
-              ASK Academy was established to bridge the gap between Sri Lankan students and quality higher
-              education opportunities in South Korea. We work closely with reputed Korean universities and industry
-              partners to provide <span className="story__nowrap">end-to-end</span> guidance, from application to arrival and student life in Korea.
+              <strong className="story__highlight">
+                AS Korean Higher Education <span className="punct">(</span>Pvt<span className="punct">)</span> Ltd
+              </strong>{" "}
+              was established to bridge the gap between Sri Lankan students and quality higher education opportunities in
+              South Korea. We work closely with reputable Korean universities and industry partners to provide complete guidance, from
+              application to arrival and student life in Korea.
             </p>
-          </Reveal>
-          <Reveal delay={0.25}>
-            <button type="button" className="story__watch" onClick={play}>
-              <span>Watch Our Full Introduction&nbsp; ({duration})</span>
-              <ArrowRight size={18} aria-hidden="true" />
-            </button>
           </Reveal>
         </div>
       </div>
