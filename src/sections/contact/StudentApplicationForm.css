@@ -34,7 +34,8 @@
 .saf__card {
   background: #ffffff;
   border: 1px solid #d9e4f2;
-  padding: clamp(1.5rem, 4vw, 2.75rem);
+  border-radius: 22px;
+  padding: clamp(1.25rem, 4vw, 2.75rem);
   display: grid;
   gap: 2.25rem;
   box-shadow: 0 20px 44px -32px rgba(9, 43, 87, 0.22);

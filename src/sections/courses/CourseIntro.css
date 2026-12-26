@@ -30,16 +30,6 @@
   z-index: 0;
 }
 
-@media (max-width: 860px) {
-  .cintro {
-    padding-top: clamp(6rem, 11vw, 8rem);
-  }
-
-  .cintro__watermark {
-    font-size: clamp(2.1rem, 7.5vw, 3.4rem);
-  }
-}
-
 @media (max-width: 640px) {
   .cintro__sakura-tl,
   .cintro__sakura-br {
@@ -66,11 +56,24 @@
   user-select: none;
   z-index: 0;
 }
-@media (min-width: 800px) {
-  .cintro__pts {
-    grid-template-columns: repeat(3, 1fr);
+
+@media (max-width: 860px) {
+  .cintro {
+    display: flex;
+    flex-direction: column;
+    padding-top: clamp(2.5rem, 5vw, 3.75rem);
   }
 
+  .cintro__watermark {
+    position: static;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+    font-size: clamp(2rem, 7.5vw, 3rem);
+    margin-bottom: 0.75rem;
+    padding-inline: 1.25rem;
+  }
+}
 .cintro__inner {
   position: relative;
   z-index: 1;
@@ -198,6 +201,21 @@
   min-height: 4.65em;
 }
 
+@media (max-width: 859px) {
+  .cintro__grid {
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
+  .cintro__card {
+    min-height: 360px;
+  }
+
+  .cintro__card-text {
+    min-height: auto;
+  }
+}
+
 .cintro__cta-wrap {
   display: flex;
   justify-content: center;
@@ -223,11 +241,6 @@
   background: #071936;
   color: #ffffff;
   transform: translateY(-2px);
-}
-
-  .cintro__pt+.cintro__pt {
-    border-left: 1px solid rgba(9, 43, 87, 0.12);
-  }
 }
 
 .cintro__pt {

@@ -69,4 +69,25 @@
 .footer__contact small { opacity: 0.75; font-size: 0.85rem; }
 .footer__wa { color: #fff !important; font-weight: 600; }
 
+@media (max-width: 999px) {
+  .footer::before {
+    height: 260px;
+  }
+
+  .footer::after {
+    content: "";
+    position: absolute;
+    inset: 210px 0 0 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(4, 39, 90, 0) 0%,
+      rgba(4, 39, 90, 0.78) 12%,
+      rgba(4, 39, 90, 0.94) 28%,
+      #04275a 100%
+    );
+  }
+}
+
 @media (max-width: 640px) { .footer__grid { padding-bottom: 5.5rem; } }

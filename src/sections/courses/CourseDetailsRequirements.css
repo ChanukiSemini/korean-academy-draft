@@ -23,13 +23,9 @@
   z-index: 0;
 }
 
-@media (max-width: 860px) {
-  .cdr {
-    padding-top: clamp(6rem, 11vw, 8rem);
-  }
-
-  .cdr__watermark {
-    font-size: clamp(2.1rem, 7.5vw, 3.4rem);
+@media (max-width: 559px) {
+  .cdr__card {
+    padding: 1.25rem;
   }
 }
 
@@ -58,6 +54,24 @@
   pointer-events: none;
   user-select: none;
   z-index: 0;
+}
+
+@media (max-width: 860px) {
+  .cdr {
+    display: flex;
+    flex-direction: column;
+    padding-top: clamp(2.5rem, 5vw, 3.75rem);
+  }
+
+  .cdr__watermark {
+    position: static;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+    font-size: clamp(1.85rem, 7vw, 2.85rem);
+    margin-bottom: 0.75rem;
+    padding-inline: 1.25rem;
+  }
 }
 
 .cdr__inner {

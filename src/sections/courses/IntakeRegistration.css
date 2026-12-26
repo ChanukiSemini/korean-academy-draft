@@ -361,6 +361,10 @@
     opacity: 0.36;
   }
 
+  .ireg__sakura-tl {
+    display: none;
+  }
+
   .ireg__steps {
     grid-template-columns: 1fr;
     gap: 0.9rem;
