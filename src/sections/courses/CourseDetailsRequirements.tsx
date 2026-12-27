@@ -3,9 +3,9 @@ import { SakuraBranch } from "@/components/ui/Decor";
 import "./CourseDetailsRequirements.css";
 
 const SCHEDULE_ROWS = [
-  { label: "Course Period", value: "8 weeks per level" },
-  { label: "Class Schedule", value: "Monday – Thursday, 2 hours per class\n(Total 32 hours per level)" },
-  { label: "Class Format", value: "In-person (at the academy) / Online (live class)" },
+  { label: "Course Period", value: "12 – 20 weeks" },
+  { label: "Class Schedule", value: "Sunday, Monday – Thursday, 4 hours per class\n(Total 48 – 80 hours per level)" },
+  { label: "Class Format", value: "Physical classes (at the academy) & Online live classes (via Zoom)" },
   { label: "Certificate", value: "Official completion certificate upon passing" },
 ] as const;
 
