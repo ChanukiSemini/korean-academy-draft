@@ -47,7 +47,6 @@ export default function DirectorMessage() {
           <Reveal className="dmsg__copy" delay={0.12}>
             <p className="dmsg__kicker">
               <span>A MESSAGE FROM OUR DIRECTOR</span>
-              <span className="dmsg__kicker-line" aria-hidden="true" />
             </p>
 
             <div className="dmsg__quote-wrap">
@@ -97,8 +96,6 @@ export default function DirectorMessage() {
                 </p>
               </>
             )}
-
-            <span className="dmsg__rule" aria-hidden="true" />
 
             <div className="dmsg__author">
               <strong>Asela Chaminda Adhikari</strong>

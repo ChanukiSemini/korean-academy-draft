@@ -121,13 +121,6 @@
   color: rgba(255, 255, 255, 0.9);
 }
 
-.dmsg__kicker-line {
-  width: 52px;
-  height: 2.5px;
-  border-radius: 999px;
-  background: #e11d32;
-}
-
 .dmsg__quote-wrap {
   position: relative;
   display: flex;
@@ -162,14 +155,6 @@
   color: rgba(255, 255, 255, 0.86);
   line-height: 1.72;
   max-width: 52ch;
-}
-
-.dmsg__rule {
-  width: 52px;
-  height: 3px;
-  border-radius: 999px;
-  background: #e11d32;
-  margin-top: 0.35rem;
 }
 
 .dmsg__author {
