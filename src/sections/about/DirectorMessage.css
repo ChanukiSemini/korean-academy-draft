@@ -87,32 +87,20 @@
   aspect-ratio: 4 / 4.35;
 }
 
-.dmsg__placeholder {
+.dmsg__frame {
+  position: relative;
   width: 100%;
   height: 100%;
   border-radius: 26px;
   border: 4px solid #ffffff;
-  background: rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(6px);
-  color: rgba(255, 255, 255, 0.82);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
+  background: #ffffff;
+  overflow: hidden;
   box-shadow: 0 24px 48px -24px rgba(2, 10, 28, 0.65);
 }
 
-.dmsg__placeholder span {
-  font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif;
-  font-weight: 700;
-  font-size: 0.98rem;
-  color: #ffffff;
-}
-
-.dmsg__placeholder small {
-  font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.68);
+.dmsg__photo {
+  object-fit: cover;
+  object-position: center top;
 }
 
 .dmsg__copy {

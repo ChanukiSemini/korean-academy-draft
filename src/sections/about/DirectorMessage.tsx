@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight, User } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 import "./DirectorMessage.css";
 
@@ -33,10 +33,14 @@ export default function DirectorMessage() {
       <div className="container-x dmsg__inner">
         <div className="dmsg__grid">
           <Reveal className="dmsg__media" x={-24} y={0}>
-            <div className="dmsg__placeholder" role="img" aria-label="Director photo placeholder">
-              <User size={46} strokeWidth={1.4} aria-hidden="true" />
-              <span>Director Photo</span>
-              <small>Image will be added here</small>
+            <div className="dmsg__frame">
+              <Image
+                src="/images/about/director.jpg"
+                alt="Asela Chaminda Adhikari — Director, AS Korean Higher Educational Academy"
+                fill
+                sizes="(max-width: 879px) 85vw, 370px"
+                className="dmsg__photo"
+              />
             </div>
           </Reveal>
 
@@ -55,24 +59,50 @@ export default function DirectorMessage() {
             </div>
 
             <p className="dmsg__body">
-              Education is a valuable investment that can transform a person&rsquo;s future. At AS Korean Academy, we
-              are committed to being a reliable partner for Sri Lankan students who aspire to study, explore, and build
-              successful careers in South Korea.
+              <strong>A warm welcome to AS Korean Higher Educational Academy!</strong>
+            </p>
+
+            <p className="dmsg__body">
+              Education is the most valuable investment that can transform an individual&rsquo;s future. Guided by this
+              belief, AS Korean Higher Educational Academy was established with the purpose of helping students turn
+              their academic and professional dreams into reality.
             </p>
 
             {expanded && (
-              <p className="dmsg__body">
-                Whether you are taking your very first Korean language lesson or preparing your university and student
-                visa documents, our team provides honest advice, quality Korean language education, and continuous
-                support at every step of your journey.
-              </p>
+              <>
+                <p className="dmsg__body">
+                  Our primary objective is to open doors to new opportunities for students by providing Korean language
+                  education, TOPIK examination preparation, and the necessary consultation and guidance to pursue higher
+                  education in South Korea.
+                </p>
+                <p className="dmsg__body">
+                  We are continuously committed to identifying the hidden potential within every student, developing
+                  their abilities, and equipping them with the knowledge, skills, and proper guidance needed to pursue
+                  their future goals with confidence.
+                </p>
+                <p className="dmsg__body">
+                  Our purpose extends beyond simply teaching a language. We aspire to connect students with
+                  international educational opportunities, bring new meaning to their lives, and help them build a
+                  brighter and more rewarding future.
+                </p>
+                <p className="dmsg__body">
+                  I extend my heartfelt gratitude to everyone who places their trust in us and chooses to join our
+                  academy. We are always ready to be a source of strength, support, and guidance throughout your journey
+                  towards success.
+                </p>
+                <p className="dmsg__body">
+                  <strong>Your Dream, Our Guidance!</strong>
+                  <br />
+                  Thank you.
+                </p>
+              </>
             )}
 
             <span className="dmsg__rule" aria-hidden="true" />
 
             <div className="dmsg__author">
               <strong>Asela Chaminda Adhikari</strong>
-              <span>Director</span>
+              <span>Director · AS Korean Higher Educational Academy</span>
             </div>
 
             <button
