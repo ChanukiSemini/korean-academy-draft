@@ -34,8 +34,11 @@ export const DEFAULT_WHATSAPP_MESSAGE =
   "Hello ASK Academy, I would like to know more about your Korean language classes.";
 
 /** Build a wa.me deep link with a pre-filled message. */
-export function whatsappLink(message: string = DEFAULT_WHATSAPP_MESSAGE): string {
-  return `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(message)}`;
+export function whatsappLink(
+  message: string = DEFAULT_WHATSAPP_MESSAGE,
+  number: string = SITE.whatsappNumber
+): string {
+  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
 
 /** Image slots. Swap these paths for real photographs (put files in /public/images). */
@@ -67,10 +70,11 @@ export const INTRO_VIDEO = {
 
 /* ---------- Contact page ---------- */
 
-/** People to call. `timeZone` drives the live local time shown beside each number. */
+/** People to call or message on WhatsApp. `timeZone` drives the live local time shown beside each number. */
 export const PHONE_CONTACTS = [
-  { country: "Sri Lanka", person: "Ms. Sanjeewani", phone: "+94 76 679 1569", href: "tel:+94766791569", timeZone: "Asia/Colombo" },
-  { country: "South Korea", person: "Mr. Asela", phone: "+82 10 4864 7352", href: "tel:+821048647352", timeZone: "Asia/Seoul" },
+  { country: "South Korea", person: "Mr. Asela", phone: "+82 10 4864 7352", href: "tel:+821048647352", whatsapp: "821048647352", timeZone: "Asia/Seoul" },
+  { country: "Sri Lanka", person: "Mr. Dilan", phone: "076 457 2471", href: "tel:+94764572471", whatsapp: "94764572471", timeZone: "Asia/Colombo" },
+  { country: "Sri Lanka", person: "Ms. Sanjeewani", phone: "076 679 1569", href: "tel:+94766791569", whatsapp: "94766791569", timeZone: "Asia/Colombo" },
 ] as const;
 
 /** Office hours in Sri Lanka time, 24-hour clock. `null` means closed. Index 0 is Sunday. */

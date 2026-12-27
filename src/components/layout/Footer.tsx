@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import Logo from "./Logo";
-import { NAV_LINKS, SITE, whatsappLink } from "@/lib/site";
+import { NAV_LINKS, PHONE_CONTACTS, SITE, whatsappLink } from "@/lib/site";
 import "./Footer.css";
 
 const SERVICES = [
@@ -52,7 +52,14 @@ export default function Footer() {
         <div className="footer__col">
           <h3 className="footer__h">Contact</h3>
           <ul className="footer__contact">
-            <li><Phone size={16} aria-hidden="true" /><a href={SITE.phoneHref}>{SITE.phone}</a></li>
+            {PHONE_CONTACTS.map((c) => (
+              <li key={c.whatsapp}>
+                <Phone size={16} aria-hidden="true" />
+                <a href={whatsappLink(`Hello ${c.person}, I would like to know more about ASK Academy.`, c.whatsapp)} target="_blank" rel="noopener noreferrer">
+                  {c.phone} <small>({c.person})</small>
+                </a>
+              </li>
+            ))}
             <li><Mail size={16} aria-hidden="true" /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
             <li><MapPin size={16} aria-hidden="true" /><span>Kurunegala, Sri Lanka<br /><small>Also serving Dambulla, Kekirawa, Galewela</small></span></li>
             <li>

@@ -19,7 +19,7 @@ export default function ContactDirectory() {
 
         <Reveal delay={0.08}>
           <ul className="cdir__phones">
-            {PHONE_CONTACTS.map((c) => (
+            {PHONE_CONTACTS.filter((c) => c.person !== "Mr. Dilan").map((c) => (
               <li key={c.phone}>
                 <a href={c.href} className="cdir__phone">
                   <span className="cdir__where">
@@ -66,12 +66,19 @@ export default function ContactDirectory() {
           <div>
             <h3 className="cdir__h">Write to us</h3>
             <ul className="cdir__write">
-              <li>
-                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="cdir__line">
-                  <span className="cdir__icon cdir__icon--wa"><WhatsAppIcon size={20} /></span>
-                  <span><strong>WhatsApp</strong>{SITE.phone}</span>
-                </a>
-              </li>
+              {PHONE_CONTACTS.map((c) => (
+                <li key={c.whatsapp}>
+                  <a
+                    href={whatsappLink(`Hello ${c.person}, I would like to know more about ASK Academy.`, c.whatsapp)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="cdir__line"
+                  >
+                    <span className="cdir__icon cdir__icon--wa"><WhatsAppIcon size={20} /></span>
+                    <span><strong>WhatsApp ({c.person})</strong>{c.phone}</span>
+                  </a>
+                </li>
+              ))}
               <li>
                 <a href={`mailto:${SITE.email}`} className="cdir__line">
                   <span className="cdir__icon"><Mail size={20} aria-hidden="true" /></span>
