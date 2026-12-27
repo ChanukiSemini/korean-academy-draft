@@ -54,7 +54,7 @@ export default function Footer() {
           <ul className="footer__contact">
             <li><Phone size={16} aria-hidden="true" /><a href={SITE.phoneHref}>{SITE.phone}</a></li>
             <li><Mail size={16} aria-hidden="true" /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-            <li><MapPin size={16} aria-hidden="true" /><span>{SITE.mainLocation}<br /><small>Also serving {SITE.serviceAreas.join(", ")}</small></span></li>
+            <li><MapPin size={16} aria-hidden="true" /><span>Kurunegala, Sri Lanka<br /><small>Also serving Dambulla, Kekirawa, Galewela</small></span></li>
             <li>
               <Clock size={16} aria-hidden="true" />
               <span>

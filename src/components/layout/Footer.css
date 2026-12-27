@@ -64,8 +64,8 @@
 .footer__col ul { display: grid; gap: 0.65rem; font-size: 0.95rem; }
 .footer__col a { transition: color 0.2s; }
 .footer__col a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
-.footer__contact li { display: flex; gap: 0.7rem; align-items: flex-start; }
-.footer__contact svg { margin-top: 0.3rem; color: #9cc3f5; flex: none; }
+.footer__contact li { display: flex; gap: 0.7rem; align-items: flex-start; text-shadow: 0 1px 6px rgba(4, 24, 58, 0.55); }
+.footer__contact svg { margin-top: 0.25rem; color: #ffffff; flex: none; filter: drop-shadow(0 1px 3px rgba(4, 24, 58, 0.7)); }
 .footer__contact small { opacity: 0.75; font-size: 0.85rem; }
 .footer__wa { color: #fff !important; font-weight: 600; }
 
