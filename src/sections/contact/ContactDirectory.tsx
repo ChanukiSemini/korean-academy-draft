@@ -2,7 +2,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { BRANCHES, PHONE_CONTACTS, SITE, whatsappLink } from "@/lib/site";
-import { HoursTable, LocalTime } from "./OfficeClock";
+import { HoursTable } from "./OfficeClock";
 import "./ContactDirectory.css";
 
 const mapsLink = (address: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
@@ -24,7 +24,6 @@ export default function ContactDirectory() {
                 <a href={c.href} className="cdir__phone">
                   <span className="cdir__where">
                     <span className="cdir__country">{c.country}</span>
-                    <span className="cdir__time"><LocalTime timeZone={c.timeZone} /> there now</span>
                   </span>
                   <span className="cdir__number">{c.phone}</span>
                   <span className="cdir__person"><Phone size={17} aria-hidden="true" /> Call {c.person}</span>
@@ -47,16 +46,16 @@ export default function ContactDirectory() {
               {BRANCHES.map((b) => (
                 <li key={b.name}>
                   <h4>{b.name}</h4>
-                  <p>{b.address || "Message us and we will send you the address and directions."}</p>
+                  <p>{b.address}</p>
                   <a
-                    href={b.address ? mapsLink(b.address) : whatsappLink(`Hello, please send me directions to your ${b.name} branch.`)}
+                    href={mapsLink(b.address)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="cdir__link"
                   >
                     <MapPin size={17} aria-hidden="true" />
-                    {b.address ? "Open in Google Maps" : "Ask for directions"}
-                    <span className="sr-only"> ({b.name} branch)</span>
+                    Open in Google Maps
+                    <span className="sr-only"> ({b.name})</span>
                   </a>
                 </li>
               ))}

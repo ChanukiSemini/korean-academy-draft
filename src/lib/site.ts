@@ -7,9 +7,9 @@ export const SITE = {
   shortName: "ASK Academy",
   url: "https://askorean.lk", // TODO: replace with the live domain
   tagline: "Your Journey to Korea Starts Here",
-  phone: "+94 76 841 9183",
-  phoneHref: "tel:+94768419183",
-  whatsappNumber: "94768419183",
+  phone: "+94 76 679 1569",
+  phoneHref: "tel:+94766791569",
+  whatsappNumber: "94766791569",
   email: "aselachaminda778@gmail.com",
   mainLocation: "Dambulla, Sri Lanka",
   serviceAreas: ["Kekirawa", "Kurunegala", "Galewela"],
@@ -88,8 +88,9 @@ export const OFFICE_HOURS: { day: string; hours: [open: number, close: number] |
   { day: "Saturday", hours: [8, 14] },
 ];
 
-/** Branches. Leave `address` empty until it is confirmed; the page then offers directions by WhatsApp. */
 export const BRANCHES = [
   { name: "Kurunegala", address: "No. 450/4, LAKWEL Yaththapalawa, Puththalam Road, Kurunegala" },
-  { name: "Dambulla", address: "" },
+  { name: "Dambulla", address: "Dambulla, Sri Lanka" },
+  { name: "Kekirawa", address: "Kekirawa, Sri Lanka" },
+  { name: "Galewela", address: "Galewela, Sri Lanka" },
 ];
