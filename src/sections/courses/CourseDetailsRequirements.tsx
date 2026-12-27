@@ -6,7 +6,6 @@ const SCHEDULE_ROWS = [
   { label: "Course Period", value: "8 weeks per level" },
   { label: "Class Schedule", value: "Monday – Thursday, 2 hours per class\n(Total 32 hours per level)" },
   { label: "Class Format", value: "In-person (at the academy) / Online (live class)" },
-  { label: "Tuition Fee", value: "KRW 500,000 per level" },
   { label: "Certificate", value: "Official completion certificate upon passing" },
 ] as const;
 
