@@ -90,7 +90,5 @@ export const OFFICE_HOURS: { day: string; hours: [open: number, close: number] |
 
 export const BRANCHES = [
   { name: "Kurunegala", address: "No. 450/4, LAKWEL Yaththapalawa, Puththalam Road, Kurunegala" },
-  { name: "Dambulla", address: "Dambulla, Sri Lanka" },
-  { name: "Kekirawa", address: "Kekirawa, Sri Lanka" },
-  { name: "Galewela", address: "Galewela, Sri Lanka" },
+  { name: "Dambulla", address: "Dhammika Shopping Complex, Bus Stand, Dambulla" },
 ];
