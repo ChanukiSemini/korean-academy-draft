@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import ContactMain from "@/sections/contact/ContactMain";
 import ContactDirectory from "@/sections/contact/ContactDirectory";
-import StudentApplicationForm from "@/sections/contact/StudentApplicationForm";
 import FaqSection from "@/components/sections-shared/FaqSection";
 import { CONTACT_FAQS } from "@/lib/content";
 import { buildMetadata } from "@/lib/metadata";
@@ -17,7 +16,6 @@ export default function ContactPage() {
     <>
       <ContactMain />
       <ContactDirectory />
-      <StudentApplicationForm />
       <FaqSection items={CONTACT_FAQS} title={<>Before You <span className="faqs__accent">Get in Touch.</span></>} />
     </>
   );

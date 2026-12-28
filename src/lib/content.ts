@@ -82,7 +82,7 @@ export const HOME_FAQS: Faq[] = [
   },
   {
     q: "How do I register or enquire?",
-    a: "The quickest way is WhatsApp on +94 76 841 9183. You can also use the enquiry form on our Contact page, or call or email us. Our team will reply with the next steps.",
+    a: "The quickest way is WhatsApp on +94 76 679 1569. You can also use the enquiry form on our Contact page, or call or email us. Our team will reply with the next steps.",
   },
 ];
 
@@ -108,7 +108,7 @@ export const COURSE_FAQS: Faq[] = [
 export const CONTACT_FAQS: Faq[] = [
   {
     q: "How do I enquire about classes?",
-    a: "Use the form on this page, message us on WhatsApp, call +94 76 841 9183 or email us. We'll get back to you as soon as we can.",
+    a: "Use the form on this page, message us on WhatsApp, call +94 76 679 1569 or email us. We'll get back to you as soon as we can.",
   },
   {
     q: "How do I register for a course?",
