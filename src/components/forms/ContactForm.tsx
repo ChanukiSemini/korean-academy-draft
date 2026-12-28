@@ -64,7 +64,7 @@ export default function ContactForm() {
       return;
     }
     const lines: string[] = [
-      `Hello ${SITE.shortName}, I'd like to send a message.`,
+      "Hello AS Korean Higher Educational Academy, I would like more information.",
       "",
       `Name: ${values.name.trim()}`,
       `Phone: ${values.phone.trim()}`,
