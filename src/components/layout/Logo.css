@@ -19,11 +19,10 @@
   flex-direction: column;
   font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif;
   font-weight: 800;
-  font-size: 0.78rem;
-  line-height: 1.14;
-  letter-spacing: 0.02em;
+  font-size: 0.92rem;
+  line-height: 1.18;
+  letter-spacing: 0.01em;
   color: #081c38;
-  text-transform: uppercase;
 }
 
 .logo--dark {
