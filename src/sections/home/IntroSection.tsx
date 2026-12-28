@@ -7,7 +7,16 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Button from "@/components/ui/Button";
 import Reveal from "@/components/ui/Reveal";
 import { SakuraBranch, Petals } from "@/components/ui/Decor";
+import { INTRO_VIDEO } from "@/lib/site";
 import "./IntroSection.css";
+
+function getVideoEmbed(url: string) {
+  const driveId = url.match(/drive\.google\.com\/file\/d\/([\w-]+)/)?.[1];
+  if (driveId) return { type: "iframe" as const, src: `https://drive.google.com/file/d/${driveId}/preview` };
+  const ytId = url.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/)([\w-]{11})/)?.[1];
+  if (ytId) return { type: "iframe" as const, src: `https://www.youtube-nocookie.com/embed/${ytId}?rel=0` };
+  return { type: "video" as const, src: url };
+}
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -37,6 +46,8 @@ function SplitText({ text, charClass }: { text: string; charClass: string }) {
 export default function IntroSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const copyRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLDivElement>(null);
+  const videoElRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -69,6 +80,36 @@ export default function IntroSection() {
       tl.to(navyChars, { color: "#071936", stagger: 0.03, ease: "none" }, 0)
         .to(redChars, { color: "#d31122", stagger: 0.03, ease: "none" }, ">-0.12")
         .to(bodyChars, { color: "#4b5c73", stagger: 0.012, ease: "none" }, ">-0.08");
+
+      if (videoRef.current) {
+        gsap.fromTo(
+          videoRef.current,
+          { scale: 0.88, y: 24 },
+          {
+            scale: 1.04,
+            y: 0,
+            ease: "none",
+            scrollTrigger: {
+              trigger: videoRef.current,
+              start: "top 95%",
+              end: "center 55%",
+              scrub: 0.6,
+              onEnter: () => {
+                videoElRef.current?.play().catch(() => {});
+              },
+              onLeave: () => {
+                videoElRef.current?.pause();
+              },
+              onEnterBack: () => {
+                videoElRef.current?.play().catch(() => {});
+              },
+              onLeaveBack: () => {
+                videoElRef.current?.pause();
+              },
+            },
+          }
+        );
+      }
     }, section);
 
     const raf = requestAnimationFrame(() => ScrollTrigger.refresh());
@@ -120,6 +161,27 @@ export default function IntroSection() {
             </Button>
           </Reveal>
         </div>
+
+        {INTRO_VIDEO.src && (() => {
+          const embed = getVideoEmbed(INTRO_VIDEO.src);
+          return (
+            <div ref={videoRef} className="intro__video">
+              {embed.type === "iframe" ? (
+                <iframe
+                  className="intro__player"
+                  src={embed.src}
+                  title="ASK Academy introduction video"
+                  allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                  allowFullScreen
+                />
+              ) : (
+                <video ref={videoElRef} className="intro__player" src={embed.src} controls muted playsInline>
+                  Your browser does not support the video tag.
+                </video>
+              )}
+            </div>
+          );
+        })()}
       </div>
 
       <div className="intro__kicker" aria-label="Who We Are">
