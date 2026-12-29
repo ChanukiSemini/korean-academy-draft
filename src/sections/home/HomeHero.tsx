@@ -4,7 +4,7 @@ import Image from "next/image";
 import { motion } from "motion/react";
 import { GraduationCap, MessageCircle } from "lucide-react";
 import Button from "@/components/ui/Button";
-import { StudyKoreaBadge, Petals } from "@/components/ui/Decor";
+import { Petals } from "@/components/ui/Decor";
 import { IMG } from "@/lib/site";
 import "./HomeHero.css";
 
@@ -65,18 +65,6 @@ export default function HomeHero() {
                 <Button href="/contact" variant="secondary" size="lg" arrow={false} icon={<MessageCircle size={19} strokeWidth={2} />}>
                   Talk to Our Team
                 </Button>
-              </motion.div>
-            </div>
-
-            {/* Right visual zone with the angled white brush-stroke badge */}
-            <div className="hhero__visual">
-              <motion.div
-                className="hhero__badge-wrap"
-                initial={{ opacity: 0, scale: 0.9, rotate: -6 }}
-                animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                transition={{ duration: 0.75, delay: 0.45 }}
-              >
-                <StudyKoreaBadge topText="Study in" bottomText="South Korea" />
               </motion.div>
             </div>
         </div>

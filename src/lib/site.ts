@@ -74,7 +74,7 @@ export const INTRO_VIDEO = {
 export const PHONE_CONTACTS = [
   { country: "South Korea", person: "Mr. Asela", phone: "+82 10 4864 7352", href: "tel:+821048647352", whatsapp: "821048647352", timeZone: "Asia/Seoul" },
   { country: "Sri Lanka", person: "Mr. Dilan", phone: "076 457 2471", href: "tel:+94764572471", whatsapp: "94764572471", timeZone: "Asia/Colombo" },
-  { country: "Sri Lanka", person: "Ms. Sanjeewani", phone: "076 679 1569", href: "tel:+94766791569", whatsapp: "94766791569", timeZone: "Asia/Colombo" },
+  { country: "Sri Lanka", person: "Mss. Sanjeewa", phone: "076 679 1569", href: "tel:+94766791569", whatsapp: "94766791569", timeZone: "Asia/Colombo" },
 ] as const;
 
 /** Office hours in Sri Lanka time, 24-hour clock. `null` means closed. Index 0 is Sunday. */

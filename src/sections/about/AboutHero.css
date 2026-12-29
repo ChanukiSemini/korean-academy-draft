@@ -53,6 +53,7 @@
   display: grid;
   gap: 1.15rem;
   justify-items: start;
+  max-width: min(680px, 56%);
 }
 
 .ahero__title {
@@ -60,9 +61,9 @@
   flex-direction: column;
   gap: 0.08em;
   color: #071936;
-  font-size: clamp(1.95rem, 3.1vw, 3.3rem);
+  font-size: clamp(2.15rem, 5.3vw, 4.45rem);
   font-weight: 800;
-  line-height: 1.1;
+  line-height: 1.08;
   letter-spacing: -0.025em;
 }
 
@@ -78,14 +79,7 @@
   margin-top: 0.25rem;
 }
 
-/* Two lines, as in the design */
-@media (min-width: 900px) {
-  .ahero__title > span {
-    white-space: nowrap;
-  }
-}
-
-/* The heading reaches the tower at these widths, so soften the photo behind it */
+/* Soften the photo behind the heading on medium screens */
 @media (min-width: 900px) and (max-width: 1199px) {
   .ahero__veil {
     background: linear-gradient(
@@ -105,6 +99,9 @@
   }
   .ahero__img {
     object-position: 75% center;
+  }
+  .ahero__copy {
+    max-width: 100%;
   }
   .ahero__veil {
     background: linear-gradient(

@@ -28,9 +28,9 @@ export default function StoriesHero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.08 }}
           >
-            <span>Real Students. Real Journeys.</span>
+            <span>Dreams Turned</span>
             <span>
-              Building Futures in <span className="shero__accent">South Korea.</span>
+              Into <span className="shero__accent">Reality.</span>
             </span>
           </motion.h1>
 

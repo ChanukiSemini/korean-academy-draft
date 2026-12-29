@@ -26,9 +26,10 @@ export default function AboutHero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.08 }}
           >
-            <span>Connecting Sri Lankan Students to</span>
+            <span>Opening Doors to</span>
+            <span>Higher Education in</span>
             <span>
-              World-Class Education in <span className="ahero__accent">South Korea.</span>
+              <span className="ahero__accent">South Korea.</span>
             </span>
           </motion.h1>
 
