@@ -31,7 +31,7 @@ export const NAV_LINKS = [
 ] as const;
 
 export const DEFAULT_WHATSAPP_MESSAGE =
-  "Hello ASK Academy! I'm interested in your Korean language courses. Could you share more details?";
+  "Hello ASK Academy, I would like to know more about your Korean language classes.";
 
 /** Build a wa.me deep link with a pre-filled message. */
 export function whatsappLink(

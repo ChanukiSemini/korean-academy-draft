@@ -216,6 +216,47 @@
   }
 }
 
+@media (max-width: 640px) {
+  .cintro__watermark {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 0.28em;
+    text-align: center;
+    font-size: 1.85rem;
+  }
+
+  .cintro__title {
+    font-size: 1.75rem;
+    line-height: 1.15;
+  }
+
+  .cintro__grid {
+    display: flex;
+    max-width: none;
+    min-width: 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1.25rem;
+    -webkit-overflow-scrolling: touch;
+    gap: 1rem;
+    margin-inline: -1.25rem;
+    padding: 0.25rem 1.25rem 1.25rem;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .cintro__grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cintro__card {
+    flex: 0 0 min(82%, 340px);
+    scroll-snap-align: start;
+    min-height: 360px;
+  }
+}
+
 .cintro__cta-wrap {
   display: flex;
   justify-content: center;

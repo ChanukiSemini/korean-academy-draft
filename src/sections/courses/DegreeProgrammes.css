@@ -251,3 +251,91 @@
   background: #092b57;
   transform: translateY(-2px);
 }
+
+@media (max-width: 640px) {
+  .dprog {
+    padding-block: 2.75rem 3.5rem;
+  }
+
+  .dprog__watermark {
+    position: static;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 0.28em;
+    text-align: center;
+    font-size: 1.85rem;
+    margin-bottom: 0.75rem;
+    padding-inline: 1rem;
+  }
+
+  .dprog__head {
+    padding-top: 0;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .dprog__title {
+    font-size: 1.75rem;
+    line-height: 1.15;
+  }
+
+  .dprog__sub {
+    font-size: 0.94rem;
+    line-height: 1.6;
+  }
+
+  .dprog__tabs {
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .dprog__tab {
+    padding: 0.6rem 1.15rem;
+    font-size: 0.85rem;
+  }
+
+  .dprog__carousel {
+    display: block;
+  }
+
+  .dprog__track {
+    gap: 1rem;
+    margin-inline: -1.25rem;
+    padding: 0.25rem 1.25rem 1.15rem;
+    scroll-padding-inline: 1.25rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .dprog__card {
+    flex: 0 0 min(82%, 340px);
+    border-radius: 16px;
+  }
+
+  .dprog__body {
+    gap: 0.7rem;
+    padding: 1.1rem 1.15rem 1.35rem;
+  }
+
+  .dprog__card-title {
+    font-size: 1.05rem;
+  }
+
+  .dprog__list {
+    gap: 0.4rem;
+  }
+
+  .dprog__list li {
+    font-size: 0.86rem;
+  }
+
+  .dprog__cta-wrap {
+    margin-top: 1.5rem;
+  }
+
+  .dprog__cta {
+    width: 100%;
+    max-width: 320px;
+    justify-content: center;
+  }
+}
