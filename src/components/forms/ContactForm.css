@@ -44,3 +44,66 @@
 .cf__note { margin-top: -0.35rem; color: #55657c; font-size: 0.88rem; line-height: 1.5; text-align: center; }
 .cf__ok { padding: 0.85rem 1rem; border-radius: 12px; background: #e8f7ee; color: #0d4a28; font-size: 0.94rem; line-height: 1.55; }
 .cf__ok a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 640px) {
+  .cf {
+    gap: 0.85rem;
+  }
+
+  .cf__row {
+    gap: 0.85rem;
+  }
+
+  .cf__field {
+    gap: 0.35rem;
+  }
+
+  .cf__field label,
+  .cf__fieldset legend {
+    font-size: 0.86rem;
+  }
+
+  .cf__fieldset legend {
+    margin-bottom: 0.5rem;
+  }
+
+  .cf__chips {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .cf__chips .cf__chip {
+    justify-content: center;
+    text-align: center;
+    min-height: 38px;
+    padding: 0.4rem 0.55rem;
+    border-radius: 12px;
+    font-size: 0.78rem;
+    line-height: 1.25;
+  }
+
+  .cf__wrap {
+    border-radius: 10px;
+  }
+
+  .cf__wrap input,
+  .cf__wrap textarea {
+    padding: 0.65rem 0.85rem;
+    font-size: 0.94rem;
+  }
+
+  .cf__wrap textarea {
+    min-height: 88px;
+  }
+
+  .cf__submit {
+    min-height: 48px;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.95rem;
+  }
+
+  .cf__note {
+    font-size: 0.82rem;
+  }
+}

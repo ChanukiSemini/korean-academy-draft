@@ -65,10 +65,62 @@
 }
 
 @media (max-width: 640px) {
-  .cpage__copy { padding-bottom: 165px; }
-  .cpage__hill { width: 380px; margin-left: -190px; bottom: -32px; }
-  .cpage__wa { width: 100%; justify-content: center; }
-  .cpage__card { border-radius: 20px; }
+  .cpage__grid {
+    padding-block: 1.5rem 2.5rem;
+  }
+
+  .cpage__copy {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    padding-bottom: 115px;
+  }
+
+  .cpage__title {
+    font-size: clamp(1.85rem, 7.5vw, 2.5rem);
+    line-height: 1.12;
+  }
+
+  .cpage__sub {
+    margin-top: 0.85rem;
+    font-size: 0.95rem;
+    line-height: 1.58;
+    max-width: 34ch;
+  }
+
+  .cpage__quick {
+    width: 100%;
+    justify-content: center;
+    margin-top: 1.25rem;
+  }
+
+  .cpage__wa {
+    width: 100%;
+    max-width: 320px;
+    justify-content: center;
+  }
+
+  .cpage__hill {
+    left: 50%;
+    width: 320px;
+    margin-left: -160px;
+    bottom: -24px;
+  }
+
+  .cpage__card {
+    padding: 1.25rem 1.15rem;
+    border-radius: 18px;
+  }
+
+  .cpage__card-title {
+    font-size: 1.3rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .cpage .cf__chip {
+    padding: 0.4rem 0.85rem;
+    font-size: 0.84rem;
+  }
 }
 
 /* This page is full of WhatsApp links, and the floating one would cover the form's send button. */

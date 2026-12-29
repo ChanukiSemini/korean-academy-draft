@@ -48,7 +48,117 @@
 .cdir__icon { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: #e2eefe; color: #0a3c8c; }
 .cdir__icon--wa { background: #dff5e7; color: #128043; }
 
-@media (max-width: 480px) {
-  .hours { font-size: 0.9rem; }
-  .hours th, .hours td { padding: 0.45rem 0.55rem; }
+@media (max-width: 640px) {
+  .cdir {
+    padding-block: 2.5rem 3.5rem;
+  }
+
+  .cdir__title {
+    font-size: 1.75rem;
+    line-height: 1.15;
+  }
+
+  .cdir__phones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+    margin-top: 1.25rem;
+  }
+
+  .cdir__phone {
+    gap: 0.35rem;
+    padding: 0.9rem 0.75rem;
+    border-radius: 14px;
+    height: 100%;
+    align-content: start;
+  }
+
+  .cdir__where {
+    font-size: 0.78rem;
+  }
+
+  .cdir__number {
+    font-size: clamp(0.86rem, 3.6vw, 1.1rem);
+    white-space: normal;
+    word-break: break-word;
+  }
+
+  .cdir__person {
+    font-size: 0.78rem;
+    gap: 0.35rem;
+  }
+
+  .cdir__details {
+    gap: 1.85rem;
+    margin-top: 2rem;
+  }
+
+  .cdir__h {
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .hours {
+    font-size: 0.9rem;
+  }
+
+  .hours th,
+  .hours td {
+    padding: 0.5rem 0.65rem;
+  }
+
+  .cdir__branches {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .cdir__branches > li {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid #dfe8f4;
+    border-radius: 14px;
+    padding: 0.85rem 0.75rem;
+  }
+
+  .cdir__branches h4 {
+    font-size: 0.94rem;
+  }
+
+  .cdir__branches p {
+    font-size: 0.8rem;
+    line-height: 1.48;
+    flex: 1;
+  }
+
+  .cdir__link {
+    font-size: 0.8rem;
+    margin-top: 0.5rem;
+  }
+
+  .cdir__write {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .cdir__line {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    background: #ffffff;
+    border: 1px solid #dfe8f4;
+    border-radius: 14px;
+    padding: 0.85rem 0.75rem;
+    font-size: 0.8rem;
+    height: 100%;
+  }
+
+  .cdir__line strong {
+    font-size: 0.84rem;
+  }
+
+  .cdir__icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
 }
