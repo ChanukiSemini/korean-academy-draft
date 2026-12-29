@@ -185,6 +185,12 @@
     opacity: 0.4;
     width: 170px;
   }
+
+  .intro__video {
+    margin-top: 1.75rem;
+    border-radius: 16px;
+    border-width: 2px;
+  }
 }
 
 .intro__video {

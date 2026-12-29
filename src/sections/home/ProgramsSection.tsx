@@ -1,9 +1,10 @@
 "use client";
 
+import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
-import { ArrowRight, Award, BookOpen, Briefcase, GraduationCap } from "lucide-react";
+import { ArrowRight, Award, BookOpen, Briefcase, ChevronLeft, ChevronRight, GraduationCap } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 import { Petals, SakuraBranch } from "@/components/ui/Decor";
 import { IMG } from "@/lib/site";
@@ -49,6 +50,16 @@ const PROGRAMS = [
 ];
 
 export default function ProgramsSection() {
+  const trackRef = useRef<HTMLDivElement>(null);
+
+  function slide(dir: -1 | 1) {
+    const el = trackRef.current;
+    if (!el) return;
+    const card = el.querySelector<HTMLElement>(".programs__card");
+    const step = (card?.offsetWidth ?? el.clientWidth * 0.82) + 16;
+    el.scrollBy({ left: dir * step, behavior: "smooth" });
+  }
+
   return (
     <section id="our-courses" className="section programs" aria-labelledby="programs-title">
       <div className="programs__kicker" aria-hidden="true">
@@ -76,7 +87,17 @@ export default function ProgramsSection() {
           </Reveal>
         </div>
 
-        <div className="programs__grid">
+        <div className="programs__carousel">
+          <button
+            type="button"
+            className="programs__arrow programs__arrow--prev"
+            onClick={() => slide(-1)}
+            aria-label="Previous program"
+          >
+            <ChevronLeft size={20} aria-hidden="true" />
+          </button>
+
+          <div ref={trackRef} className="programs__grid">
           {PROGRAMS.map((item, idx) => {
             const Icon = item.icon;
             return (
@@ -112,6 +133,16 @@ export default function ProgramsSection() {
               </motion.article>
             );
           })}
+        </div>
+
+          <button
+            type="button"
+            className="programs__arrow programs__arrow--next"
+            onClick={() => slide(1)}
+            aria-label="Next program"
+          >
+            <ChevronRight size={20} aria-hidden="true" />
+          </button>
         </div>
 
         <Reveal delay={0.15} y={16} className="programs__cta">

@@ -82,11 +82,12 @@ export default function IntroSection() {
         .to(bodyChars, { color: "#4b5c73", stagger: 0.012, ease: "none" }, ">-0.08");
 
       if (videoRef.current) {
+        const isMobile = window.matchMedia("(max-width: 640px)").matches;
         gsap.fromTo(
           videoRef.current,
-          { scale: 0.88, y: 24 },
+          { scale: isMobile ? 0.94 : 0.88, y: isMobile ? 16 : 24 },
           {
-            scale: 1.04,
+            scale: isMobile ? 1 : 1.04,
             y: 0,
             ease: "none",
             scrollTrigger: {
