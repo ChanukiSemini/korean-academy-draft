@@ -2,107 +2,151 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "motion/react";
 import { ArrowRight, ExternalLink, Play } from "lucide-react";
 import { whatsappLink } from "@/lib/site";
 import "./StoriesComingSoon.css";
 
-const FB_VIDEOS = [
+type BentoItem =
+  | {
+      type: "video";
+      id: string;
+      ratio: "portrait" | "landscape" | "square" | "tall";
+      title: string;
+      url: string;
+      src: string;
+      pos?: string;
+    }
+  | {
+      type: "photo";
+      id: string;
+      ratio: "portrait" | "landscape" | "square" | "tall";
+      alt: string;
+      src: string;
+      pos?: string;
+    };
+
+const BENTO_ITEMS: BentoItem[] = [
   {
-    title: "Student Journey Video",
-    subtitle: "Watch our student experience video on Facebook",
+    type: "video",
+    id: "nethmi",
+    ratio: "portrait",
+    title: "Nethmi Saranga's Story",
     url: "https://www.facebook.com/share/v/1E5Ht67t9o/?mibextid=wwXIfr",
-    thumb: "/images/stories/kunjang-visit.jpg",
+    src: "/images/stories/nethmi-saranga-clean.jpg",
+    pos: "35% 30%",
   },
   {
-    title: "Life in South Korea Reel",
-    subtitle: "Watch our student reel on Facebook",
+    type: "photo",
+    id: "kunjang",
+    ratio: "square",
+    alt: "ASK Academy team and student at Kunjang University College Office of International Affairs",
+    src: "/images/stories/kunjang-visit.jpg",
+  },
+  {
+    type: "video",
+    id: "reel-1",
+    ratio: "landscape",
+    title: "Thanushi's Story",
     url: "https://www.facebook.com/share/r/14xwsJ6LKMU/?mibextid=wwXIfr",
-    thumb: "/images/stories/jeonbuk-mou-1.jpg",
+    src: "/images/stories/thanushi.jpg",
+    pos: "50% 25%",
   },
   {
-    title: "Campus & Student Moments Reel",
-    subtitle: "Watch student highlights on Facebook",
+    type: "photo",
+    id: "topik",
+    ratio: "tall",
+    alt: "ASK Academy team and student at TOPIK IBT examination center in South Korea",
+    src: "/images/stories/topik-visit.jpg",
+  },
+  {
+    type: "video",
+    id: "reel-2",
+    ratio: "square",
+    title: "Lakshani's Story",
     url: "https://www.facebook.com/share/r/1CRPAFH8XB/?mibextid=wwXIfr",
-    thumb: "/images/home/3.jpg",
+    src: "/images/stories/lakshani.jpg",
+    pos: "62% 25%",
   },
   {
-    title: "ASK Academy Story Video",
-    subtitle: "Watch the full story video on Facebook",
-    url: "https://www.facebook.com/share/v/194yDotDDY/?mibextid=wwXIfr",
-    thumb: "/images/about/academy-office.jpg",
+    type: "photo",
+    id: "jeonbuk-mou",
+    ratio: "portrait",
+    alt: "ASK Academy agreement with Jeonbuk Science College",
+    src: "/images/stories/jeonbuk-mou-1.jpg",
   },
-] as const;
+  {
+    type: "video",
+    id: "story-vid",
+    ratio: "tall",
+    title: "Nethmi's Story",
+    url: "https://www.facebook.com/share/v/194yDotDDY/?mibextid=wwXIfr",
+    src: "/images/stories/nethmi.jpg",
+    pos: "60% 25%",
+  },
+  {
+    type: "photo",
+    id: "appointment",
+    ratio: "landscape",
+    alt: "ASK Academy appointment ceremony at Jeonbuk Science College",
+    src: "/images/home/3.jpg",
+    pos: "50% 80%",
+  },
+];
 
 export default function StoriesComingSoon() {
   return (
-    <section className="scs" aria-labelledby="scs-title">
+    <section className="scs" aria-label="Student stories and gallery">
       <div className="scs__watermark" aria-hidden="true">
         <span>SUCCESS</span>
         <span>STORIES</span>
       </div>
 
       <div className="container-x scs__inner">
-        <motion.h1
-          id="scs-title"
-          className="scs__title"
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65 }}
-        >
-          Real Students. <span className="scs__accent">Real Journeys.</span>
-        </motion.h1>
-
-        <motion.p
-          className="scs__text"
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, delay: 0.12 }}
-        >
-          Explore highlights from our students and university visits in South Korea. More student stories are being
-          added soon.
-        </motion.p>
-
-        <div className="scs__media-grid">
-          <figure className="scs__feature">
-            <div className="scs__feature-img-wrap">
-              <Image
-                src="/images/stories/kunjang-visit.jpg"
-                alt="ASK Academy team and student at Kunjang University College Office of International Affairs"
-                fill
-                priority
-                sizes="(max-width: 900px) 100vw, 56vw"
-                className="scs__img"
-              />
-            </div>
-          </figure>
-
-          <div className="scs__videos">
-            {FB_VIDEOS.map((v) => (
+        <div className="scs__bento">
+          {BENTO_ITEMS.map((item, i) =>
+            item.type === "video" ? (
               <a
-                key={v.url}
-                href={v.url}
+                key={item.id}
+                href={item.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="scs__vcard"
+                className={`scs__tile scs__tile--video scs__tile--${item.ratio}`}
               >
-                <div className="scs__vthumb">
-                  <Image src={v.thumb} alt={v.title} fill sizes="(max-width: 900px) 100vw, 38vw" className="scs__img" />
-                  <span className="scs__vplay" aria-hidden="true">
-                    <Play size={22} fill="currentColor" />
-                  </span>
-                </div>
-                <div className="scs__vbody">
-                  <h2>{v.title}</h2>
-                  <p>{v.subtitle}</p>
-                  <span className="scs__vlink">
+                <Image
+                  src={item.src}
+                  alt={item.title}
+                  fill
+                  priority={i < 3}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="scs__img"
+                  style={item.pos ? { objectPosition: item.pos } : undefined}
+                />
+                <div className="scs__shade" aria-hidden="true" />
+                <span className="scs__play" aria-hidden="true">
+                  <Play size={22} fill="currentColor" />
+                </span>
+                <div className="scs__vinfo">
+                  <h2>{item.title}</h2>
+                  <span className="scs__watch">
                     <span>Watch on Facebook</span>
-                    <ExternalLink size={15} aria-hidden="true" />
+                    <ExternalLink size={14} aria-hidden="true" />
                   </span>
                 </div>
               </a>
-            ))}
-          </div>
+            ) : (
+              <figure key={item.id} className={`scs__tile scs__tile--photo scs__tile--${item.ratio}`}>
+                <Image
+                  src={item.src}
+                  alt={item.alt}
+                  fill
+                  priority={i < 3}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="scs__img"
+                  style={item.pos ? { objectPosition: item.pos } : undefined}
+                />
+              </figure>
+            )
+          )}
         </div>
 
         <div className="scs__actions">

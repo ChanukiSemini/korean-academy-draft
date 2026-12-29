@@ -1,56 +1,49 @@
+"use client";
+
 import Image from "next/image";
-import Breadcrumbs from "@/components/ui/Breadcrumbs";
-import Photo from "@/components/ui/Photo";
-import Reveal from "@/components/ui/Reveal";
-import Button from "@/components/ui/Button";
-import { SakuraBranch, Petals, StudyKoreaBadge } from "@/components/ui/Decor";
-import { IMG } from "@/lib/site";
+import { motion } from "motion/react";
 import "./StoriesHero.css";
 
 export default function StoriesHero() {
   return (
     <section className="shero" aria-labelledby="stories-title">
-      <div className="shero__bg" aria-hidden="true">
-        <Image src={IMG.heroBanner} alt="" fill priority sizes="100vw" className="shero__bg-img" />
-        <div className="shero__bg-overlay" />
+      <div className="shero__media" aria-hidden="true">
+        <Image
+          src="/images/stories/hero-bg-v2.jpg"
+          alt="Smiling Sri Lankan students in front of a traditional Korean university campus with cherry blossoms"
+          fill
+          priority
+          sizes="100vw"
+          className="shero__img"
+        />
       </div>
-      <SakuraBranch variant="top-right" />
-      <SakuraBranch variant="top-left" />
-      <Petals className="shero__petals" />
+      <div className="shero__veil" aria-hidden="true" />
 
-      <div className="container-x shero__top">
-        <Breadcrumbs current="Success Stories" />
-        <p className="eyebrow shero__eyebrow">STUDENT SUCCESS STORIES</p>
-        <h1 id="stories-title" className="shero__title">
-          Every Journey Begins with a <span className="hero-accent">Dream.</span>
-        </h1>
-        <Reveal delay={0.2}>
-          <p className="shero__text">
-            Discover the experiences and achievements of students learning Korean and preparing for{" "}
-            <strong>South Korea with ASK Academy.</strong>
-          </p>
-        </Reveal>
-        <Reveal delay={0.3}>
-          <div className="shero__actions">
-            <Button href="/courses" size="lg">Explore Our Courses</Button>
-            <Button href="/contact" variant="secondary" size="lg" arrow={false}>Talk to Our Team</Button>
-          </div>
-        </Reveal>
-        <div className="shero__badge">
-          <StudyKoreaBadge topText="Study in" bottomText="South Korea" />
+      <div className="container-x shero__inner">
+        <div className="shero__copy">
+          <motion.h1
+            id="stories-title"
+            className="shero__title"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.08 }}
+          >
+            <span>Real Students. Real Journeys.</span>
+            <span>
+              Building Futures in <span className="shero__accent">South Korea.</span>
+            </span>
+          </motion.h1>
+
+          <motion.p
+            className="shero__text"
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.22 }}
+          >
+            Explore authentic student stories, university visits, and milestones from Sri Lankan learners guided by{" "}
+            <strong>ASK Academy Pvt(Ltd)</strong>.
+          </motion.p>
         </div>
-      </div>
-
-      <div className="shero__strip" aria-label="Student photograph placeholders">
-        <Reveal className="shero__f shero__f--1" y={40}>
-          <Photo src={IMG.student} alt="Student portrait" sizes="30vw" priority />
-        </Reveal>
-        <Reveal className="shero__f shero__f--2" y={55} delay={0.1}>
-          <Photo src={IMG.blossom} alt="Korean sakura cherry blossom campus" sizes="40vw" priority />
-        </Reveal>
-        <Reveal className="shero__f shero__f--3" y={40} delay={0.2}>
-          <Photo src={IMG.skyline} alt="South Korea journey" sizes="30vw" />
-        </Reveal>
       </div>
     </section>
   );

@@ -10,6 +10,7 @@
   transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1), visibility 0.8s;
   overflow-y: auto;
 }
+
 .mnav.is-open {
   transform: translateY(0);
   visibility: visible;
@@ -22,6 +23,7 @@
   opacity: 0;
   transition: opacity 0.3s ease;
 }
+
 .mnav.is-open .mnav__media,
 .mnav.is-open .mnav__top,
 .mnav.is-open .mnav__foot {
@@ -34,10 +36,12 @@
   position: relative;
   overflow: hidden;
 }
+
 .mnav__img {
   object-fit: cover;
   object-position: center;
 }
+
 .mnav__fade {
   position: absolute;
   inset: 0;
@@ -58,6 +62,7 @@
   display: flex;
   justify-content: flex-end;
 }
+
 .mnav__close {
   display: grid;
   place-items: center;
@@ -69,6 +74,7 @@
   color: #071936;
   transition: background 0.25s, color 0.25s, transform 0.25s;
 }
+
 .mnav__close:hover {
   background: rgba(9, 43, 87, 0.06);
   color: #d31122;
@@ -79,26 +85,30 @@
   margin-block: auto;
   padding-block: 2rem;
 }
+
 .mnav__list {
   display: grid;
-  gap: 0.1rem;
+  gap: clamp(0.75rem, 1.8vh, 1.4rem);
   justify-items: end;
 }
+
 .mnav__list li {
   opacity: 0;
   translate: 0 -18px;
   transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), translate 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
 .mnav.is-open .mnav__list li {
   opacity: 1;
   translate: 0 0;
 }
+
 .mnav__list a {
   display: inline-block;
   padding: 0.25rem 0;
-  font-family: "Calm Serif", Georgia, "Times New Roman", serif;
-  font-weight: 400;
-  font-size: clamp(2.6rem, 6vw, 5.6rem);
+  font-family: "Ascendant Serif", "Noto Sans Sinhala", Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(2.5rem, 5.6vw, 4.5rem);
   line-height: 1.05;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -106,10 +116,12 @@
   text-align: right;
   transition: color 0.25s, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
 .mnav__list a:hover {
   color: #d31122;
   transform: translateX(-6px);
 }
+
 .mnav__list a.is-active {
   color: #d31122;
 }
@@ -122,11 +134,13 @@
   gap: 1.5rem;
   padding-top: 1.5rem;
 }
+
 .mnav__icons {
   display: flex;
   align-items: center;
   gap: 0.7rem;
 }
+
 .mnav__icon {
   display: grid;
   place-items: center;
@@ -137,6 +151,7 @@
   color: #071936;
   transition: background 0.25s, color 0.25s, transform 0.25s;
 }
+
 .mnav__icon:hover {
   background: #092b57;
   color: #ffffff;
@@ -148,6 +163,7 @@
   gap: 0.1rem;
   justify-items: end;
 }
+
 .mnav__contact-link {
   display: inline-flex;
   align-items: center;
@@ -156,10 +172,12 @@
   color: #071936;
   transition: color 0.2s;
 }
+
 .mnav__contact-link svg {
   color: #d31122;
   flex-shrink: 0;
 }
+
 .mnav__contact-link:hover {
   color: #d31122;
 }
@@ -168,6 +186,7 @@
   .mnav {
     grid-template-columns: 44% 56%;
   }
+
   .mnav__media {
     display: block;
   }
