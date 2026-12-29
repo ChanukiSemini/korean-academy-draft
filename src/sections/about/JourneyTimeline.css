@@ -200,13 +200,14 @@
   }
 
   .jtime__track {
-    padding-left: 2.25rem;
+    padding-left: 0;
   }
 
   .jtime__mobile-line {
     display: block;
     position: absolute;
-    left: 14px;
+    left: 50%;
+    transform: translateX(-50%);
     top: 0.5rem;
     bottom: 0.5rem;
     width: 3px;
@@ -222,40 +223,97 @@
     background: linear-gradient(180deg, #2563eb 0%, #60a5fa 45%, #f472b6 75%, #d31122 100%);
   }
 
-  .jtime__item--left,
-  .jtime__item--right {
+  .jtime__item--left {
     justify-content: flex-start;
   }
 
-  .jtime__card {
-    width: 100%;
-    padding: 1.5rem 1.4rem 1.6rem;
+  .jtime__item--right {
+    justify-content: flex-end;
   }
 
-  .jtime__item--left .jtime__badge,
+  .jtime__card {
+    width: calc(50% - 16px);
+    padding: 1.35rem 1.2rem 1.45rem;
+  }
+
+  .jtime__badge {
+    top: -14px;
+    width: 34px;
+    height: 34px;
+    font-size: 0.78rem;
+  }
+
+  .jtime__item--left .jtime__badge {
+    right: -14px;
+    left: auto;
+  }
+
   .jtime__item--right .jtime__badge {
-    left: -38px;
+    left: -14px;
     right: auto;
-    top: 1.25rem;
-    width: 36px;
-    height: 36px;
-    font-size: 0.8rem;
   }
 }
 
 @media (max-width: 640px) {
+  .jtime {
+    padding-block: 3rem;
+  }
+
+  .jtime__watermark {
+    font-size: 1.85rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .jtime__track {
+    padding-block: 0.75rem 1rem;
+  }
+
+  .jtime__list {
+    gap: 1.25rem;
+  }
+
+  .jtime__card {
+    width: calc(50% - 10px);
+    padding: 1.05rem 0.8rem 1.1rem;
+    border-radius: 15px;
+    gap: 0.35rem;
+  }
+
+  .jtime__badge {
+    top: -12px;
+    width: 28px;
+    height: 28px;
+    font-size: 0.7rem;
+    border-width: 2px;
+  }
+
+  .jtime__item--left .jtime__badge {
+    right: -12px;
+  }
+
+  .jtime__item--right .jtime__badge {
+    left: -12px;
+  }
+
+  .jtime__date {
+    font-size: 0.65rem;
+    letter-spacing: 0.04em;
+  }
+
+  .jtime__card-title {
+    font-size: 0.88rem;
+    line-height: 1.22;
+  }
+
+  .jtime__card-text {
+    font-size: 0.78rem;
+    line-height: 1.48;
+  }
 
   .jtime__sakura-tl,
-  .jtime__sakura-mr {
-  top: 40%;
-  right: -0.75rem;
-  width: clamp(175px, 21vw, 285px);
-  opacity: 0.6;
-  z-index: 0;
-}
-
-.jtime__sakura-br {
-    width: 145px;
-    opacity: 0.35;
+  .jtime__sakura-mr,
+  .jtime__sakura-br {
+    width: 130px;
+    opacity: 0.28;
   }
 }

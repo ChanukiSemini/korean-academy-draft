@@ -90,6 +90,11 @@
 }
 
 @media (max-width: 899px) {
+  .mv__row--mission {
+    justify-items: start;
+    text-align: left;
+  }
+
   .mv__row--mission .mv__kicker--right {
     order: -1;
     justify-items: start;
@@ -100,5 +105,41 @@
     display: flex;
     gap: 0.28em;
     font-size: clamp(2.1rem, 7.5vw, 3.2rem);
+  }
+}
+
+@media (max-width: 640px) {
+  .mv {
+    padding-block: 3rem;
+  }
+
+  .mv__stack {
+    gap: 2.25rem;
+  }
+
+  .mv__row,
+  .mv__row--vision,
+  .mv__row--mission {
+    gap: 0.85rem;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .mv__kicker,
+  .mv__kicker--left,
+  .mv__row--mission .mv__kicker--right {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .mv__watermark {
+    font-size: 1.85rem;
+    justify-content: center;
+  }
+
+  .mv__text {
+    font-size: 0.96rem;
+    line-height: 1.65;
+    margin-inline: auto;
   }
 }

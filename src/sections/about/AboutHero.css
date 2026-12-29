@@ -95,20 +95,53 @@
   .ahero {
     height: auto;
     min-height: 100svh;
+    min-height: 100dvh;
+    align-items: center;
     padding-top: calc(78px + 1.5rem);
+    padding-bottom: 2.5rem;
   }
+
+  .ahero__inner {
+    padding-block: 1.5rem 2.5rem;
+  }
+
   .ahero__img {
-    object-position: 75% center;
+    object-position: 70% 20%;
   }
+
   .ahero__copy {
     max-width: 100%;
   }
+
   .ahero__veil {
     background: linear-gradient(
       180deg,
-      rgba(238, 247, 255, 0.88) 0%,
-      rgba(238, 247, 255, 0.72) 60%,
-      rgba(238, 247, 255, 0.3) 100%
+      rgba(238, 247, 255, 0.16) 0%,
+      rgba(242, 249, 255, 0.48) 32%,
+      rgba(248, 251, 255, 0.82) 60%,
+      rgba(255, 255, 255, 0.94) 88%,
+      #ffffff 100%
     );
+  }
+}
+
+@media (max-width: 640px) {
+  .ahero__copy {
+    gap: 1rem;
+    justify-items: center;
+    text-align: center;
+    margin-inline: auto;
+  }
+
+  .ahero__title {
+    font-size: clamp(2rem, 8vw, 2.7rem);
+    line-height: 1.1;
+  }
+
+  .ahero__text {
+    font-size: 0.96rem;
+    line-height: 1.6;
+    max-width: 34ch;
+    margin-top: 0;
   }
 }

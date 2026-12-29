@@ -2,6 +2,10 @@
   position: relative;
   overflow: hidden;
   background: #061d4a;
+  background-clip: padding-box;
+  border-top: 2px solid #edf5ff;
+  border-bottom: 2px solid #ffffff;
+  margin-block: -2px;
   padding-block: clamp(6rem, 10vw, 8.5rem);
   isolation: isolate;
 }
@@ -26,6 +30,7 @@
 }
 
 .dmsg__wave {
+  display: block;
   position: absolute;
   left: 0;
   width: 100%;
@@ -35,11 +40,11 @@
 }
 
 .dmsg__wave--top {
-  top: -1px;
+  top: -2px;
 }
 
 .dmsg__wave--bottom {
-  bottom: -1px;
+  bottom: -2px;
 }
 
 .dmsg__watermark {
@@ -196,17 +201,94 @@
   transform: translateY(-2px);
 }
 
+@media (max-width: 879px) {
+  .dmsg__shade {
+    background: linear-gradient(
+      180deg,
+      rgba(6, 25, 62, 0.78) 0%,
+      rgba(6, 25, 62, 0.88) 55%,
+      rgba(6, 25, 62, 0.92) 100%
+    );
+  }
+
+  .dmsg__watermark {
+    position: static;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 0.28em;
+    margin-bottom: 1.5rem;
+    padding-inline: 1rem;
+    text-align: center;
+    color: rgba(154, 190, 245, 0.42);
+  }
+}
+
 @media (max-width: 640px) {
+  .dmsg {
+    padding-block: 4rem 5rem;
+  }
+
+  .dmsg__watermark {
+    font-size: 1.85rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .dmsg__grid {
+    gap: 1.75rem;
+  }
+
+  .dmsg__media {
+    max-width: 250px;
+  }
+
+  .dmsg__frame {
+    border-radius: 20px;
+    border-width: 3px;
+  }
+
+  .dmsg__copy {
+    gap: 0.9rem;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .dmsg__kicker {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+  }
+
+  .dmsg__quote-wrap {
+    justify-content: center;
+    gap: 0.35rem;
+  }
+
   .dmsg__quote-mark {
-    font-size: 2.8rem;
+    font-size: 2.5rem;
   }
 
   .dmsg__quote {
-    font-size: clamp(1.65rem, 6.5vw, 2.2rem);
+    font-size: 1.75rem;
+    line-height: 1.15;
+    text-align: left;
+  }
+
+  .dmsg__body {
+    font-size: 0.94rem;
+    line-height: 1.65;
+  }
+
+  .dmsg__author strong {
+    font-size: 1.1rem;
+  }
+
+  .dmsg__author span {
+    font-size: 0.85rem;
   }
 
   .dmsg__btn {
     width: 100%;
+    max-width: 320px;
     justify-content: center;
   }
 }

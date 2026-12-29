@@ -249,3 +249,49 @@
 .story__watch:hover svg {
   transform: translateX(4px);
 }
+
+@media (max-width: 640px) {
+  .story {
+    padding-block: 1.75rem 2.5rem;
+  }
+
+  .story__grid {
+    gap: 1.5rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .story__frame {
+    border-radius: 16px;
+  }
+
+  .story__play {
+    width: 56px;
+  }
+
+  .story__copy {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .story__watermark {
+    font-size: 1.85rem;
+    text-align: center;
+  }
+
+  .story__text {
+    font-size: 0.96rem;
+    line-height: 1.65;
+    margin-inline: auto;
+  }
+
+  .story__nowrap {
+    white-space: normal;
+  }
+
+  .story__watch {
+    width: 100%;
+    max-width: 320px;
+    margin-top: 1.25rem;
+  }
+}
