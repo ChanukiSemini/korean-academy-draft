@@ -62,8 +62,15 @@
 
 @media (min-width: 920px) {
   .scs__media-grid {
-    grid-template-columns: 1.25fr 0.95fr;
-    align-items: stretch;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .scs__feature-img-wrap {
+    max-height: 460px;
+  }
+  .scs__videos {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.35rem;
   }
 }
 

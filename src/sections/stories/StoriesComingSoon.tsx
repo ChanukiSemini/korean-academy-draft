@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowRight, ExternalLink, Play } from "lucide-react";
-import { IMG, whatsappLink } from "@/lib/site";
+import { whatsappLink } from "@/lib/site";
 import "./StoriesComingSoon.css";
 
 const FB_VIDEOS = [
@@ -12,13 +12,25 @@ const FB_VIDEOS = [
     title: "Student Journey Video",
     subtitle: "Watch our student experience video on Facebook",
     url: "https://www.facebook.com/share/v/1E5Ht67t9o/?mibextid=wwXIfr",
-    thumb: IMG.campus,
+    thumb: "/images/stories/kunjang-visit.jpg",
   },
   {
     title: "Life in South Korea Reel",
     subtitle: "Watch our student reel on Facebook",
     url: "https://www.facebook.com/share/r/14xwsJ6LKMU/?mibextid=wwXIfr",
-    thumb: IMG.skyline,
+    thumb: "/images/stories/jeonbuk-mou-1.jpg",
+  },
+  {
+    title: "Campus & Student Moments Reel",
+    subtitle: "Watch student highlights on Facebook",
+    url: "https://www.facebook.com/share/r/1CRPAFH8XB/?mibextid=wwXIfr",
+    thumb: "/images/home/3.jpg",
+  },
+  {
+    title: "ASK Academy Story Video",
+    subtitle: "Watch the full story video on Facebook",
+    url: "https://www.facebook.com/share/v/194yDotDDY/?mibextid=wwXIfr",
+    thumb: "/images/about/academy-office.jpg",
   },
 ] as const;
 

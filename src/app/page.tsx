@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import HomeHero from "@/sections/home/HomeHero";
 import IntroSection from "@/sections/home/IntroSection";
+import ScholarshipsBanner from "@/sections/home/ScholarshipsBanner";
 import WhatWeDo from "@/sections/home/WhatWeDo";
 import ProgramsSection from "@/sections/home/ProgramsSection";
 import IntakesBanner from "@/sections/home/IntakesBanner";
@@ -21,6 +22,7 @@ export default function HomePage() {
     <>
       <HomeHero />
       <IntroSection />
+      <ScholarshipsBanner />
       <WhatWeDo />
       <ProgramsSection />
       <IntakesBanner />

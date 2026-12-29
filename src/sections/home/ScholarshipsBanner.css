@@ -1,0 +1,109 @@
+.schol {
+  padding-block: clamp(1.5rem, 3.5vw, 2.75rem);
+  background: #ffffff;
+}
+
+.schol__card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  background: linear-gradient(125deg, #06255c 0%, #093275 52%, #061d4a 100%);
+  padding: clamp(2rem, 4.5vw, 3rem) clamp(1.5rem, 4.5vw, 3.5rem);
+  box-shadow: 0 26px 52px -28px rgba(6, 25, 62, 0.55);
+  isolation: isolate;
+}
+
+.schol__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+@media (min-width: 980px) {
+  .schol__grid {
+    grid-template-columns: 1.15fr 0.95fr;
+    gap: 2.5rem;
+  }
+}
+
+.schol__copy {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.schol__title {
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(1.85rem, 3.4vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.08;
+  color: #ffffff;
+}
+
+.schol__accent {
+  color: #f2293a;
+}
+
+.schol__text {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: clamp(0.95rem, 1.25vw, 1.08rem);
+  line-height: 1.55;
+  max-width: 40ch;
+}
+
+.schol__tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.15rem;
+}
+
+@media (max-width: 480px) {
+  .schol__tiles {
+    grid-template-columns: 1fr;
+  }
+}
+
+.schol__tile {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  text-align: center;
+  gap: 0.35rem;
+  min-height: 168px;
+  padding: 1.35rem 1.1rem;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 16px 32px -18px rgba(4, 15, 40, 0.55);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.schol__tile:hover {
+  transform: translateY(-3px);
+}
+
+.schol__tile-icon {
+  color: #071936;
+  margin-bottom: 0.25rem;
+}
+
+.schol__tile-main {
+  font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif;
+  font-size: 1.18rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #071936;
+}
+
+.schol__tile-red {
+  color: #d31122;
+}
+
+.schol__tile-sub {
+  font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #d31122;
+  line-height: 1.25;
+}

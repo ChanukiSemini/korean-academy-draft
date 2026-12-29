@@ -58,9 +58,10 @@ export default function StoriesPreview() {
           <Reveal className="sp__small photo-hover sp__b" delay={0.2}>
             <Link href="/success-stories" className="sp__card-link">
               <Photo
-                src="/images/stories/jeonbuk-mou-2.jpg"
-                alt="ASK Academy student and leadership at Jeonbuk Science College"
+                src="/images/home/3.jpg"
+                alt="ASK Academy student journey highlight in South Korea"
                 sizes="(max-width: 900px) 50vw, 30vw"
+                position="50% 82%"
               />
             </Link>
           </Reveal>
