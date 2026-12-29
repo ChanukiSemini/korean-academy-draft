@@ -49,7 +49,7 @@ export default function Footer() {
           </ul>
         </nav>
 
-        <div className="footer__col">
+        <div className="footer__col footer__col--contact">
           <h3 className="footer__h">Contact</h3>
           <ul className="footer__contact">
             {PHONE_CONTACTS.map((c) => (

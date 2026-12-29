@@ -104,16 +104,6 @@
   .sp__b { margin-left: clamp(1rem, 2.5vw, 2.5rem); }
 }
 
-@media (max-width: 520px) {
-  .sp__grid {
-    grid-template-columns: 1fr;
-  }
-
-  .sp__small {
-    aspect-ratio: 4 / 3;
-  }
-}
-
 @media (max-width: 960px) {
   .sp__watermark {
     font-size: clamp(1.8rem, 6.8vw, 3rem);
@@ -124,6 +114,44 @@
   display: flex;
   justify-content: center;
   margin-top: 2.25rem;
+}
+
+@media (max-width: 640px) {
+  .sp__watermark {
+    font-size: 1.85rem;
+  }
+
+  .sp__title {
+    font-size: 1.75rem;
+    line-height: 1.15;
+  }
+
+  .sp__head {
+    margin-bottom: 1.35rem;
+  }
+
+  .sp__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .sp__main {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 10;
+  }
+
+  .sp__small {
+    aspect-ratio: 1 / 1;
+  }
+
+  .sp__main::after,
+  .sp__small::after {
+    border-radius: 16px;
+  }
+
+  .sp__cta {
+    margin-top: 1.65rem;
+  }
 }
 
 .sp__card-link {

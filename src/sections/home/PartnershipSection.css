@@ -203,6 +203,15 @@
 }
 
 @media (max-width: 640px) {
+  .partner__watermark {
+    font-size: 1.85rem;
+  }
+
+  .partner__title {
+    font-size: 1.75rem;
+    line-height: 1.15;
+  }
+
   .partner__sakura-tl,
   .partner__sakura-br {
     opacity: 0.28;

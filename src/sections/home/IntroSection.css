@@ -172,6 +172,15 @@
 }
 
 @media (max-width: 640px) {
+  .intro__watermark {
+    font-size: 1.85rem;
+  }
+
+  .intro__title {
+    font-size: 1.75rem;
+    line-height: 1.15;
+  }
+
   .intro .intro__sakura {
     opacity: 0.4;
     width: 170px;
