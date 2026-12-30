@@ -31,3 +31,29 @@
 .apart__frame:hover .apart__img {
   transform: scale(1.03);
 }
+
+@media (max-width: 640px) {
+  .apart {
+    gap: 1.5rem;
+    padding-block: 2rem;
+  }
+
+  .apart .ah {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .apart .ah__title {
+    font-size: 1.75rem;
+    line-height: 1.15;
+  }
+
+  .apart .ah__text {
+    font-size: 0.94rem;
+    margin-inline: auto;
+  }
+
+  .apart__frame {
+    border-radius: 16px;
+  }
+}

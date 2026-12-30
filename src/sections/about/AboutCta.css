@@ -25,3 +25,33 @@
   }
   .acta__img { object-position: 50% 24%; }
 }
+
+@media (max-width: 640px) {
+  .acta {
+    padding-block: 1.25rem 2.75rem;
+  }
+
+  .acta__box {
+    padding: 1.75rem 1.25rem 8.5rem;
+    border-radius: 20px;
+    gap: 1.15rem;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .acta__copy .ah {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .acta__copy .ah__title {
+    font-size: 1.6rem;
+    line-height: 1.18;
+  }
+
+  .acta__btn.btn {
+    padding: 0.72rem 1.5rem;
+    font-size: 0.9rem;
+    min-height: 44px;
+  }
+}

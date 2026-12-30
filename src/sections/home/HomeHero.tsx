@@ -50,7 +50,7 @@ export default function HomeHero() {
             transition={{ duration: 0.7, delay: 0.25 }}
           >
             Learn Korean, explore educational opportunities, and take your first step toward a brighter future in{" "}
-            <strong className="hhero__text-strong">South Korea with ASK Academy (Pvt) Ltd.</strong>
+            <strong className="hhero__text-strong">South Korea with AS Higher Educational Academy (Pvt) Ltd.</strong>
           </motion.p>
 
           <motion.div

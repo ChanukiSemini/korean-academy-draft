@@ -4,7 +4,7 @@ import "./ScholarshipsBanner.css";
 
 export default function ScholarshipsBanner() {
   return (
-    <section className="schol" aria-labelledby="schol-title">
+    <section id="scholarships" className="schol" aria-labelledby="schol-title">
       <div className="container-x">
         <Reveal className="schol__card">
           <div className="schol__grid">

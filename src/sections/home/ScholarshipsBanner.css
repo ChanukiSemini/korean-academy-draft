@@ -1,4 +1,5 @@
 .schol {
+  scroll-margin-top: 90px;
   padding-block: clamp(1.5rem, 3.5vw, 2.75rem);
   background: #ffffff;
 }

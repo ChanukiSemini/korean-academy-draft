@@ -18,7 +18,7 @@ export const viewport: Viewport = { themeColor: "#092b57", width: "device-width"
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: `${SITE.name} | Korean Classes in Dambulla, Sri Lanka`, template: `%s | ${SITE.shortName}` },
+  title: { default: "AS Higher Educational Academy (Pvt) Ltd — Your Gateway to South Korea", template: `%s | ${SITE.shortName}` },
   description:
     "Korean language classes and study-in-Korea guidance in Dambulla, Sri Lanka. Serving students in Kekirawa, Kurunegala and Galewela. Online and in-person.",
   keywords: ["Korean language classes Dambulla", "Korean classes Sri Lanka", "study in Korea Sri Lanka", "Korean academy Kurunegala", "Korean classes Kekirawa", "Korean classes Galewela"],

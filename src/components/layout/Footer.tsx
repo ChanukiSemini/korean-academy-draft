@@ -14,6 +14,14 @@ const SERVICES = [
   { label: "Financial Documentation Guidance", href: "/contact" },
 ] as const;
 
+function FacebookIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z" />
+    </svg>
+  );
+}
+
 export default function Footer() {
   const socials = SITE.social.filter((s) => s.href);
   return (
@@ -30,7 +38,18 @@ export default function Footer() {
           <p>Empowering Sri Lankan students to pursue higher education in South Korea through quality Korean language education, TOPIK preparation, university consultation, and professional student guidance.</p>
           <div className="footer__social">
             {socials.length ? (
-              socials.map((s) => <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>)
+              socials.map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={s.label}
+                  className={s.label === "Facebook" ? "footer__social-icon" : undefined}
+                >
+                  {s.label === "Facebook" ? <FacebookIcon /> : s.label}
+                </a>
+              ))
             ) : (
               <span className="footer__soon">Social links coming soon</span>
             )}

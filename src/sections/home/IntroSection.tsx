@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Button from "@/components/ui/Button";
 import Reveal from "@/components/ui/Reveal";
 import { SakuraBranch, Petals } from "@/components/ui/Decor";
-import { INTRO_VIDEO } from "@/lib/site";
+import { IMG, INTRO_VIDEO } from "@/lib/site";
 import "./IntroSection.css";
 
 function getVideoEmbed(url: string) {
@@ -168,13 +169,20 @@ export default function IntroSection() {
           return (
             <div ref={videoRef} className="intro__video">
               {embed.type === "iframe" ? (
-                <iframe
-                  className="intro__player"
-                  src={embed.src}
-                  title="ASK Academy introduction video"
-                  allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                  allowFullScreen
-                />
+                <>
+                  <iframe
+                    className="intro__player"
+                    src={embed.src}
+                    title="ASK Academy introduction video"
+                    loading="eager"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                    allowFullScreen
+                  />
+                  <div className="intro__video-badge" aria-hidden="true">
+                    <Image src={IMG.logo} alt="" width={38} height={38} />
+                  </div>
+                </>
               ) : (
                 <video ref={videoElRef} className="intro__player" src={embed.src} controls muted playsInline>
                   Your browser does not support the video tag.
