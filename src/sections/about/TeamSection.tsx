@@ -1,30 +1,26 @@
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, User } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 import "./TeamSection.css";
 
+function StaffAvatarIcon() {
+  return (
+    <svg width="58" height="58" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <circle cx="32" cy="20" r="11" fill="currentColor" />
+      <path
+        d="M12 50C12 40.5 20.5 34 32 34C43.5 34 52 40.5 52 50C52 52.8 49.8 55 47 55H17C14.2 55 12 52.8 12 50Z"
+        fill="currentColor"
+      />
+      <path d="M29.2 34.4L32 38.2L34.8 34.4H29.2Z" fill="#f3f4f6" />
+      <path d="M30.5 38.4L29.2 48.2L32 51.4L34.8 48.2L33.5 38.4H30.5Z" fill="#f3f4f6" />
+    </svg>
+  );
+}
+
 const MEMBERS = [
-  {
-    name: "A. M. A. C. Adhikari",
-    role: "Director",
-    bio: "Leading the academy with a vision to create brighter futures for Sri Lankan students in Korea.",
-  },
-  {
-    name: "V. K. D. Chathuranga",
-    role: "Korean Language Lecturer",
-    bio: "An experienced Korean language lecturer, dedicated to helping students build strong language skills for their studies in Korea.",
-  },
-  {
-    name: "A. M. S. P. Adhikari",
-    role: "Kurunegala Manager",
-    bio: "Overseeing student guidance and support in the Kurunegala branch, ensuring a smooth and successful application process.",
-  },
-  {
-    name: "P. H. S. Fernando",
-    role: "Dambulla Manager",
-    bio: "Managing student services in the Dambulla branch and providing personalised guidance for Korean higher education.",
-  },
+  { name: "A. M. A. C. Adhikari", role: "Director" },
+  { name: "V. K. D. Chathuranga", role: "Kurunegala Manager" },
+  { name: "A. M. S. P. Adhikari", role: "Dambulla Manager" },
+  { name: "W. G. Dilhani Sanjeewani Nawarathna", role: "Korean Language Lecturer" },
 ] as const;
 
 export default function TeamSection() {
@@ -59,22 +55,12 @@ export default function TeamSection() {
 
         <ul className="team__grid">
           {MEMBERS.map((m, i) => (
-            <Reveal as="li" key={m.name} delay={i * 0.08} className="team__card-wrap">
-              <div className="team__pink" aria-hidden="true" />
-              <article className="team__card">
-                <div className="team__photo" role="img" aria-label={`Photo placeholder for ${m.name}`}>
-                  <User size={38} strokeWidth={1.4} aria-hidden="true" />
-                  <span>Photo</span>
-                </div>
-                <div className="team__body">
-                  <h3>{m.name}</h3>
-                  <span className="team__role">{m.role}</span>
-                  <p className="team__bio">{m.bio}</p>
-                  <Link href="/contact" className="team__arrow" aria-label={`Contact ${m.name}`}>
-                    <ArrowRight size={16} aria-hidden="true" />
-                  </Link>
-                </div>
-              </article>
+            <Reveal as="li" key={m.name} delay={i * 0.08} className="team__member">
+              <div className="team__avatar" aria-hidden="true">
+                <StaffAvatarIcon />
+              </div>
+              <h3 className="team__name">{m.name}</h3>
+              <span className="team__role">{m.role}</span>
             </Reveal>
           ))}
         </ul>

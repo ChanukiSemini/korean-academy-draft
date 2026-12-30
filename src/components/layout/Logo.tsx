@@ -16,7 +16,7 @@ export default function Logo({ variant = "light", priority }: { variant?: "light
       />
       <span className="logo__text">
         <span>ASK Academy</span>
-        <span>Pvt(Ltd)</span>
+        <span>(Pvt) Ltd</span>
       </span>
     </Link>
   );

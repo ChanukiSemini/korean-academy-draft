@@ -4,7 +4,7 @@ import OurStory from "@/sections/about/OurStory";
 import MissionVision from "@/sections/about/MissionVision";
 import JourneyTimeline from "@/sections/about/JourneyTimeline";
 import DirectorMessage from "@/sections/about/DirectorMessage";
-// import TeamSection from "@/sections/about/TeamSection";
+import TeamSection from "@/sections/about/TeamSection";
 import Partners from "@/sections/about/Partners";
 import AboutCta from "@/sections/about/AboutCta";
 import { buildMetadata } from "@/lib/metadata";
@@ -25,7 +25,7 @@ export default function AboutPage() {
         <MissionVision />
         <JourneyTimeline />
         <DirectorMessage />
-        {/* <TeamSection /> */}
+        <TeamSection />
         <Partners />
         <AboutCta />
       </div>
