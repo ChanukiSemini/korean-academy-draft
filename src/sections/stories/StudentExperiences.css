@@ -1,6 +1,0 @@
-.sx__grid { display: grid; gap: 1.25rem; margin-top: 3rem; }
-@media (min-width: 800px) { .sx__grid { grid-template-columns: repeat(2, 1fr); } .sx__grid > :nth-child(even) { margin-top: 2.5rem; } }
-.sx__empty { display: grid; justify-items: center; gap: 1rem; text-align: center; margin: 3rem auto 0; max-width: 620px; padding: clamp(2rem, 5vw, 3.5rem); background: #fff; border: 1.5px dashed rgba(9, 43, 87, 0.25); border-radius: 28px; }
-.sx__empty svg { color: #d31122; }
-.sx__empty p { color: #4b5c73; }
-
