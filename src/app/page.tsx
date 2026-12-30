@@ -13,11 +13,11 @@ import { buildMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   ...buildMetadata({
-    title: "AS Higher Educational Academy (Pvt) Ltd — Your Gateway to South Korea",
+    title: "AS Korean Higher Educational Academy (Pvt) Ltd — Your Gateway to South Korea",
     description: "Learn Korean online or in person in Dambulla and Kurunegala, Sri Lanka, and explore study-in-Korea guidance. Serving Kekirawa, Kurunegala and Galewela. Enquire today.",
     path: "/",
   }),
-  title: { absolute: "AS Higher Educational Academy (Pvt) Ltd — Your Gateway to South Korea" },
+  title: { absolute: "AS Korean Higher Educational Academy (Pvt) Ltd — Your Gateway to South Korea" },
 };
 
 export default function HomePage() {

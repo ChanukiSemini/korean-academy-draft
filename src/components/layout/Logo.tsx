@@ -15,7 +15,7 @@ export default function Logo({ variant = "light", priority }: { variant?: "light
         className="logo__img"
       />
       <span className="logo__text">
-        <span>AS Higher Educational Academy</span>
+        <span>AS Korean Higher Educational Academy</span>
         <span>(Pvt) Ltd</span>
       </span>
     </Link>

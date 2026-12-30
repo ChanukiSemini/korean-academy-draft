@@ -41,7 +41,7 @@ export default function StoriesHero() {
             transition={{ duration: 0.65, delay: 0.22 }}
           >
             Explore authentic student stories, university visits, and milestones from Sri Lankan learners guided by{" "}
-            <strong>AS Higher Educational Academy (Pvt) Ltd</strong>.
+            <strong>AS Korean Higher Educational Academy (Pvt) Ltd</strong>.
           </motion.p>
         </div>
       </div>

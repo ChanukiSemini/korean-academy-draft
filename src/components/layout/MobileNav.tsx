@@ -53,7 +53,18 @@ export default function MobileNav({ open, onClose, isActive }: Props) {
               <li key={l.href} style={{ transitionDelay: open ? `${250 + i * 70}ms` : "0ms" }}>
                 <Link
                   href={l.href}
-                  onClick={onClose}
+                  onClick={(e) => {
+                    document.body.style.overflow = "";
+                    onClose();
+                    const hashIdx = l.href.indexOf("#");
+                    if (hashIdx !== -1 && window.location.pathname === "/") {
+                      e.preventDefault();
+                      const id = l.href.slice(hashIdx + 1);
+                      requestAnimationFrame(() => {
+                        document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+                      });
+                    }
+                  }}
                   className={isActive(l.href) ? "is-active" : ""}
                   aria-current={isActive(l.href) ? "page" : undefined}
                 >
