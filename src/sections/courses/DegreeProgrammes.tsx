@@ -26,7 +26,7 @@ const BACHELORS = [
   {
     title: "Engineering",
     tone: "rose",
-    image: IMG.classroom,
+    image: "/images/courses/engineering-v2.webp",
     imageAlt: "Engineering degree programmes in South Korea",
     items: [
       "Electronic Engineering",
@@ -42,7 +42,7 @@ const BACHELORS = [
   {
     title: "AI & Advanced Technology",
     tone: "blue",
-    image: IMG.skyline,
+    image: "/images/courses/ai-tech.jpg",
     imageAlt: "AI and Advanced Technology degree programmes in South Korea",
     items: [
       "Computer Information Engineering",
@@ -58,7 +58,7 @@ const BACHELORS = [
   {
     title: "Humanities & Content Convergence",
     tone: "purple",
-    image: IMG.campus,
+    image: "/images/courses/humanities-v2.webp",
     imageAlt: "Humanities and Content Convergence degree programmes in South Korea",
     items: [
       "Korean Language & Literature",
@@ -74,7 +74,7 @@ const BACHELORS = [
   {
     title: "Social Sciences",
     tone: "amber",
-    image: IMG.heroBanner,
+    image: "/images/courses/social-sciences.webp",
     imageAlt: "Social Sciences degree programmes in South Korea",
     items: [
       "Law & Police Science",
@@ -90,7 +90,7 @@ const BACHELORS = [
   {
     title: "Ocean Science",
     tone: "teal",
-    image: IMG.blossom,
+    image: "/images/courses/ocean-science-v2.webp",
     imageAlt: "Ocean Science degree programmes in South Korea",
     items: [
       "Aquaculture",
@@ -106,7 +106,7 @@ const BACHELORS = [
   {
     title: "Natural Sciences & Arts",
     tone: "mint",
-    image: IMG.student,
+    image: "/images/courses/natural-sciences-arts-v2.webp",
     imageAlt: "Natural Sciences and Arts degree programmes in South Korea",
     items: [
       "Mathematics",
@@ -124,7 +124,7 @@ const MASTERS = [
   {
     title: "Master of Engineering (Eng.M.)",
     tone: "rose",
-    image: IMG.classroom,
+    image: "/images/courses/engineering-v2.webp",
     imageAlt: "Master of Engineering programmes in South Korea",
     items: [
       "Computer & Software Engineering",
@@ -141,7 +141,7 @@ const MASTERS = [
   {
     title: "Master of Science (M.Sc.)",
     tone: "mint",
-    image: IMG.blossom,
+    image: "/images/courses/master-science.webp",
     imageAlt: "Master of Science programmes in South Korea",
     items: [
       "Marine Life Science",
@@ -157,7 +157,7 @@ const MASTERS = [
   {
     title: "MBA / M.Com",
     tone: "blue",
-    image: IMG.skyline,
+    image: "/images/courses/master-mba.webp",
     imageAlt: "MBA and M.Com programmes in South Korea",
     items: [
       "Business Administration",
@@ -169,7 +169,7 @@ const MASTERS = [
   {
     title: "Master of Arts (M.A.)",
     tone: "purple",
-    image: IMG.campus,
+    image: "/images/courses/master-arts.webp",
     imageAlt: "Master of Arts programmes in South Korea",
     items: [
       "Korean Language & Literature",
@@ -181,14 +181,78 @@ const MASTERS = [
   },
 ] as const;
 
+const ASSOCIATE = [
+  {
+    title: "Practical & Vocational Tracks (D-2)",
+    tone: "rose",
+    image: "/images/courses/associate-vocational.webp",
+    imageAlt: "Practical and vocational associate degree programmes in South Korea",
+    items: [
+      "Practical Korean (F-2-R Visa Prep)",
+      "Nursing Care Worker (E-7-2 Visa Linkage)",
+      "Beauty & Design (K-Beauty & License)",
+      "Hotel Culinary, Confectionery & Baking",
+      "Broadcasting Entertainment Media",
+    ],
+  },
+  {
+    title: "Engineering (Korean Track)",
+    tone: "blue",
+    image: "/images/courses/engineering-v2.webp",
+    imageAlt: "Engineering associate degree programmes in South Korea",
+    items: [
+      "AI Convergence Mechanical Engineering (Ppuri Program)",
+      "Smart Automotive & Mechanical Engineering",
+      "Secondary Battery Systems Major",
+      "Shipbuilding Major",
+      "Electrical Energy Major",
+    ],
+  },
+  {
+    title: "Humanities & Social Sciences",
+    tone: "purple",
+    image: "/images/courses/social-sciences.webp",
+    imageAlt: "Humanities and Social Sciences associate degree programmes in South Korea",
+    items: [
+      "Dept. of Global Care (TOPIK 1)",
+      "Global Tourism Major (TOPIK 2)",
+      "Korean Culture Major (TOPIK 2)",
+      "K-Beauty Major — New (TOPIK 2)",
+    ],
+  },
+  {
+    title: "Natural Science & Arts",
+    tone: "mint",
+    image: "/images/courses/natural-sciences-arts-v2.webp",
+    imageAlt: "Natural Science and Arts associate degree programmes in South Korea",
+    items: [
+      "Dept. of Culinary Art (TOPIK 2)",
+      "Dept. of Agri-food Resources Development (TOPIK 3)",
+      "Dept. of Fashion & Textile Industry (TOPIK 2)",
+    ],
+  },
+  {
+    title: "English Track (IELTS)",
+    tone: "amber",
+    image: "/images/courses/associate-english-track.webp",
+    imageAlt: "English Track IELTS associate degree programmes in South Korea",
+    items: [
+      "Shipbuilding Major (Engineering)",
+      "Global Tourism Major (Humanities & Social Sciences)",
+    ],
+  },
+] as const;
+
 const CARD_ICONS = [Cog, Cpu, Globe, Scale, Waves, Palette, Cog, FlaskConical, Briefcase, BookOpen] as const;
 
-export default function DegreeProgrammes() {
-  const [tab, setTab] = useState<"bachelors" | "masters">("bachelors");
-  const trackRef = useRef<HTMLDivElement>(null);
-  const list = tab === "bachelors" ? BACHELORS : MASTERS;
+type DegreeTab = "associate" | "bachelors" | "masters";
 
-  function switchTab(next: "bachelors" | "masters") {
+export default function DegreeProgrammes() {
+  const [tab, setTab] = useState<DegreeTab>("associate");
+  const trackRef = useRef<HTMLDivElement>(null);
+  const list = tab === "associate" ? ASSOCIATE : tab === "bachelors" ? BACHELORS : MASTERS;
+
+  function switchTab(next: DegreeTab) {
     setTab(next);
     trackRef.current?.scrollTo({ left: 0, behavior: "smooth" });
   }
@@ -217,12 +281,21 @@ export default function DegreeProgrammes() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="dprog__sub">
-              A wide range of industry-relevant Bachelor&rsquo;s and Master&rsquo;s degree programmes in South Korea,
-              designed to build your global future.
+              A wide range of industry-relevant Associate, Bachelor&rsquo;s, and Master&rsquo;s degree programmes in
+              South Korea, designed to build your global future.
             </p>
           </Reveal>
 
           <div className="dprog__tabs" role="tablist" aria-label="Degree level">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={tab === "associate"}
+              className={`dprog__tab ${tab === "associate" ? "is-active" : ""}`}
+              onClick={() => switchTab("associate")}
+            >
+              Associate Degrees (D-2)
+            </button>
             <button
               type="button"
               role="tab"

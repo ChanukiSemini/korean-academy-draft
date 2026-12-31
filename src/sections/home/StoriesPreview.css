@@ -81,6 +81,12 @@
 }
 
 @media (max-width: 768px) {
+  .sp__bg-img {
+    filter: none;
+    opacity: 0.22;
+    transform: none;
+  }
+
   .sp__title {
     white-space: normal;
   }

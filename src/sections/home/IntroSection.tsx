@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Play } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Button from "@/components/ui/Button";
@@ -49,6 +49,7 @@ export default function IntroSection() {
   const copyRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLDivElement>(null);
   const videoElRef = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -56,11 +57,12 @@ export default function IntroSection() {
     if (!section || !copy) return;
 
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isMobileViewport = window.matchMedia("(max-width: 768px)").matches;
     const navyChars = copy.querySelectorAll<HTMLElement>(".intro__char--navy");
     const redChars = copy.querySelectorAll<HTMLElement>(".intro__char--red");
     const bodyChars = copy.querySelectorAll<HTMLElement>(".intro__char--body");
 
-    if (prefersReduced) {
+    if (prefersReduced || isMobileViewport) {
       gsap.set(navyChars, { color: "#071936" });
       gsap.set(redChars, { color: "#d31122" });
       gsap.set(bodyChars, { color: "#4b5c73" });
@@ -168,7 +170,26 @@ export default function IntroSection() {
           const embed = getVideoEmbed(INTRO_VIDEO.src);
           return (
             <div ref={videoRef} className="intro__video">
-              {embed.type === "iframe" ? (
+              {!playing ? (
+                <button
+                  type="button"
+                  className="intro__video-cover"
+                  onClick={() => setPlaying(true)}
+                  aria-label="Play ASK Academy introduction video"
+                >
+                  <Image
+                    src={INTRO_VIDEO.poster}
+                    alt="ASK Academy introduction video thumbnail"
+                    fill
+                    sizes="(max-width: 640px) 94vw, 920px"
+                    className="intro__video-poster"
+                  />
+                  <span className="intro__video-shade" aria-hidden="true" />
+                  <span className="intro__video-play" aria-hidden="true">
+                    <Play size={28} fill="currentColor" strokeWidth={0} />
+                  </span>
+                </button>
+              ) : embed.type === "iframe" ? (
                 <>
                   <iframe
                     className="intro__player"
@@ -184,7 +205,7 @@ export default function IntroSection() {
                   </div>
                 </>
               ) : (
-                <video ref={videoElRef} className="intro__player" src={embed.src} controls muted playsInline>
+                <video ref={videoElRef} className="intro__player" src={embed.src} controls autoPlay playsInline>
                   Your browser does not support the video tag.
                 </video>
               )}

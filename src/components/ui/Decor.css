@@ -129,12 +129,14 @@
   pointer-events: none;
   z-index: 45;
   overflow: hidden;
+  contain: strict;
 }
 
 .sakura-ambient__petal {
   position: absolute;
   top: -40px;
   opacity: 0;
+  will-change: transform, opacity;
   animation-name: sakura-fall;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
@@ -158,6 +160,16 @@
   100% {
     transform: translate3d(-18px, 105vh, 0) rotate(360deg);
     opacity: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .sakura-ambient {
+    display: none;
+  }
+
+  .decor--sakura-branch {
+    filter: none;
   }
 }
 
