@@ -337,6 +337,7 @@ export default function DegreeProgrammes() {
                     src={prog.image}
                     alt={prog.imageAlt}
                     fill
+                    loading="eager"
                     sizes="(max-width: 640px) 88vw, (max-width: 1100px) 46vw, 380px"
                     className="dprog__img"
                   />

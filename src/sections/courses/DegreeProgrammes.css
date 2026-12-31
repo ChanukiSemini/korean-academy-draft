@@ -161,6 +161,8 @@
 
 .dprog__media {
   position: relative;
+  width: 100%;
+  flex-shrink: 0;
   aspect-ratio: 16 / 10;
   background: #dceeff;
   overflow: hidden;
