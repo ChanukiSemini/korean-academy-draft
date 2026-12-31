@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowRight, Play } from "lucide-react";
+import { ArrowRight, Maximize2, Play, X } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Button from "@/components/ui/Button";
@@ -50,6 +50,7 @@ export default function IntroSection() {
   const videoRef = useRef<HTMLDivElement>(null);
   const videoElRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
+  const [expanded, setExpanded] = useState(false);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -169,8 +170,31 @@ export default function IntroSection() {
         {INTRO_VIDEO.src && (() => {
           const embed = getVideoEmbed(INTRO_VIDEO.src);
           return (
-            <div ref={videoRef} className="intro__video">
-              {!playing ? (
+            <div ref={videoRef} className={`intro__video${expanded ? " is-expanded" : ""}`}>
+              {embed.type === "iframe" ? (
+                <>
+                  <iframe
+                    className="intro__player"
+                    src={embed.src}
+                    title="ASK Academy introduction video"
+                    loading="eager"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                    allowFullScreen
+                  />
+                  <button
+                    type="button"
+                    className="intro__video-expand"
+                    onClick={() => setExpanded((v) => !v)}
+                    aria-label={expanded ? "Exit fullscreen video" : "Maximize video"}
+                  >
+                    {expanded ? <X size={20} aria-hidden="true" /> : <Maximize2 size={18} aria-hidden="true" />}
+                  </button>
+                  <div className="intro__video-badge" aria-hidden="true">
+                    <Image src={IMG.logo} alt="" width={38} height={38} />
+                  </div>
+                </>
+              ) : !playing ? (
                 <button
                   type="button"
                   className="intro__video-cover"
@@ -189,21 +213,6 @@ export default function IntroSection() {
                     <Play size={28} fill="currentColor" strokeWidth={0} />
                   </span>
                 </button>
-              ) : embed.type === "iframe" ? (
-                <>
-                  <iframe
-                    className="intro__player"
-                    src={embed.src}
-                    title="ASK Academy introduction video"
-                    loading="eager"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                    allowFullScreen
-                  />
-                  <div className="intro__video-badge" aria-hidden="true">
-                    <Image src={IMG.logo} alt="" width={38} height={38} />
-                  </div>
-                </>
               ) : (
                 <video ref={videoElRef} className="intro__player" src={embed.src} controls autoPlay playsInline>
                   Your browser does not support the video tag.
