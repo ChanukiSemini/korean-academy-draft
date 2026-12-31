@@ -164,10 +164,6 @@
 }
 
 @media (max-width: 768px) {
-  .sakura-ambient {
-    display: none;
-  }
-
   .decor--sakura-branch {
     filter: none;
   }
