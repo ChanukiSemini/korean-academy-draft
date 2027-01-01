@@ -40,6 +40,9 @@ export const metadata: Metadata = {
     shortcut: "/favicon.png",
     apple: "/favicon.png",
   },
+  verification: {
+    google: "WAuynwJb1RyVtnDrX7Fx1oYp9_tDgNUZwpYybIUM9O0",
+  },
 };
 
 const jsonLd = {
