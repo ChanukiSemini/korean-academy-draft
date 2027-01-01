@@ -219,6 +219,21 @@
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
+.intro__video.is-expanded .intro__video-expand {
+  top: 90px;
+  left: 16px;
+  width: 46px;
+  height: 46px;
+  background: #d31122;
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.intro__video.is-expanded .intro__video-badge {
+  top: 90px;
+  right: 16px;
+}
+
 .intro__video-expand:hover {
   background: #d31122;
   transform: scale(1.06);
@@ -315,13 +330,8 @@
 @media (max-width: 640px) {
   .intro__video {
     margin-top: 1.75rem;
-    aspect-ratio: 16 / 11;
+    aspect-ratio: 16 / 10.5;
     border-radius: 16px;
     border-width: 2px;
-  }
-
-  .intro__video:not(.is-expanded) .intro__player {
-    height: calc(100% + 16px);
-    margin-top: -16px;
   }
 }

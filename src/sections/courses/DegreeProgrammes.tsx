@@ -74,7 +74,7 @@ const BACHELORS = [
   {
     title: "Social Sciences",
     tone: "amber",
-    image: "/images/courses/social-sciences.webp",
+    image: "/images/courses/social-science.webp",
     imageAlt: "Social Sciences degree programmes in South Korea",
     items: [
       "Law & Police Science",
@@ -211,7 +211,7 @@ const ASSOCIATE = [
   {
     title: "Humanities & Social Sciences",
     tone: "purple",
-    image: "/images/courses/social-sciences.webp",
+    image: "/images/courses/social-science.webp",
     imageAlt: "Humanities and Social Sciences associate degree programmes in South Korea",
     items: [
       "Dept. of Global Care (TOPIK 1)",
