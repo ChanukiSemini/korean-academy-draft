@@ -18,6 +18,9 @@ export const viewport: Viewport = { themeColor: "#092b57", width: "device-width"
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
+  alternates: {
+    canonical: "/",
+  },
   title: { default: "AS Korean Higher Educational Academy (Pvt) Ltd — Your Gateway to South Korea", template: `%s | ${SITE.shortName}` },
   description:
     "AS Korean Higher Educational Academy (Pvt) Ltd offers Korean language classes, TOPIK preparation, Korean university scholarships, and D-2/D-4 student visa guidance in Kurunegala and Dambulla, Sri Lanka.",
