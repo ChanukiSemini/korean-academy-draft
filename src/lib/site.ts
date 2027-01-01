@@ -5,13 +5,13 @@
 export const SITE = {
   name: "ASK Academy",
   shortName: "ASK Academy",
-  url: "https://askorean.lk", // TODO: replace with the live domain
+  url: "https://askkoreanacademy.com",
   tagline: "Your Journey to Korea Starts Here",
   phone: "+94 76 679 1569",
   phoneHref: "tel:+94766791569",
   whatsappNumber: "94766791569",
   email: "aselachaminda778@gmail.com",
-  mainLocation: "Dambulla, Sri Lanka",
+  mainLocation: "Kurunegala, Sri Lanka",
   serviceAreas: ["Kekirawa", "Kurunegala", "Galewela"],
   /** Add verified social profile URLs here. Empty entries are hidden. */
   social: [
