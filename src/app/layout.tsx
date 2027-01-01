@@ -25,11 +25,14 @@ export const metadata: Metadata = {
   description:
     "AS Korean Higher Educational Academy (Pvt) Ltd offers Korean language classes, TOPIK preparation, Korean university scholarships, and D-2/D-4 student visa guidance in Kurunegala and Dambulla, Sri Lanka.",
   keywords: [
+    "Korean academy Kurunegala",
+    "Kurunegala Korean classes",
+    "Dambulla Korean classes",
+    "Dambulla Korean academy",
+    "Korean academy Sri Lanka",
+    "Korean classes in Sri Lanka",
     "AS Korean Higher Educational Academy",
     "ASK Academy",
-    "Korean language classes Kurunegala",
-    "Korean language classes Dambulla",
-    "Korean classes Sri Lanka",
     "TOPIK classes Sri Lanka",
     "Study in South Korea from Sri Lanka",
     "Korean student visa guidance Sri Lanka",

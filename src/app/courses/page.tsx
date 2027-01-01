@@ -7,8 +7,8 @@ import IntakeRegistration from "@/sections/courses/IntakeRegistration";
 import { buildMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Korean Language Courses: Beginner to Advanced",
-  description: "Explore Beginner, Intermediate and Advanced Korean language courses, degree programmes, entry requirements, and 2027 intakes in Dambulla, Sri Lanka.",
+  title: "Korean Language Classes in Kurunegala & Dambulla | Courses & TOPIK",
+  description: "Explore Korean language classes (Beginner to Advanced), TOPIK preparation, Associate, Bachelor's and Master's degree programmes in South Korea. Branches in Kurunegala and Dambulla, Sri Lanka.",
   path: "/courses",
 });
 
