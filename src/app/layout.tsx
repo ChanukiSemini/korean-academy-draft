@@ -20,8 +20,21 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: "AS Korean Higher Educational Academy (Pvt) Ltd — Your Gateway to South Korea", template: `%s | ${SITE.shortName}` },
   description:
-    "Korean language classes and study-in-Korea guidance in Dambulla, Sri Lanka. Serving students in Kekirawa, Kurunegala and Galewela. Online and in-person.",
-  keywords: ["Korean language classes Dambulla", "Korean classes Sri Lanka", "study in Korea Sri Lanka", "Korean academy Kurunegala", "Korean classes Kekirawa", "Korean classes Galewela"],
+    "AS Korean Higher Educational Academy (Pvt) Ltd offers Korean language classes, TOPIK preparation, Korean university scholarships, and D-2/D-4 student visa guidance in Kurunegala and Dambulla, Sri Lanka.",
+  keywords: [
+    "AS Korean Higher Educational Academy",
+    "ASK Academy",
+    "Korean language classes Kurunegala",
+    "Korean language classes Dambulla",
+    "Korean classes Sri Lanka",
+    "TOPIK classes Sri Lanka",
+    "Study in South Korea from Sri Lanka",
+    "Korean student visa guidance Sri Lanka",
+    "D-2 D-4 visa Korea Sri Lanka",
+    "Korean university scholarships Sri Lanka",
+    "Korean classes Kekirawa",
+    "Korean classes Galewela",
+  ],
   icons: {
     icon: [{ url: "/favicon.png", type: "image/png" }],
     shortcut: "/favicon.png",
@@ -32,12 +45,46 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "EducationalOrganization",
-  name: SITE.name,
+  name: "AS Korean Higher Educational Academy (Pvt) Ltd",
+  alternateName: SITE.name,
   url: SITE.url,
+  logo: `${SITE.url}/favicon.png`,
+  image: `${SITE.url}/images/hero-banner.jpg`,
   telephone: SITE.phone,
   email: SITE.email,
-  address: { "@type": "PostalAddress", addressLocality: "Dambulla", addressCountry: "LK" },
-  areaServed: ["Dambulla", ...SITE.serviceAreas].map((n) => ({ "@type": "City", name: n })),
+  sameAs: SITE.social.filter((s) => s.href).map((s) => s.href),
+  address: [
+    {
+      "@type": "PostalAddress",
+      streetAddress: "No. 450/4, LAKWEL Yaththapalawa, Puththalam Road",
+      addressLocality: "Kurunegala",
+      addressCountry: "LK",
+    },
+    {
+      "@type": "PostalAddress",
+      streetAddress: "Dhammika Shopping Complex, Bus Stand",
+      addressLocality: "Dambulla",
+      addressCountry: "LK",
+    },
+  ],
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      opens: "08:00",
+      closes: "14:00",
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: "Sunday",
+      opens: "08:00",
+      closes: "12:00",
+    },
+  ],
+  areaServed: ["Kurunegala", "Dambulla", "Kekirawa", "Galewela", "Sri Lanka"].map((n) => ({
+    "@type": "Place",
+    name: n,
+  })),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
