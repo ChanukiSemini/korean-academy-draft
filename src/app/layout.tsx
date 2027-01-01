@@ -22,7 +22,11 @@ export const metadata: Metadata = {
   description:
     "Korean language classes and study-in-Korea guidance in Dambulla, Sri Lanka. Serving students in Kekirawa, Kurunegala and Galewela. Online and in-person.",
   keywords: ["Korean language classes Dambulla", "Korean classes Sri Lanka", "study in Korea Sri Lanka", "Korean academy Kurunegala", "Korean classes Kekirawa", "Korean classes Galewela"],
-  icons: { icon: "/images/logo.png" },
+  icons: {
+    icon: [{ url: "/favicon.png", type: "image/png" }],
+    shortcut: "/favicon.png",
+    apple: "/favicon.png",
+  },
 };
 
 const jsonLd = {
